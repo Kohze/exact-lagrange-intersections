@@ -1,0 +1,3656 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Exact intersections of Lagrange levels outside rational projective maps}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\Sg}{\mathscr S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\la}{\lambda}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\dif}{\mathsf D}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\UU}{\mathsf U}
+\title{\vspace{-32pt}Exact intersections of Lagrange levels\\outside rational projective maps\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{1 January 2027\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $D(T)$ be the Hausdorff dimension of the real numbers with
+Lagrange value at most $T$. For sufficiently large $T,U$ we obtain
+the dimension $D(T)+D(U)-1$ for the simultaneous equations
+$k(x)=T$, $k(f(x))=U$ in every open interval, whenever $f$ is
+nonconstant and real analytic and is not a fractional linear
+transformation over $\Q$. Both Hausdorff and packing dimension
+give this answer. In particular every irrational translation is
+allowed, without a Diophantine condition. We use effective
+equidistribution on two modular surfaces to compare successive
+tube masses. A separate estimate for returns close to closed
+diagonal orbits remains valid after discarding arbitrary branches
+of a continued fraction construction. We obtain infinite Hausdorff measure for every gauge with the
+critical logarithmic exponent, including gauges smaller than
+the critical power. We extend the result to simultaneous
+prescriptions on all finite quotients of the group of
+integral convergent frames. In particular two entire rational
+projective orbits may be prescribed at once. Using a scalar
+increment formula, we obtain regular variation of increments
+of $D$ at every high irrational level, and positive finite
+derivatives outside a set of dimension zero. We obtain the
+exact power tail of the derivative on each high unit band,
+with a power saving in the remainder. Using also the pressure and logarithmic order results
+of a companion manuscript, we give a signed series criterion
+in terms of rational convergents. A product estimate for
+the derivative gives sharp power weight ranges and a
+corresponding tail theorem for the inverse slope. The
+critical moment orders on band $N$ grow linearly for $D'$
+and quadratically for the derivative of the inverse.
+\end{abstract}
+
+\section{Introduction}
+
+For an irrational real number put
+\[
+ k(x)=\limsup_{q\to\infty}\frac{1}{q\|qx\|_{\R/\Z}},\qquad
+ D(T)=\dimH\{x:k(x)\le T\}.
+\]
+All level and sublevel conditions require irrational arguments.
+A rational projective map is $x\mapsto (ax+b)/(cx+d)$ with
+$a,b,c,d\in\Q$ and $ad-bc\ne0$.
+
+\begin{theorem}\label{main}
+There is an absolute $T_0$ with the following property.
+Let $f$ be a nonconstant real analytic function on an open interval
+$I$, other than a rational projective map. For $T,U\ge T_0$, every
+nonempty open subinterval $J\subset I$ satisfies
+\[
+ \dimH\{x\in J:k(x)=T,\ k(f(x))=U\}=D(T)+D(U)-1 .
+\]
+The same formula holds for packing dimension and on replacing
+either or both equalities by weak upper bounds. The exact set
+has infinite Hausdorff measure for every increasing gauge $g$
+tending to zero at zero with
+$\log g(r)/\log r\to D(T)+D(U)-1$.
+\end{theorem}
+
+For example, for any two sufficiently high exact levels the
+set of their differences contains every irrational number, with
+the above dimension for each fibre. If the levels are distinct
+no integer is such a difference. When the levels agree the
+integer fibres have dimension $D(T)$. Even at a nonintegral rational
+phase, reflection couples the heights through reduction of the
+reflected convergent. The rational and irrational cases therefore
+require a distinction. Another consequence is that for every $v>0$
+the equation $k(f(x))=v k(x)$ on the badly approximable numbers
+has dimension one in every open subinterval. Indeed let $T\to\infty$
+with $U=vT$.
+
+The assertion remains valid for a $C^3$ diffeomorphism with
+nowhere vanishing Schwarzian derivative
+\[
+ \mathcal S f=f'''/f'-\tfrac32(f''/f')^2.
+\]
+We work on compact subintervals where $f'>0$, replacing $f$ by
+$-f$ when necessary. We assume either that $\mathcal S f$ is
+bounded away from zero or that $f$ is a real projective map
+outside $\PGL_2(\Q)$. Analyticity gives these reductions off a
+countable set, since zero Schwarzian on an interval characterizes
+real projective maps.
+
+Theorem~\ref{tower} gives the simultaneous finite-quotient
+version. Corollary~\ref{dualorbit} gives an exact compatibility
+test for two countable families of rational projective images.
+There is no compatibility condition between the two families.
+
+Section~\ref{tangent} uses the scalar increment formula
+of \cite{regularity} to go from slices to derivatives.
+Theorem~\ref{slowvar} gives an arithmetic sufficient condition
+for $0<D'(T)<\infty$ that includes every high irrational
+of finite irrationality exponent. Section~\ref{tails} identifies the
+endpoint for the moments of $D'$ and the exact tail
+coefficient from the integer cusp of \cite{cusps}.
+Sections~\ref{plateau} and \ref{signedseries} use the
+companion estimates of \cite{transition} to obtain a signed
+criterion for every irrational, without using the full
+rational asymptotic proposed in \cite{rationalpower}.
+Section~\ref{strip} checks this last asymptotic separately,
+allowing the power in the remainder to depend on the band.
+The final extension to more than two maps is conditional
+on a dynamical hypothesis stated in Section~\ref{multiple}.
+
+\paragraph{Context.}
+Hall's theorem \cite{hall} puts an open terminal ray in the
+Lagrange spectrum. Each point of that ray is accumulated
+from both sides by interior points. Moreira and Silva
+Villamil \cite[Theorem 1.1]{ms} therefore give strict increase
+of $D$ there and identify it with the dimension of each
+exact level.
+For one coordinate we need strict increase. A short pressure
+argument below supplies the finite approximations we use.
+For rational changes of coordinates see the ratio theorem of
+Erazo and Moreira \cite{em} and the related simultaneous
+congruence formulation in \cite{congruence}.
+In a different setting the intersection theorems of Shmerkin
+and Wu \cite{shmerkin,wu} give sharp upper bounds under
+multiplicative independence. Our two sets may even be identical.
+The parameter of the slice is essential here.
+
+\paragraph{Proof strategy.}
+Take independent measures on two continued fraction constructions
+and count pairs at distance $O(r)$ from the graph of $f$, dividing
+the mass by $r$. Write $Z_n$ for this quantity at $r=b^{-n}$
+using a smooth kernel. To bound $Z_{n+1}-Z_n$ we stop both
+expansions $j$ scales earlier. Averaging the resulting signed
+integral over position and dilation gives a power saving in
+$b^j$ by a projection estimate. The two continued fraction frames
+at the stopping scale are points on the product of two modular
+surfaces. Theorem 1.1 of Lindenstrauss, Mohammadi and Wang
+\cite{lmw} allows this average to be taken along a single curve
+by going back a further $O(j)$ scales. The obstruction is a
+nearby closed diagonal orbit. We bound its contribution by
+integrating a negative power of distance on each parent interval,
+including the cubic term from the Schwarzian. All estimates are
+uniform under removal of cylinders in the first coordinate.
+This last feature converts an estimate about tubes into one
+about arbitrary Hausdorff covers.
+
+The rate at which $j$ can grow with $n$ may depend on the
+particular real projective map. Even an arbitrarily slow rate
+suffices. The construction uses longer and longer independent words
+with their lengths growing more slowly still. A vanishing
+excess in the allowed levels pays for the errors of the
+construction and an arbitrary subpower change in gauge. Using a single finite alphabet of words would leave a
+dimension loss that interferes with imposing the two exact values.
+
+\section{Continued fraction constructions}\label{cfsec}
+
+Write $V_a(z)=1/(a+z)$ for positive integer $a$. For a word $w$
+let $V_w$ be the composition in the indicated order, $I_w=V_w([0,1])$
+and $V_w(0)=p_w/q_w$. With primes denoting the preceding convergent,
+\[
+ V_w(z)=\frac{p_w+p'_w z}{q_w+q'_w z},\qquad
+ |V'_w(z)|=(q_w+q'_w z)^{-2},\qquad
+ q_v q_w\le q_{vw}\le 2q_v q_w .
+\]
+The empty interval is understood here as $I_\varnothing=[0,1]$.
+In particular $|I_w|\asymp q_w^{-2}$ and $q_w^2\ge 2^{|w|-1}$
+for nonempty words, where $|w|$ denotes word length.
+
+For a large $T$ allow the digits through $\lfloor T\rfloor$.
+Use the word families $\cA_l(T)$ and $\cR_l(T)$ of length $l$
+satisfying, for every split $w=u a v$,
+\[
+ a+\min I_{\rev u}+\min I_v\le T,\qquad
+ \text{respectively}\qquad
+ a+\max I_{\rev u}+\max I_v\le T.
+\]
+Every irrational with $k(x)\le T$ eventually has every length-$l$
+block in $\cA_l(T)$. Indeed the continued fraction formula for
+$k$ takes the limsup over the digit plus the two tails, the left
+one read backwards with the finite past. The digits eventually
+lie in the indicated alphabet and a failing block has a fixed
+positive excess. Conversely arbitrary concatenations from the
+second families, even of different lengths, have $k\le T$ after
+any finite initial prefix.
+
+\begin{lemma}\label{words}
+At $d=D(T)$ and all sufficiently large $T$,
+\[
+ 1/2\le\sum_{\cR_l(T)}q_w^{-2d}
+ \le\sum_{\cA_l(T)}q_w^{-2d}\le 8\qquad(l\ge1).
+\]
+Also $D(T)\to1$.
+\end{lemma}
+\begin{proof}
+We recall the end removal argument of \cite{cusps}.
+Write $Z_l(s)$ for the admissible sum. Its exponential rate
+$\lim l^{-1}\log Z_l(s)$ exists by submultiplicativity, is
+continuous and strictly decreasing by the exponential bounds
+on denominators, and has a zero $d_0\le1$ by disjoint interiors.
+This zero tends to one. Indeed all words with digits through
+$M=\lfloor T\rfloor-2$ occur. At each step they retain at least
+$1-4/(M+1)$ of each parent length by bounded distortion.
+Combine this with the exponential bound on maximum length.
+Thus $Z_l(d_0)\ge1$ and we may take $d_0\ge0.98$.
+
+The robust sum at $d_0$ is at most four, since arbitrary
+concatenation gives admissible words and each join costs at most
+$2^{2d_0}$ in the denominator weights. For an admissible word
+that fails a maximum test take the symmetric block of $2i+1$
+letters about that site reaching the nearer end. Its minimum
+passes and its maximum fails. There are at most two choices
+of central digit, both greater than $T-2$. After translation
+and reflection the two arm intervals intersect. For any shorter
+one at most three intervals at least as long with disjoint
+interiors meet it. Their individual weights are at most
+$2\cdot 2^{-i d_0}$. The sum of shorter arm weights is at most
+$\zeta(2d_0)^i$. Including both orders and ends, the total
+weight of possible removed pieces is at most
+\[
+ 48(T-2)^{-2d_0}\sum_{i\ge0}
+       (2^{-d_0}\zeta(2d_0))^i < 1/16
+\]
+for large $T$. The remaining word is admissible. Induction
+gives the claimed bounds at $d_0$. Covering by concatenations
+of admissible words of fixed large length and allowing all
+finite prefixes gives $D(T)\le d_0$. For $s<d_0$, the sum of
+the minimum derivatives to power $s$ on robust length-$l$
+words exceeds one for large $l$. Normalize those weights to
+probabilities and repeat independently. The chain rule gives
+an upper mass bound by the $s$-power of cylinder length and
+stopping at a given interval scale gives the Frostman bound
+with a constant depending on $l$. Hence $D(T)\ge d_0$.
+\end{proof}
+
+
+
+\subsection{Charts and word laws}\label{laws}
+
+Restrict to a compact interval with a slightly larger compact
+neighbourhood of the same type, and take $f'>0$ throughout.
+The two coordinates $x$ and $y$ are written in fixed integer
+charts, that is, as a fixed integer plus an ordinary continued
+fraction in $(0,1)$. Choose finite initial digit strings, fixed
+throughout a construction. For the upper bound we use countably
+many such choices with first cylinder in the interior of
+the chart. We use a large fixed integer $b$ and set
+\[
+             r_i=b^{-i},\qquad P_i=b^{i/2}.
+\]
+All grid cells will have length $r_i$ on the ordinary
+$b$-adic grid. All claims about large indices allow a
+starting index depending on the charts and fixed prefixes.
+
+In each arm, after the fixed prefix, choose successive words
+independently. For the upper construction choose from
+$\cA_l(T)$ at a fixed large length $l$, with probabilities
+proportional to $q_w^{-2D(T)}$. For the lower construction
+choose at digit position $t$ (the start of the next word)
+from $\cR_{l(t)}(T(t))$ with probabilities proportional to
+$q_w^{-2D(T(t))}$. Use $U$ in place of $T$ in the second arm.
+The lengths increase to infinity in unit steps at digit
+positions separated by factors at least four, and
+$T\le T(t)\le T+1$, $T(t)\to T$, and similarly for $U$.
+The parameters are deterministic. For every choice of words
+in the lower construction all positions in a word pass its
+test regardless of neighbouring words, so $k(x)\le T$
+and $k(y)\le U$. Write $\mu,\nu$ for the resulting probability
+measures. Their supports are compact, with all digits bounded
+by a fixed $A$ depending also on the initial prefixes.
+Use $d=D(T)$ and $e=D(U)$.
+
+At level $i$ stop at the first prefix $w$ with $q_w\ge P_i$.
+Such cylinders have length between $c_A r_i$ and $r_i$,
+since $q_w\le(A+1)P_i$. They have disjoint interiors.
+Their digit lengths are at most $C_b(i+1)$ and at least
+$c_{A,b}i$ for large $i$. Denote them by $\mathcal P_i$
+and $\mathcal Q_i$ in the two arms. For upper bounds on
+the size of a word near level $n$ let $L_n$ denote the
+maximum of the two lengths used at digit positions through
+$n^2$, or the common fixed length in the upper construction.
+We use positive integers $j=j(n)$ increasing to infinity
+in the non-strict sense, with
+\begin{equation}\label{slow}
+           j\le\sqrt n,\qquad L_n=o(j).
+\end{equation}
+A lower bound on $T,U$ and a lower bound on all word lengths
+will be chosen in terms of an absolute small $\delta>0$.
+Constants in $O(\cdot)$ may then depend on the charts,
+the levels and $b$, and are independent of $n$.
+
+\begin{lemma}\label{lawslemma}
+For either construction the following estimates hold.
+\begin{enumerate}
+\item In a positive mass cylinder $w$ stopped at any
+sufficiently large level $i\le n$, the conditional law
+of the remaining tail $z\in[0,1]$ in $V_w(z)$ assigns
+an interval of length $s\le1$ mass at most
+$b^{o(j)}s^{1-\delta}$. The same bound in the original
+coordinate holds at length $s r_i$, with a constant absorbed
+in $b^{o(j)}$.
+\item At a fixed level $i=n-O(j)$, for every fixed $K$
+there is a list of $b^{o(j)}$ actual conditional tail laws
+such that any conditional tail at that level can be coupled
+to one on the list within distance $b^{-Kj}$ almost surely.
+\item For the upper construction, each level $n$ cylinder
+of positive mass in the first arm has mass between
+$b^{-n(d+C/l)-O_A(l+1)}$ and $b^{-n(d-C/l)+O_A(l+1)}$,
+allowing constants also for the fixed prefixes.
+For the lower construction both bounds hold with exponents
+$d+o(1)$ for the lower bound on mass and $d-o(1)$ for
+the upper bound, provided $D(T(t))\to d$. The same statements
+hold with $e$ in the second arm.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A complete word of length $a$ costs a normalization factor
+between $1/8$ and $2$ by Lemma~\ref{words}. For a partial
+initial segment $v$ of that word, summing over completions
+gives probability at most $16q_v^{-2D(T(t))}$, since the
+completions are admissible at the same level. A positive
+probability segment has at least one completion, giving the
+reverse estimate with loss $\exp(O_A(a+1))$. Each join of
+two complete words costs at most a factor four in the
+continuant weights. In the conditional estimate discard
+the constraint on the remainder of the word already started.
+This costs $\exp(O_A(L_n))$ when comparing denominator
+weights. All later joins and normalizations are absorbed
+using $q_v^2\ge2^{|v|-1}$, the large minimum word length
+and $d,e>1-\delta/2$. This gives the first assertion by
+stopping in tail coordinates at denominator $s^{-1/2}$.
+Only $O_A(1)$ resulting cylinders meet the interval.
+The bound in the original coordinate follows by distortion.
+
+For the second assertion it suffices to match the first
+$O_K(j)$ further digits, by the exponential diameter bound.
+There is at most one length change in this range even after
+enlarging it by two word lengths, for large $n$. We always
+choose levels $T(t),U(t)$ depending only on the current
+length. Record that length, the partially read word and
+the position of the next change, if relevant. There are
+at most $\exp(O_A(L_n))O_K((j+1)^3)$ possibilities. They
+determine the required finite digit law, since all word
+boundaries are deterministic. The finitely many prefixes
+at level $i$ allow a representative to be chosen for each
+possibility.
+
+The two-sided estimates follow from the complete and
+partial word bounds and $q_w\asymp_A P_n$. For increasing
+lengths the number of joins is $o(n)$. Terms from any fixed
+initial part are bounded and the later exponents are
+uniformly close to $d,e$, as required.
+\end{proof}
+
+\section{Frames, periodic orbits and a return estimate}
+
+Write $X=\SL_2(\R)/\SL_2(\Z)$, $Y=X\times X$, with product
+Haar probability $m_Y$. Put $L=E_{21}$, $U_0=E_{12}$,
+$u_x=I+xL$ and $a_P=\diag(P^{-1},P)$. The following
+form of \cite[Theorem 1.1]{lmw} will be used. There are
+absolute $A_0,\kappa_0>0$ and a fixed Sobolev norm $S$
+such that for $y$ in a fixed compact subset of $Y$, $R$
+sufficiently large depending on the compact, $H\ge R^{A_0}$,
+at least one of the following holds:
+\begin{align}
+ &\left|\int_0^1\psi(a_{\sqrt H}u_v y)\,\dd v
+       -\int_Y\psi\,\dd m_Y\right|
+       \le S(\psi)R^{-\kappa_0}\quad
+              (\psi\in C^\infty_c(Y)),\label{eqd}\\
+ & y\text{ is within }R^{A_0}(\log H)^{A_0}/H
+     \text{ of a periodic diagonal orbit of volume at most }R .
+                                                        \label{diagcase}
+\end{align}
+Here the same element acts on both factors. Conjugation
+and a choice of sign of the unipotent parameter give our
+convention. On any fixed compact set the Sobolev norm
+is bounded by a constant times a fixed finite-order
+smooth norm, of order independent of the compact.
+
+Represent points of $Y$ by pairs of matrices $(B_1,B_2)$.
+In \eqref{diagcase}, for distance $\epsilon<\epsilon_0$,
+there is an integral matrix $\gamma$ with
+$1\le m=\det\gamma\ll R$ such that
+\begin{equation}\label{compar}
+ \| B_2(\gamma/\sqrt m) B_1^{-1}-I\|\ll\epsilon.
+\end{equation}
+Indeed, on a periodic orbit the stabilizer is a lattice
+contained with finite index in both conjugates of $\SL_2(\Z)$.
+Thus the relative matrix commensurates $\SL_2(\Z)$.
+It permutes the parabolic fixed points $\Q\cup\{\infty\}$,
+by taking powers in finite-index subgroups. Its values on
+three rational points show it is projectively rational.
+Choose the primitive integral representative of positive
+determinant $m$ with sign giving the relative matrix.
+Smith normal form gives stabilizer index
+$m\prod_{p\mid m}(1+1/p)$, the number of primitive lines
+modulo $m$ (equivalently the index of $\Gamma_0(m)$).
+Volume is a fixed constant times this index. Small
+left multiplications by matrices $I+O(\epsilon)$ in the
+two factors give \eqref{compar}, absorbing right integral
+basis changes into $\gamma$.
+
+\subsection{The curve}
+
+Set $t(x)=\sqrt{f'(x)}$, $\omega=-\mathcal S f/2$ and
+\[
+ G_1(x)=u_x,\qquad
+ G_2(x)=\begin{pmatrix}t&-t'/t^2\\0&1/t\end{pmatrix}u_{f(x)},
+ \qquad B_{a,i}(x)=a_{P_i}G_a(x)\quad(a=1,2).
+\]
+Write $y_i(x)$ for the pair of classes at level $i$.
+Direct differentiation gives
+$G_2'=(L+\omega U_0)G_2$.
+Hence in the coordinate $v=(x-x_0)/r_i$ the two generators
+are $L$ and $L+r_i^2\omega(x)U_0$.
+In particular, on $0\le v\le1$,
+\begin{equation}\label{curve}
+ y_{i+h}(x)=\big(I,I+O_f(b^h r_i^2)\big)
+                   a_{b^{h/2}}u_v y_i(x_0)
+\end{equation}
+when $b^h r_i^2\le1$. This follows by variation of constants
+and conjugation, which amplifies matrix errors by at most
+$b^h$. For $\omega=0$, $G_2(x)=u_x G_0$ with constant
+$G_0$ not projectively rational. Indeed the bottom row
+is $(f(x),1)/t(x)$, so a projectively rational $G_0$
+would give a rational projective $f$.
+
+Fix $\kappa=1/6$. For $M\ge1$ put
+\[
+ A_{\gamma,i}(x)=B_{2,i}(x)\frac{\gamma}{\sqrt{\det\gamma}}
+                                  B_{1,i}(x)^{-1},\qquad
+ H_i(x)=1+\sup_{1\le\det\gamma\le M}
+    \big(\|A_{\gamma,i}(x)-I\|+r_i^2|\omega(x)|\big)^{-\kappa},
+\]
+where $\gamma$ runs over integral matrices. We suppress
+$M$ in this notation. For fixed $M,i$ the height is bounded
+on the compact chart. In the zero Schwarzian case exact
+identity is impossible by the observation on $G_0$, and only
+finitely many candidates can have bounded matrix norm on
+a fixed chart at a fixed level.
+
+\begin{lemma}\label{drift}
+For $b$ sufficiently large there are absolute
+$\sigma,C_0>0$ such that on a cell $I$ of level $i$ with
+$y_i$ in a fixed compact set,
+\[
+ \frac1{|I|}\int_I H_{i+1}(x)\,\dd x
+ \le b^{-2\sigma}\inf_I H_i+C_* M^{C_0}.
+\]
+The starting index and $C_*$ can depend on the chart,
+compact set and $b$, but not $M$. Also
+$\sup_I H_i\le C\inf_I H_i$ on such cells.
+\end{lemma}
+\begin{proof}
+Write $\rho=r_i^2|\omega(x_0)|$ at the left endpoint.
+The variation of constants formula on a cell transports
+$A_{\gamma,i}$ by conjugation by $u_v$ followed by a
+left error $I+O(\rho)$. Here and below the estimates are
+uniform after increasing the starting index, since
+$|\omega|$ is either zero or bounded away from zero and
+uniformly continuous. Transport in either direction shows
+the comparability assertion, with an absolute constant.
+
+Use bounded representatives of both frames at the left
+endpoint. In a bounded matrix range distinct normalized
+candidates are separated by $\gg_* M^{-2}$. Indeed entries
+before multiplying by the representatives are integers
+divided by square roots of integers through $M$. Comparing
+squares of entries with the same sign gives this separation,
+and opposite signs pose no difficulty. Repeated normalized
+matrices count just once. Unless
+$\rho\le c_* M^{-2}$, the truncation at level $i+1$
+itself proves the asserted bound with the additive term.
+Otherwise only one candidate can contribute more than
+$C_* M^{2\kappa}$ anywhere at level $i+1$ on this cell.
+In fact pulling back such a candidate to $x_0$ at level $i$
+costs at most a fixed multiple of $b$ in distance to
+identity plus $O(\rho)$, so take $c_*$ small and $C_*$
+large. We may assume for this candidate that
+$D=A_{\gamma,i}(x_0)-I$ is as small as desired depending
+on $b$.
+
+The lower left entry of $A_{\gamma,i}(x)-I$ is
+\[
+  p(v)+o(\rho)+O(\rho\|D\|),\qquad
+  p(v)=D_{21}+(D_{11}-D_{22})v-D_{12}v^2
+                         -r_i^2\omega(x_0)v^3/3 .
+\]
+Indeed the leading correction is the integral from $0$ to $v$ of
+$r_i^2\omega(x_0)u_{v-s}U_0u_{s-v}$, with lower left
+entry $-r_i^2\omega(x_0)(v-s)^2$ in the integrand.
+The error is zero when $\omega=0$. Since
+$\operatorname{tr}D=-\det D$, the largest absolute
+coefficient is comparable with $a=\|D\|+\rho$.
+At the next level the lower left entry is multiplied by
+$b$, while the truncation is comparable to $b^{-2}\rho$.
+By increasing the starting index and reducing the allowed
+$\|D\|$, the amplified error is at most half that truncation.
+The resulting denominator in the height is thus at least
+$c b |p(v)|$.
+
+The sublevel estimate
+$|\{v\in[0,1]: |p(v)|\le z\}|\ll(z/a)^{1/3}$
+follows by interpolating at four points spaced by a fixed
+multiple of the measure of the sublevel set. Therefore
+$\int_0^1 |p(v)|^{-\kappa}\,\dd v\ll a^{-\kappa}$.
+Since $\inf_I H_i\gg a^{-\kappa}$, the exceptional
+candidate costs at most $C b^{-\kappa}\inf_I H_i$
+with absolute $C$. Choose, for instance,
+$\sigma=\kappa/4$ and $b$ sufficiently large.
+\end{proof}
+
+\section{Averaging a signed increment}
+
+Choose a nonnegative smooth function $\phi$ on $\R$ equal
+to one on $[-1,1]$ and zero outside $[-2,2]$. Put
+$\Psi(z)=b\phi(bz)-\phi(z)$, so $\int\Psi=0$.
+For a real matrix $B$ of determinant $\pm1$ write
+\[
+           F_B(z)=-\frac{B_{21}+B_{22}z}{B_{11}+B_{12}z}.
+\]
+We work with pairs of matrices in fixed compact sets of
+these manifolds, on which $B_{11}+B_{12}z$ is bounded
+away from zero for all $0\le z\le1$. For two tail laws
+$\alpha,\beta$ as in Lemma~\ref{lawslemma} put
+\[
+ \Phi_j(B,C;\alpha,\beta)
+   =\iint b^j\Psi\big(b^j(F_C(w)-F_B(z))\big)
+                                          \,\dd\alpha(z)\dd\beta(w).
+\]
+
+\begin{lemma}\label{proj}
+If $\delta<1/20$, on any such pair of compact sets
+the integral of $|\Phi_j|$ against the product of the
+invariant volumes is $\ll b^{-j/3}$ for large $n$.
+\end{lemma}
+\begin{proof}
+For fixed matrices push the two measures forward by the
+displayed fractional linear maps. The resulting measures
+$\alpha_1,\beta_1$ obey the same interval estimates with
+a fixed loss. Left multiplying the second matrix by
+$u_{-s}a_{\sqrt\lambda}$ changes its map to $s+\lambda F_C$.
+It suffices by smooth coordinates and a finite covering to
+integrate over translation $s$ and dilation $\lambda$ in
+a fixed compact range with $\lambda>0$, holding the remaining
+coordinate fixed. Indeed this two-dimensional subgroup acts
+freely and local transverse sections have bounded Jacobians.
+
+For either image measure $\xi$ and $R\ge1$,
+$\int_{-R}^R|\widehat\xi(t)|^2\,\dd t
+\ll b^{o(j)}R^\delta$ by a Gaussian majorant and the
+interval estimate. Plancherel in $s$, enlarging its range
+to the whole line, gives the integral in $t$ of
+\[
+ |\widehat\Psi(t/b^j)|^2|\widehat\alpha_1(t)|^2
+                 \int_{\lambda_0}^{\lambda_1}
+                        |\widehat\beta_1(\lambda t)|^2\,\dd\lambda.
+\]
+On $|t|\asymp R\ge1$ the last factor is
+$\ll b^{o(j)}R^{-1+\delta}$. The first factor is
+$O(\min((R/b^j)^2,(R/b^j)^{-4}))$ by the zero integral
+and smoothness. Summing dyadically, including $|t|\le1$
+by the zero at the origin, gives $O(b^{-(1-2\delta)j+o(j)})$.
+Cauchy--Schwarz on the original compact range proves
+the lemma.
+\end{proof}
+
+\subsection{The tube and its frames}
+
+Let $A$ now denote a union of first-coordinate stopped
+cylinders at some level at most $i=n-j$, identified with
+its intersection with the support of $\mu$. For an arbitrary
+measurable subset of this support set
+\[
+ Z_n(A)=\iint_{x\in A} r_n^{-1}
+       \phi\left(\frac{y-f(x)}{f'(x)r_n}\right)
+                                            \,\dd\mu(x)\dd\nu(y).
+\]
+A positive mass pair of stopped cylinders $w,v$ at level $i$
+is relevant if the first is retained and some points of the
+two supports in these cylinders have $|y-f(x)|\le C_f r_i$.
+Take $C_f$ large enough to include every pair contributing
+at level $n$ or $n+1$. The points realizing relevance
+and the entire pair are then within a fixed multiple of
+$r_i$ of the graph.
+
+For every anchor $x_0$ at distance at most $2r_i$ from
+$I_w$ form the matrices
+\[
+ B=B_{1,i}(x_0)
+       \begin{pmatrix}q_w&q'_w\\-p_w&-p'_w\end{pmatrix},
+ \qquad
+ C=B_{2,i}(x_0)
+       \begin{pmatrix}q_v&q'_v\\-p_v&-p'_v\end{pmatrix}.
+\]
+Include the integer parts in the numerators. These are
+basis matrices of determinant $\pm1$ in the two lattices
+and lie in compact sets as in Lemma~\ref{proj}. For example
+the top row of $C$ is
+$t(x_0)(q_v,q'_v)/P_i+O(r_i)$, and both bottom entries
+are bounded by relevance and the convergent estimates
+$|q_v V_v(z)-p_v|,|q'_v V_v(z)-p'_v|\ll1/q_v$.
+For $x=V_w(z)$, $y=V_v(w')$ we get
+\begin{equation}\label{anchors}
+ F_B(z)=\frac{x-x_0}{r_i},\qquad
+ F_C(w')=\frac{y-f(x_0)}{f'(x_0)r_i}+O(r_i).
+\end{equation}
+Thus the contribution of the pair to $Z_{n+1}(A)-Z_n(A)$,
+divided by $\mu(I_w)\nu(I_v)/r_i$, equals
+$\Phi_j(B,C;\alpha,\beta)+O(b^{2j}r_i)$ with the actual
+conditional laws. This uses Taylor's theorem for $f$ and
+$f'$ on the chart. Replacing the laws by representatives
+from Lemma~\ref{lawslemma} with $K=6$ costs $O(b^{-4j})$.
+
+There is consequently a single nonnegative smooth function
+$\psi_j$ on $Y$, supported on a fixed compact set, such that
+for every relevant pair and every such anchor the absolute
+normalized contribution is bounded by the corresponding
+basis summand of $\psi_j(y_i(x_0))$. Moreover
+\begin{equation}\label{smoothcost}
+ \int_Y\psi_j\,\dd m_Y\le b^{-j/4},\quad
+ \|\psi_j\|_\infty\le b^{2j},\quad
+ S(\psi_j)+\|\psi_j\|_{C^1}\le b^{C_3j}
+\end{equation}
+for an absolute $C_3$ and all sufficiently large $n$.
+To construct it multiply
+$(\Phi_j^2+b^{-2j})^{1/2}+b^{-j}$ by smooth matrix cutoffs
+equal to one on the required compact sets and supported
+in slightly larger sets with the same denominator bounds.
+Sum over both lists of tail laws and all ordered bases
+of both lattices, allowing both orientations. On the compact
+support the number of such bases is uniformly bounded,
+since two of them differ by a bounded integral matrix.
+Unfolding the Haar integral over bases gives the claimed
+integral by Lemma~\ref{proj} and the subexponential list
+sizes. Derivatives of each fixed order $h$ cost at most
+$b^{C(h)j}$ by differentiation under the integrals and
+the indicated smoothing. The fixed Sobolev order gives
+$C_3$. Different stopped prefixes yield different ordered
+bases: the maps of $[0,1]$ and the disjoint interiors of
+the stopped cylinders distinguish them.
+
+\section{A uniform increment inequality}\label{increment}
+
+Let $A_k$ be decreasing unions of first-coordinate stopped
+cylinders at their respective levels $k$, with the full
+support up to a fixed starting level. They may be chosen
+arbitrarily thereafter. Write $Z_k=Z_k(A_k)$.
+For a grid cell $I$ at level $k$ put
+\[
+ W_k(I)=r_k^{-1}
+      \sum_{w,v}\mu(I_w)\nu(I_v)
+\]
+where the sum uses all positive mass pairs stopped at $k$
+having witnesses $x\in I_w\cap I\cap A_k$,
+$y\in I_v\cap\supp\nu$, $|y-f(x)|\le C_f r_k$.
+Take $C_f$ as in the preceding section. If a pair witnesses
+a cell then its ancestors witness all ancestor cells.
+Cells of positive weight have $y_k$ in a fixed compact
+set throughout the cell by the basis argument of
+\eqref{anchors}. We use a fixed large starting level $k_0$
+so all such cells are in the chart, the stopping rules
+apply after the initial prefixes, and Lemma~\ref{drift}
+applies.
+
+For an integer $c_0$ depending only on the chart, increasing
+$k_0$ as necessary, we have
+\begin{equation}\label{weight}
+ \sum_I W_k(I)\ll Z_{k-c_0},\qquad
+ W_l(I')\le b^{o(j)}b^{-(1-2\delta)(l-k)}W_k(I)
+\end{equation}
+if $k_0\le k\le l\le n$ and $I'\subset I$.
+For the first inequality each cylinder pair is counted
+at most a bounded number of times, $A_{k-c_0}$ contains
+the entire first cylinder on the support, and the bump at
+$k-c_0$ equals one on the pair by bounded distortion of $f$
+and $\min f'>0$. For the second, inside each ancestor pair
+the descendants in question are contained in two intervals
+of lengths $O_f(r_l)$ around $I'$ and $f(I')$. Apply
+Lemma~\ref{lawslemma} in the two ancestor cylinders, then
+include the change in normalization. This estimate over
+an entire run is used only once, without accumulating a
+$b^{o(j)}$ loss at each step.
+
+\begin{lemma}\label{hist}
+Let $\overline H_k(I)$ be the cell mean of $H_k$ at
+parameter $M$. For $\delta<\sigma/4$, $k_0\le h\le n$,
+\begin{align*}
+ \sum_I W_h(I)\overline H_h(I)
+ \ll b^{o(j)}\bigg(&M^{C_0}\sum_{k=k_0}^h b^{-\sigma(h-k)}
+                                          Z_{k-c_0}\\
+ &+b^{-\sigma(h-k_0)}
+       \sup_{\text{chart}}H_{k_0}\, Z_{k_0-c_0}\bigg).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Use a barrier $C_4 M^{C_0}$ with $C_4$ large enough that
+when the parent mean is above the barrier, the sum of child
+means is at most $b^{1-3\sigma/2}$ times the parent mean
+by Lemma~\ref{drift}. At or below the barrier the child
+sum is $O_b(M^{C_0})$. Retain only cells of positive
+weight. Group the terminal cells by the last ancestor
+at or below the barrier, including the terminal cell
+itself if appropriate. For a fixed last ancestor at $k$
+the sum of means at $h$ is
+$O_b(b^{(1-3\sigma/2)(h-k)} M^{C_0})$ by iterating the
+first inequality after the first step. For cells without
+such an ancestor use the initial mean in place of the
+barrier. Multiply by the bound on descendant weights in
+\eqref{weight} and sum over ancestors.
+\end{proof}
+
+\subsection{Choice of scales}
+
+Fix $\sigma$ as in Lemma~\ref{drift} and
+$0<\epsilon<\sigma/4$. Set $R=b^{\alpha j}$ where
+$\alpha\kappa_0>C_3+2$. Choose an integer $a$ so large
+that $a>2 A_0\alpha$ and
+\begin{equation}\label{choose}
+               \kappa a/2 > 6+(C_0+1)\alpha .
+\end{equation}
+Take $M=C_5 R$ with $C_5$ large enough for \eqref{compar}.
+Set $i=n-j$, $h=i-aj$. Require $j(n)$ sufficiently slow
+that
+\begin{equation}\label{initial}
+ \sup_{\text{chart}}H_{k_0}(\cdot;C_5 b^{\alpha j(n)})
+                                       \le b^{\sigma n/4}
+\end{equation}
+for large $n$. This is possible by boundedness for each
+fixed parameter. It puts no restriction on the quality
+of rational approximation to a real projective map.
+Choose $\delta>0$ with
+$\delta<\min(1/20,\sigma/4)$ and
+\[
+              2a\delta+(a+1)\epsilon<1/16,
+\]
+reducing $\epsilon$ first if necessary. These constants
+are absolute. Now choose the lower bounds for the levels
+and lengths in Lemma~\ref{lawslemma}. The compact sets
+and $k_0$ can be chosen solely in terms of the fixed
+charts, digit bounds and $b$, independently of schedules
+and removals. Thus \eqref{initial} precedes the choice
+of increasing word lengths.
+
+\begin{proposition}\label{incr}
+For all sufficiently large $n$, uniformly in the decreasing
+families above,
+\[
+ |Z_{n+1}(A_i)-Z_n(A_i)|\le \eta_n M_n,\qquad
+ \eta_n=b^{-j(n)/10},\qquad
+ M_n=\max_{k_0-c_0\le k\le n} b^{-\epsilon(n-k)} Z_k .
+\]
+\end{proposition}
+\begin{proof}
+Assign each contributing pair at $i$ to a cell of level $i$
+containing one witness, then to its ancestor $I$ at level
+$h$. Every point of the assigned fine cell is an allowed
+anchor for that pair. By \eqref{anchors} and the construction
+of $\psi_j$, the absolute signed contribution is bounded
+by its normalized weight times the average of its basis
+summand over that cell. Its weight is at most
+\[
+     b^{o(j)} b^{-(1-2\delta)aj} W_h(I)
+\]
+by \eqref{weight}. Summing the distinct summands and
+changing cell averages to the parent average gives
+\begin{equation}\label{finetocoarse}
+ |Z_{n+1}(A_i)-Z_n(A_i)|\le
+ b^{2\delta aj+o(j)}
+      \sum_{I} W_h(I)\frac1{|I|}\int_I \psi_j(y_i(x))\,\dd x .
+\end{equation}
+Only active parents matter. The factor $b^{aj}$ converting
+averages is paid once, since at a given anchor there is
+one fine cell and the contributing bases are distinct.
+
+Apply \eqref{eqd}--\eqref{diagcase} at the left endpoint
+of such a parent with $H=b^{aj}$. By \eqref{curve} and
+\eqref{smoothcost} the error of replacing the curve by
+the unipotent segment is $O_f(b^{(a+C_3)j}r_h^2)$,
+negligible by \eqref{slow}. In the equidistributed case
+the mean is $\ll b^{-j/4}$. In the other case
+\eqref{compar} and $a>2A_0\alpha$ imply
+$\overline H_h(I)\gg b^{\kappa aj/2}$ by comparability
+of the height and $r_h^2\ll b^{-aj}$. Thus the right side
+of \eqref{finetocoarse} is bounded by
+\[
+ b^{2\delta aj+o(j)}
+ \left(b^{-j/4}Z_{h-c_0}
+       + b^{2j-\kappa aj/2}\sum_I W_h(I)\overline H_h(I)\right)
+\]
+up to a fixed factor. Lemma~\ref{hist} and \eqref{initial}
+bound the sum by
+$b^{o(j)}M^{C_0} b^{\epsilon(n-h+c_0)}M_n$ up to a constant.
+Indeed the geometric series converges and the initial term
+is exponentially small in $n$ on this scale. The choices
+above prove the proposition.
+\end{proof}
+
+\section{Upper bounds and the supply of initial mass}
+
+First use the upper constructions with no removals.
+Proposition~\ref{incr} gives $M_{n+1}\le(1+\eta_n)M_n$,
+hence $Z_n\le b^{o(n)}$. Each level $n$ pair meeting
+the graph in the product of the supports contributes at
+least $c b^{-n(d+e-1+2C/l)-O_A(l+1)}$ to $Z_{n-c_0}$
+by Lemma~\ref{lawslemma}, increasing $c_0$ if necessary.
+Cylinders of the first arm cover the corresponding part
+of the graph in the parameter interval. Thus its upper
+box dimension is at most $d+e-1+2C/l$. Every pair satisfying
+the two sublevels belongs, for this fixed $l$, to one of
+countably many such products by eventual admissibility.
+The packing dimension is bounded by the supremum of these
+upper box dimensions. Letting $l\to\infty$ proves the
+upper bound in Theorem~\ref{main}.
+
+For later use $D$ is right continuous at all these levels.
+Indeed for fixed $l$ the admissible finite family is unchanged
+on a sufficiently small right neighbourhood of $T$, and
+the upper covering argument in one arm gives dimension
+at most $d+C/l$ there. This also follows directly from
+the bound $8$ in Lemma~\ref{words} and the exponential
+decrease of cylinder diameter.
+
+\begin{lemma}\label{crude}
+For the lower constructions the fixed prefixes can be
+chosen inside the specified charts so that without removals
+\[
+                        Z_n\ge b^{-\epsilon n/2}
+\]
+for all sufficiently large $n$. The threshold on $T,U$
+can be taken absolute.
+\end{lemma}
+\begin{proof}
+We construct a set of simultaneous bounded-digit points of
+dimension arbitrarily close to one. Here the subdivision
+base $B$ is a separate large integer. Choose a closed
+starting interval of length $\rho_0$ so small that
+$\lambda\le f'\le2\lambda$ there for some $\lambda>0$,
+and both coordinates stay in the interiors of integer
+charts. At scale $\rho_i=\rho_0 B^{-i}$ use the denominator
+cutoffs
+\[
+ Q_i=(10\rho_i)^{-1/2},\qquad Q'_i=(20\lambda\rho_i)^{-1/2}.
+\]
+Inside a parent of length $\rho_i$ remove the closed
+children of length $\rho_{i+1}$ meeting the intervals
+$|x-p/q|\le c/q^2$ for $Q_{i-1}\le q<Q_i$ and their
+second-coordinate counterparts $|f(x)-p/q|\le c/q^2$
+for $Q'_{i-1}\le q<Q'_i$. Use these formulas also at
+$i=0$ for the preceding cutoffs. With $c=1/(1000B^2)$
+each excluded interval in the first coordinate, or
+preimage in the second, has length at most $\rho_{i+1}/10$.
+Distinct reduced rationals under the cutoff are separated
+by at least $10\rho_i$ or $20\lambda\rho_i$, respectively.
+Consequently at most six children in total are lost.
+Retain exactly $B-6$ and give them equal weights, obtaining
+an interval mass bound $O(s^\tau)$ at length $s$ for
+$\tau=\log(B-6)/\log B>1-\epsilon/8$, by choosing $B$
+large. We may discard the countable set of points with
+either coordinate rational.
+
+For each remaining point both expansions eventually have
+digits bounded by $1/c+1$, by the convergent inequalities.
+Choose $T,U>1/c+4$. By countable partition take prescribed
+finite initial prefixes in both arms after which the digit
+bound holds, retaining positive measure. We can make the
+initial cylinders as small as needed. All remaining points
+then belong to the supports of the lower constructions
+since the subsequent digits always pass the robust tests.
+There are $\gg r_n^{-\tau}$ distinct level $n$ pairs
+hitting this set. By Lemma~\ref{lawslemma} and right
+continuity, each contributes at least $b^{-n(1+o(1))}$
+to $Z_{n-c_0}$ since $d,e\le1$. This gives the asserted
+estimate after shifting indices.
+\end{proof}
+
+\section{Arbitrary gauges and exact levels}\label{gauge}
+
+Put $s=d+e-1$ and fix a gauge $g$ as in Theorem~\ref{main}.
+We specify the lower schedules. For each sufficiently large
+length $l$, choose $m(l)$ as the largest integer $1\le m\le l$
+such that
+\[
+ D(T+1/m)-d\ge l^{-1/2},\qquad
+ D(U+1/m)-e\ge l^{-1/2}.
+\]
+Strict increase on the terminal ray ensures these choices
+exist and $m(l)\to\infty$. Use levels $T+1/m(l)$ and
+$U+1/m(l)$. Put
+\[
+       a_k=\big|k^{-1}\log_b g(r_k)+s\big|.
+\]
+For the already chosen $j(n)$ and $\eta_n$ choose the
+length schedule so slowly that in addition to \eqref{slow},
+\begin{equation}\label{pay}
+ \sqrt{L_k}\left(a_k+k^{-1/2}
+             +\frac1k\sum_{n\le 2k}\eta_n\right)\to0 .
+\end{equation}
+All entries in parentheses tend to zero. Each unit increase
+can therefore be delayed to a digit position whose square
+root exceeds the indices needed for the next bounds, and
+we can take successive positions separated by factors
+at least four. Initial finitely many values of $\eta_n$
+do not matter.
+
+For a positive constant $c_1$ and all large $k$, each
+level $k$ first cylinder has mass at most
+\begin{equation}\label{gain}
+          b^{-k(d+c_1/\sqrt{L_k})}
+\end{equation}
+and the second arm obeys the corresponding estimate with
+$e$. Indeed each complete word of length $l$ gains
+$q_w^{-2/\sqrt l}$ compared to exponent $d$, absorbing
+both the normalization and the cost of the join while
+retaining at least half the gain for sufficiently large
+minimum length. Sum in logarithms, using
+$\log q_w\gg l$, $l\le L_k$ and $\log q_{\rm stopped}
+=(k/2)\log b+O_A(1)$. The last unfinished word and fixed
+prefix cost $O_A(L_k+1)$ in the logarithm, negligible by
+\eqref{slow}. Increasing the minimum length merely delays
+the start of the schedule.
+
+\subsection{Removal at variable levels}
+
+Without removals choose an arbitrarily large index $n_0$
+at which $M_{n_0}=Z_{n_0}>0$. Such indices exist because
+$b^{\epsilon n}Z_n$ is unbounded by Lemma~\ref{crude}.
+Fix one beyond which Proposition~\ref{incr} holds and
+$1-2\eta_n\ge b^{-\epsilon}$, with $\eta_n<1/4$.
+Set $P^*_{n_0}=1$, $P^*_{n+1}=(1-2\eta_n)P^*_n$.
+Remove arbitrary first cylinders at levels $k>n_0$, the
+number requested at level $k$ being $N_k$, and call the
+remaining families $A_k$. Descendants of removed cylinders
+stay removed. Then
+\begin{equation}\label{rem}
+ Z_{n+1}\ge Z_n-\eta_n M_n-E_n,\quad
+ E_n=C\sum_{n-j(n)< k\le n+1}
+           b^{n+1-k}N_k b^{-k(s+2c_1/\sqrt{L_k})}.
+\end{equation}
+In fact $Z_n(A_i)\ge Z_n$ for $i=n-j(n)$, and after the
+increment at $A_i$ we need only charge the removals since
+$i$. For a removed first cylinder at $k$, the second
+points contributing to $Z_{n+1}$ lie in an interval of
+length $O_f(r_k)$, meeting $O_{f,A}(1)$ second cylinders
+at $k$. Apply \eqref{gain} twice and the factor $b^{n+1}$
+from the tube.
+
+If removals start at $K>n_0$, then
+\begin{equation}\label{discount}
+ \sum_{n\ge n_0} E_n/P^*_{n+1}\le
+                      \xi_K\sum_{k\ge K} N_k g(r_k),
+                 \qquad \xi_K\longrightarrow0 .
+\end{equation}
+Indeed a fixed $k$ occurs only for
+$k-1\le n\le k+O(\sqrt k)$, hence $n\le2k$ for large $k$.
+The cost of summation, the factors $b^{n+1-k}$ and
+$1/P^*_{n+1}$ in base-$b$ logarithms is
+$O(\sqrt k+\sum_{n\le2k}\eta_n)$.
+Together with $k a_k$ this is $o(k/\sqrt{L_k})$
+by \eqref{pay}. This proves \eqref{discount}.
+
+If the left hand side of \eqref{discount} is smaller than
+$Z_{n_0}/2$, then all $Z_n$ stay positive. In detail let
+$R_n=Z_n/P^*_n$. Inductively
+\[
+             R_{n+1}\ge R_n-E_n/P^*_{n+1}.
+\]
+For the induction step the earlier inequalities give
+$R_n\ge Z_{n_0}/2$ and $\max_{n_0\le k\le n}R_k\le 2R_n$.
+Since $P^*_{k+1}/P^*_k\ge b^{-\epsilon}$ and $n_0$
+is a record, also $M_n\le 2Z_n$. Apply \eqref{rem}.
+This proves the induction without a summability assumption
+on the $\eta_n$.
+
+\subsection{Conclusion}
+
+Let $F=\{x\in\supp\mu:f(x)\in\supp\nu\}$, compact.
+For a cover of $F$ by intervals of sufficiently small
+positive lengths $t$, use $k$ with $r_k\le t<b r_k$.
+Remove all level $k$ cylinders meeting that interval,
+at most $O_{A,b}(1)$ by the length bound. Monotonicity
+gives $g(r_k)\le g(t)$. A singleton can instead be covered
+by an interval of arbitrarily small extra cost. For any
+fixed total cost bound, \eqref{discount} is less than
+$Z_{n_0}/2$ once the cover is sufficiently fine. Hence
+$Z_n>0$ at every later level. This is impossible: the
+sets of retained first points are nested compact sets
+(cylinders are relatively clopen), and taking a limit of
+contributing pairs would give a point of $F$ never removed.
+It follows that $\HH^g(F)=\infty$.
+
+All points in $F$ satisfy the two sublevels. Points missing
+one of the exact equalities lie in countably many sets
+with a strictly smaller level in one coordinate, taken
+still in the terminal ray by increasing $T_0$ in the
+theorem. The upper bound and strict increase give each
+such set dimension strictly below $s$, hence zero
+$\HH^g$ measure since $g(r)=r^{s+o(1)}$. This proves
+the lower bound for exact levels. The upper packing bound
+already proved completes Theorem~\ref{main}. On analytic
+intervals the exceptional countable points in the chart
+reduction have dimension zero, and every open interval
+contains a chart for the lower bound.
+
+\section{Independent prescriptions in finite quotients}\label{full}
+
+A single scalar level records only the largest peak. We now
+separate peaks according to the whole ordered convergent
+basis, in every finite quotient at once. Congruence data
+using only the projective class of one convergent were
+studied for a single coordinate in \cite{congruence}.
+The following construction includes noncongruence
+quotients and keeps both coordinates on the same curve.
+
+Let $\Gamma=\mathrm{GL}_2(\Z)$, $\widehat\Gamma$ its
+profinite completion. This is compact metrizable since
+$\Gamma$ is finitely generated. We use a cofinal nested
+sequence of finite quotients $G_m$ starting with the
+trivial one, with projections $\pi_m$. One may equally use
+any such tower of quotient groups and its inverse limit.
+Write
+\[
+ J_a=\begin{pmatrix}0&1\\1&a\end{pmatrix},\qquad
+ g_i(x)=\begin{pmatrix}1&\lfloor x\rfloor\\0&1\end{pmatrix}
+              J_{a_1}\cdots J_{a_i},\quad
+ h_i(x)=a_{i+1}+[0;a_i,\ldots,a_1]+[0;a_{i+2},\ldots].
+\]
+The two columns of $g_i$ are consecutive convergents in
+increasing order of index. For a finite quotient put
+\[
+ L_{x,m}(c)=\limsup_{\substack{i\to\infty\\\pi_m(g_i(x))=c}}
+                         h_i(x),
+ \qquad L_x(\xi)=\inf_m L_{x,m}(\pi_m\xi),
+\]
+with value zero for a finite set of visits. We use $L_x$
+only for bounded-digit $x$. Then it is upper semicontinuous,
+and its maximum on $\pi_m^{-1}(c)$ equals $L_{x,m}(c)$:
+at each refinement the finite maximum of the child values
+is the parent value, so follow a maximizing chain.
+
+Let $F$ be any finite upper semicontinuous function on
+the inverse limit with $F\ge T_0$, increasing the absolute
+threshold if needed. Put $F_m(c)=\max_{\pi_m\xi=c}F(\xi)$.
+Then $F=\inf_m F_m\circ\pi_m$ by compactness, and
+$V=\max F<\infty$. A family of finite data in $[T_0,V]$
+comes from such a function exactly when parent values
+are maxima of child values. Denote by $d_m(F_m)$ the pressure
+zero defined below, and $d(F)=\inf_m d_m(F_m)$.
+
+\begin{theorem}\label{tower}
+For two arbitrary such functions $F,G$ and $f,J$ as in
+Theorem~\ref{main},
+\[
+ \dimH\{x\in J:L_x=F,\ L_{f(x)}=G\}
+ =\dimP\{x\in J:L_x=F,\ L_{f(x)}=G\}
+ =d(F)+d(G)-1 .
+\]
+This holds also for either or both pointwise sublevel
+conditions. The exact set has infinite Hausdorff measure
+for every gauge of this logarithmic exponent. In one
+coordinate alone the corresponding dimensions equal
+$d(F)$. No uniform continuity, common value distribution
+or relation between $F,G$ is imposed.
+\end{theorem}
+
+For decreasing $f$ we apply the proof to $-f$. This can
+be done without losing frame information. Eventually
+$g_j(-y)=\diag(-1,1)g_i(y)$ with the indices shifted by
+one and the same peak values. Indeed for fractional part
+$[0;a_1,a_2,\ldots]$ the complement has expansion
+$[0;1,a_1-1,a_2,\ldots]$ if $a_1>1$ and
+$[0;a_2+1,a_3,\ldots]$ otherwise. Multiplying the digit
+matrices verifies the formula after the changed prefix.
+Use the translated prescription on the second tower.
+Its pressure is unchanged since starting states are
+maximized over.
+
+\subsection{Pressure and finite witnesses}
+
+We supply the details extending the finite group argument
+of \cite{congruence}. At a fixed quotient write $R_c=F_m(c)$,
+$U_*=\min R_c$. From starting state $g\in G_m$ the test
+for a split $u a v$ becomes
+\[
+       a+\min I_{\rev u}+\min I_v\le R_{gJ_u},
+                \qquad J_u=J_{u_1}\cdots J_{u_{|u|}},
+\]
+with projection understood. Again use maxima for robust
+words. Let $Z_l(p)$ be the maximum over starting states of
+the sum of $q_w^{-2p}$ on admissible words of length $l$,
+and $Y_l(p)$ the robust counterpart. The pressure
+$\inf_{l\ge1}l^{-1}\log Z_l(p)$ is a limit by inheritance
+with updated state, and has a unique zero $d_m(R)$ tending
+to one uniformly as $U_*\to\infty$, as in Lemma~\ref{words}.
+Refinement can only lower this zero.
+
+\begin{lemma}\label{towerword}
+At $p=d_m(R)$ one has $1\le Z_l(p)\le C_m$ uniformly
+in $l$ and the levels, and $Y_l(p)\ge1/2$ at arbitrarily
+large lengths. A strict increase in any one entry with
+the others unchanged strictly increases the zero.
+\end{lemma}
+\begin{proof}
+The digits $1,2$ give words connecting any two states
+of lengths bounded by $C'_m$. Indeed $J_1^{-1}J_2$ and
+$J_2J_1^{-1}$ are the two elementary shears, generating
+$\SL_2(\Z)$ by the Euclidean algorithm, and $J_1$ has
+determinant $-1$. In finite groups inverses are positive
+powers. Such digits are safe for arbitrary neighbouring
+tails. Thus $Y_l(p)$ is bounded in terms of $m$ alone.
+Otherwise select a common end state carrying at least
+$1/|G_m|$ of the maximal robust sum, append a fixed return
+word and concatenate independently. If the sum after
+these bounded losses and the join cost exceeds one,
+the pressure is positive.
+
+For the end removal estimate use a centered factor of
+length $2i+1$ as in Lemma~\ref{words}. For a fixed starting
+state and left arm the threshold is fixed. At most three
+digits can be central and each is $\ge U_*-2$. The possible
+right arm intervals lie in an interval of length $O(2^{-i})$.
+At exponent one the sum of products of the two arm weights,
+counting the possible digits but omitting their weights,
+is thus $O(2^{-i})$ by disjoint interiors. At exponent
+$3/4$ it is $O(\zeta(3/2)^{2i})$. Interpolate by H\"older
+and restore the central weight to obtain the uniform bound
+$C U_*^{-2p}\rho^i$ for some $\rho<1$ and $p$ near one.
+For a removed piece at the right end fix the preceding
+word first to know its starting state. On the left end
+take the maximum over states on the remaining piece.
+Consequently
+\[
+ Z_l(p)\le Y_l(p)+2C U_*^{-2p}
+           \sum_{2i+1\le l}\rho^i Z_{l-2i-1}(p).
+\]
+Choose $T_0$ so the coefficient sum is less than $1/4$.
+This bounds $Z_l$ by induction and taking upper limits
+gives the claimed robust subsequence, since $Z_l(p)\ge1$.
+
+For strictness write $R'$ for the increased array. At a
+specified state $c$ a finite string can force a central
+peak inside any open subinterval of $(R_c,R'_c)$, with
+all other positions safe. By Hall's sum theorem
+\cite{hall} the sum of two continued fractions with
+digits through four contains an interval of length greater
+than one. Translate by a positive integer central digit
+and truncate the two arms far enough that the entire
+range of the peak is inside the chosen open interval.
+Precede the reversed left arm by a connecting word setting
+the central state to $c$, and follow with a return word.
+This gives a fixed robust $R'$ loop based at identity
+with a unique forced violation of $R$.
+
+At arbitrarily large lengths take robust $R$ words from
+one starting state to one end state of total $p$-weight
+at least $1/(2|G_m|)$. Pass to a subsequence fixing both
+states and use fixed connections before and after to make
+identity loops. Append the forced loop to each such loop.
+There is an absolute-in-length positive lower bound on
+the total $p$-weight at each chosen length. The resulting
+loops concatenate injectively: for a concatenated word
+evaluate all actual peaks with fixed exterior tails.
+Exactly the forced centres violate $R$, determining the
+ends of the appended loops by their fixed offset and
+hence the decomposition. Choose finitely many lengths
+with total weight larger than four. Concatenations of
+$k$ loops have total weight growing exponentially in $k$
+even after join losses and have only $O(k)$ possible lengths
+bounded above and below by positive multiples of $k$.
+Thus the $R'$ pressure at $p$ is positive, as required.
+\end{proof}
+
+\subsection{Passing to both inverse limits}
+
+For the upper bound at a fixed finite quotient use all
+length-$l$ admissible words from \emph{some} state, ignoring
+agreement of states between words. Their sum at the zero
+lies between $1$ and $|G_m| C_m$, also for partial word
+estimates by inheritance. Every sublevel point eventually
+uses only these words, because a failing block at its
+actual state incurs a positive excess from a finite list.
+Consequently the upper proof applies for sufficiently large
+$l$ depending on the quotient: in Lemma~\ref{lawslemma}
+the fixed factors per join now depend on $m$, absorbed
+by first taking $l$ large. This gives
+$d_m(F_m)+d_m(G_m)-1$ after letting $l$ grow. Take the
+infimum in $m$. The one-coordinate upper bound follows
+from the same covers.
+
+For the lower bound write $d=d(F)$, $e=d(G)$.
+Epoch $m$ in the first arm uses the array
+$R=F_m+1/m$ with pressure zero $p_m>d$ by
+Lemma~\ref{towerword}. In fact $p_m\to d$: for each
+earlier quotient the array is bounded above by its
+pullback enlarged by $1/m$, and finite-quotient pressure
+zeros are right continuous by the fixed-length upper
+bounds. Make the same choices in the other arm with
+zeros $p'_m>e$. Put
+$\beta_m=\min(p_m-d,p'_m-e,1/m)>0$.
+
+At epoch $m$ use blocks of a common length $l_m$ in
+each arm (the two arms may have different lengths).
+Their laws depend on the entering state as follows.
+\begin{enumerate}
+\item From the prescribed entering state use safe connections
+and Hall strings to put a peak in
+$(F_m(c),F_m(c)+1/m)$ at each $c\in G_m$ in turn.
+All other digits of this part are at most four.
+Use a final connection to a fixed starting state for
+the following part. All these lengths have a finite
+bound depending on the epoch only.
+\item Choose a robust family at a large good length
+from Lemma~\ref{towerword}, with total weight at least
+$1/2$ from the chosen state. Give these words probabilities
+proportional to $q_w^{-2p_m}$. The state for this family
+is selected first, before arranging the connections.
+\item Append ones to make the total length independent
+of the entering state. The padding needed is bounded in
+terms of the epoch alone by taking the total length to be
+the good length plus an upper bound for the first part.
+\end{enumerate}
+The whole block is robust for the enlarged array.
+For each fixed quotient, all later tests imply its
+bounds with an error tending to zero. For each of its
+states, among the Hall strings at every later epoch is
+one for a refining state whose value equals the original
+maximum. Thus every path has exactly the prescribed
+profile provided every epoch contains at least one block.
+There is no need to subtract a set of smaller dimension
+for a single state in the inverse limit.
+
+We detail the uniform estimates in this construction.
+The cost in log probability of using connectors, prescribed
+strings, normalization and one join, relative to the
+$p_m$ denominator weight of the entire block, is bounded
+above in absolute value by a finite $C(m)$ independent
+of the good length, by Lemma~\ref{towerword}. Choose the
+good length so large that these costs consume at most
+half the gain from $\beta_m$ in the denominator exponent.
+We may further take $\log |G_m|\le l_m$.
+Writing $L_k$ for the largest block length used through
+digit $k^2$ in either arm, and $\beta^*_k$ for the
+minimum of the gains $\beta_m$ used up to there, we have
+for the first arm
+\begin{equation}\label{blockgain}
+ \mu(I_w)\le b^{-k(d+c_2\beta^*_k)}
+\end{equation}
+on stopped cylinders at $k$, and similarly in the second.
+Indeed the complete blocks give this gain up to an
+$O_A(L_k+1)$ logarithmic loss for the final partial
+block and initial prefix. For conditional interval bounds
+one may now discard both partial blocks, costing
+$\exp(O_A(L_n))$ when their locations are within the
+scheduled range. To handle arbitrarily remote endings
+of a tail estimate, we only need the interval bound to
+resolution $b^{-Kj}$ for some fixed large $K$, since the
+other estimates at longer ranges in \eqref{weight} use
+stopping through $n$. More explicitly, Fourier integration
+in Lemma~\ref{proj} past frequency $b^{3j}$ is negligible
+even with the trivial Fourier bound, and for conditional
+intervals inside the stopping range it is enough to use
+the first $O_{b,A}(n+j)$ digits. Thus $n^2$ suffices for
+all losses. Every positive mass partial block has at
+least one completion of probability $\exp(-O_A(L_k))$
+or larger. This also gives the two-sided mass estimate
+$b^{-k(d+o(1))}$ since $p_m\to d$, with the analogous
+one in the other arm.
+
+Choose epoch boundaries at deterministic digit positions,
+always at ends of whole blocks in each arm, separated
+by factors at least four. Delay these boundaries until
+$L_n=o(j(n))$ and
+\[
+  \frac{a_k+k^{-1/2}+k^{-1}\sum_{n\le2k}\eta_n}{\beta^*_k}
+                    \longrightarrow0 .
+\]
+This is possible since all block lengths and gains can
+be chosen first. It justifies the absorption of the final
+loss in \eqref{blockgain}. The conditional law lists
+still have size $b^{o(j)}$. In the recording argument
+of Lemma~\ref{lawslemma}, include the epoch, current
+partial block, its entering state and, if a change is
+near, the entering state of this same block in the next
+quotient. The projected state and all successive updates
+are determined by these data and the sampled digits.
+There are at most $\exp(O_A(L_n))\,O((j+1)^4)$
+possibilities if block lengths increase strictly: there
+are at most $L_n$ relevant epoch indices, and at most
+one change in the next $O_K(j)$ digits. Consequently
+Proposition~\ref{incr} applies with the same absolute
+constants. In particular no quantitative mixing estimate
+on the finite groups has been used.
+
+One initialization issue remains. Forcing Hall strings
+from the first block would remove the small-digit set in
+Lemma~\ref{crude}. Begin instead with a preparatory epoch
+using only the scalar robust laws at levels
+$\max F+1,\max G+1$, fixed sufficiently long block lengths
+and the prefixes from Lemma~\ref{crude}. Their scalar
+dimensions are strictly above $d,e$ by strict increase
+and the trivial quotient, so include this fixed positive
+gain in the minima above. For this preliminary construction
+run indefinitely the mass lower bound of Lemma~\ref{crude}
+holds: the same proof at fixed lengths gives an additional
+$O(1/l)$ in the exponent, made less than $\epsilon/8$ by
+the choice of lengths. Take a late record for
+$b^{\epsilon n/2}Z_n$ (use $\tau>1-\epsilon/8$ and
+the indicated fixed-length error to obtain unboundedness).
+At this index $n_0$ all earlier terms in $M_{n_0}$ have
+a strict margin. Delaying the first change preserves this
+record for $M_{n_0}$ because the finitely many integrals
+through $n_0$ vary by arbitrarily little when the measures
+agree on a sufficiently long initial digit law.
+
+For precision, the starting index of the increment estimate
+can be chosen before this delay. Impose deterministic upper
+envelopes on $L_n$ growing to infinity with $L_n\le
+\sqrt{j(n)}$ eventually, allowing the fixed preparatory
+lengths at early times. All constants for the compact
+sets are fixed by the common digit bound and initial
+prefixes. The estimates for complete blocks and conditional
+laws above are uniform under these envelopes, including
+a transition from the preparatory epoch. Further delays
+preserve the bounds. Thus the record lies beyond the
+required starting index for the final construction.
+Apply \eqref{rem}--\eqref{discount} with $c_2\beta^*_k$
+in place of $c_1/\sqrt{L_k}$. The exact profile set has
+infinite measure as asserted. In one arm the estimate
+\eqref{blockgain} alone gives the lower bound by the
+interval mass principle. This finishes Theorem~\ref{tower}.
+
+\section{Two rational projective orbits at once}\label{orbits}
+
+Let $\mathcal B$ be any family of rational projective maps
+including the identity. Represent each by a primitive integral
+matrix $B$, and put $m_B=|\det B|$. For $\xi\in\widehat\Gamma$
+let $v$ be the second column of its reduction modulo $m_B$.
+Set
+\[
+ w_B(\xi)=\gcd((Bv)_1,(Bv)_2,m_B)^2/m_B,\qquad
+ F(\xi)=\inf_{B\in\mathcal B}\frac{T_B}{w_B(\xi)}.
+\]
+At modulus one the weight is one. Suppose
+$\inf_{B\in\mathcal B}T_B/m_B\ge T_0$, so $T_0\le F\le T_I$
+and $F$ is upper semicontinuous. Use an independent family
+$\mathcal C$ with levels $U_C$ and function $G$ satisfying
+the same hypotheses.
+
+\begin{corollary}\label{dualorbit}
+Under the hypotheses on $f,J$ in Theorem~\ref{main},
+the system
+\[
+              k(Bx)=T_B,\quad k(Cf(x))=U_C
+           \qquad(B\in\mathcal B,\ C\in\mathcal C)
+\]
+has a solution in $J$ if and only if
+\[
+          T_B=\max_{\widehat\Gamma} w_B F,\qquad
+          U_C=\max_{\widehat\Gamma} w_C G
+\]
+for each member of the respective family. When soluble
+it has both dimensions $d(F)+d(G)-1$ and the infinite gauge
+measure of Theorem~\ref{tower}. The weak sublevels always
+have these dimensions and gauge measures.
+This applies in particular when both families are the whole
+of $\PGL_2(\Q)$.
+\end{corollary}
+\begin{proof}
+We give the reduction, related to the duality for projective
+classes in \cite{congruence}. If $p/q$ is reduced and
+$P/Q=B(p/q)$ is reduced, subtraction gives, for the bottom
+row $(c,h)$ of $B$,
+\[
+ \frac{1}{Q^2|Bx-P/Q|}
+   =\frac{r^2}{m_B}\frac{|cx+h|}{|c(p/q)+h|}
+                            \frac1{q^2|x-p/q|},
+\]
+where $r$ is the gcd of the two coordinates of $B(p,q)^t$
+and divides $m_B$ by the adjugate formula. The middle
+factor tends to one as $p/q\to x$. All rational approximants
+on the image side arise by this substitution. Nonconvergents
+in the source contribute at most $2m_B$ to the limsup by
+Legendre's theorem. For convergents the contribution is
+exactly $\max w_B L_x$ by the finite partition at modulus
+$m_B$. Therefore the upper constraints on the first orbit
+are equivalent to $L_x\le F$, since the identity also
+enforces bounded digits. Equality at $T_B>2m_B$ requires
+$T_B\le\max w_B F$, the opposite inequality being automatic.
+The same reasoning applies to the second orbit. When the
+criteria hold, Theorem~\ref{tower} with exact profiles
+realizes all the equalities. Its sublevel version gives
+the upper bounds.
+\end{proof}
+
+In particular two nonconstant real analytic maps $g_1,g_2$
+on an interval have the dimension formula for every pair
+of high scalar prescriptions in every open subinterval if
+and only if $g_2$ is not a rational projective transform
+of $g_1$. For the forward obstruction use
+$k(Bz)\le m_B k(z)$, which follows from the same rational
+change of variables. For the other implication change
+parameters locally by $g_1$, omitting its isolated critical
+points and using analytic continuation for the rational
+identity. A smooth local change with derivative bounded
+above and below preserves the assertion for all gauges
+of a specified logarithmic exponent, by applying it to
+a constant rescaling of the argument of the gauge.
+
+\section{A tangent at every high irrational level}\label{tangent}
+
+For $T$ in the interior of a high unit band let
+$\theta=\{T\}$ and write
+\[
+ S_T(h)=\frac{D(T+h)-D(T)}h,\qquad
+ S_T^-(h)=\frac{D(T)-D(T-h)}h\quad(h>0).
+\]
+In this section we use the scalar measure and increment
+theorems of \cite{regularity}. The rational cusp asymptotic
+of \cite{rationalpower} is \emph{not} used in this section.
+
+\begin{theorem}\label{slowvar}
+At every sufficiently high irrational $T$ we have, uniformly
+on each compact interval of positive $\lambda$,
+\begin{equation}\label{sv}
+ \frac{S_T(\lambda h)}{S_T(h)}\to1,\qquad
+ \frac{S_T^-(\lambda h)}{S_T(h)}\to1\qquad (h\downarrow0).
+\end{equation}
+In particular the two logarithmic increment exponents
+are one. There is an absolute $\rho>0$ such that if
+$q_k$ are the convergent denominators of $\theta$ and
+\begin{equation}\label{brj}
+                       \sum_k q_k^{-\rho}\log q_{k+1}<\infty,
+\end{equation}
+then $0<D'(T)<\infty$. At every $T$ of finite irrationality
+exponent there is $\eta_T>0$ with
+\[
+       D(T+v)=D(T)+vD'(T)+O_T(|v|^{1+\eta_T}).
+\]
+Thus among high levels the exception to positive finite
+differentiability has Hausdorff dimension zero.
+\end{theorem}
+
+The conclusions about $D$ use the cited scalar inputs.
+We explain the additional argument in some detail because
+a dimension calculation by itself would not imply a
+positive derivative.
+
+\subsection{The scalar input}
+
+Write $T=N+\theta$, $d=D(T)$ and $V_w(0)=v_w$.
+Besides the admissible test of Section~\ref{cfsec} use
+the following one with an incoming boundary condition.
+For $w=u a v$ test
+\begin{equation}\label{arm}
+ H_{u,a}(z):=
+ a+z+V_{\rev u}\left(\frac1{T-V_u(V_a(z))}\right)
+                         \le T,\qquad z=\min I_v .
+\end{equation}
+This map is strictly increasing, since the nonidentity
+correction to its derivative has modulus at most
+$(T-1)^{-2}$. Denote the indicator of all tests by
+$B(w)$, and by $B^+(w)$ the indicator when using $\max I_v$.
+A word passing $B^+$ passes its old positions for arbitrary
+right tails. The test $B$ is inherited by prefixes and
+implies admissibility. Robust words pass $B^+$.
+
+The input from \cite[Sections 4, 6 and 9]{regularity}
+is as follows. The measures on $v_w$ for $|w|=l$ with
+weights $q_w^{-2d}$ restricted to admissible words, respectively
+to $B(w)=1$, converge weakly to $M$, respectively $\mu$.
+They obey $M(I),\mu(I)\ll_T |I|^d$ in the limit. On the
+circle let $F=\mu*\mu$. For an interval $[a,b']$ containing
+$T$ inside the band, $h=b'-a$,
+\begin{equation}\label{input}
+ W(T)(D(b')-D(a))=
+   \int_{a-N}^{b'-N}(N+x)^{-2d}\,\dd F(x)
+          +O_N(h^{2d}\log^2(2/h)),
+\end{equation}
+where $W(T)$ is bounded above and below by positive constants
+in a fixed high band. All estimates below that have fixed
+band constants can also be taken uniformly on compact
+subintervals of its interior. In particular the interval
+bound with such constants follows from the uniform prefix
+sums in Lemma~\ref{words}. We use no statement from the
+rational asymptotic to justify \eqref{input}.
+
+For each prefix $w$ passing $B$, the measure
+$q_w^{2d}(V_w^{-1})_*(\mu|_{I_w})$ is dominated by $M$.
+More precisely it has density
+\begin{equation}\label{mask}
+ (1+t_w z)^{-2d}\mathbf1_{\{\text{all actual tests
+                  \eqref{arm} pass on }wz\}},
+            \qquad t_w=q'_w/q_w ,
+\end{equation}
+where $z$ denotes the infinite tail and actual tests use
+the true right value. To verify the formula, split the
+finite sums after $w$. The rest of the word is admissible,
+and the continuant factor is the displayed smooth weight.
+For a fixed finite list of tests the inequalities converge
+away from finitely many endpoints on each fixed cylinder,
+which are null by the interval bound. For a test beyond
+the prefix, write the suffix as $u a v$. Failure despite
+admissibility of the suffix forces
+$T-a-\min I_v\in I_{\rev u}$. For fixed $a,v$ at most
+two reversed words of length $l=|u|$ can occur, of weight
+$O(2^{-dl})$. Sum over admissible $v$ and the finite
+alphabet. This bounds the error from tests with $|u|\ge L$
+by $O_T(2^{-dL})$, uniformly in the finite horizon,
+and proves \eqref{mask}. Also
+\begin{equation}\label{goodmass}
+            \mu(I_w)\gg_T q_w^{-2d}
+                   \quad\text{if } B^+(w)=1,
+\end{equation}
+since every robust suffix is then available and the sum
+of its weights is bounded below at every length.
+
+\subsection{Counting near the sum constraint}
+
+Use both arms with the law $\mu$. Write $Z_n$ for the
+sum of the tube integrals with kernel $\phi$ on the two
+lifts $x+y=\theta$ or $1+\theta$, thus
+\[
+ Z_n=\int_{\R/\Z}r_n^{-1}\phi((z-\theta)/r_n)\,\dd F(z)
+\]
+with periodization understood. The frame calculation
+uses $f(x)=x-\theta$ or $x-1-\theta$ with the second
+coordinate negated. This is equivalent to using the
+reflected digit cylinders with their numerators negated.
+Their ordered basis matrices still have determinant
+$\pm1$.
+
+Let $X_n$ be $r_n^{2d-1}$ times the count of pairs of
+stopped prefixes passing $B$, with cylinders meeting
+$|x+y-\theta|\le 5r_n$ modulo one. Increasing $5$ to
+any fixed larger number gives the same arguments. We
+require a comparison in the direction opposite to the
+immediate bound $Z_n\ll_T X_n$.
+
+\begin{lemma}\label{stopcomp}
+There is an absolute $\epsilon_1>0$ such that
+\[
+ X_n\ll_T\max_{0\le k\le n} b^{-\epsilon_1(n-k)}Z_k.
+\]
+Use periodization also at $k=0$, so $Z_0$ is bounded below.
+\end{lemma}
+\begin{proof}
+We first bound the cost of a long succession of failed
+$B^+$ cuts. Given a fixed prefix $w_0$ passing $B$,
+suppose $w_0v$ passes $B$ but no cut after a nonempty
+prefix of $v$ passes $B^+$. There are absolute $c,C>0$
+such that
+\begin{equation}\label{badcost}
+          \sum_{\substack{\text{such }v\\q_v\ge Q}}
+                             q_v^{-2d}\le C Q^{-c}.
+\end{equation}
+To see this, every cut is the end of a charged interval
+of digits in $v$. If the offending site is in $v$,
+start the interval there. Its first digit $a$ lies in
+$[T-2,T]$, and conditional on all earlier digits the rest
+of the interval codes a cylinder containing the single
+crossing of \eqref{arm}. There are at most two choices
+at any given length after fixing $a$. If the offending site
+is in $w_0$, start the interval at the beginning of $v$
+and mark it as initial. In the coordinate immediately after
+$w_0$ each old test is a half-interval restriction, possibly
+empty or full. Passage of $B$ means that the new cylinder
+meets each restriction, and failure of $B^+$ means it is
+not contained in one. It must contain an extreme endpoint
+of the lower or upper restrictions. Thus at most four
+initial strings occur at each length. This argument does
+not require the two extreme restrictions to overlap.
+
+Give digit $a$ length $\log(a+1)$ on an auxiliary real
+line. Select disjoint charged intervals greedily in
+decreasing auxiliary length. Their triples cover all cuts'
+digit intervals, so their total auxiliary length $H$ is
+at least one third of $\sum_{a\text{ in }v}\log(a+1)$,
+in particular $H\ge(\log q_v)/3$. This works for discrete
+blocks by representing digits as half-open intervals.
+Use $0<\lambda<1/10$ fixed and sum the weights
+\[
+            q_v^{-2d}\exp(\lambda H-\tau |v|),
+             \qquad 0<\tau<\lambda\log(2)/6 .
+\]
+An unrestricted gap of length $l$ costs at most
+$e^{-\tau l}\exp(O(1-d)l+O(1))$. Indeed interpolate
+the unrestricted sums at $1$ and $3/4$ as above.
+The sum over gap lengths is bounded for large $T$.
+For a selected block $u$, its auxiliary length is at
+most $\log q_u+|u|\log2$. The bound on choices and
+$q_u^2\ge 2^{|u|-1}$ show that the total over all possible
+noninitial selected blocks is $O(T^{-c'})$ for some
+absolute $c'>0$ (use also $q_u\ge T-2$). An initial
+block costs $O(1)$ and occurs at most once at the start.
+These bounds hold conditional on the preceding digits.
+The product bound for continuants and a geometric sum
+over selected intervals give total modified weight $O(1)$.
+Since $|v|\log2\le3H$, removal of the modifiers gives
+\eqref{badcost}.
+
+Now fix a large integer $m$ and stop first at $n-m$.
+If both arms have some $B^+$ cut after that stop and
+at or before the final stop, the two enlarged cylinders
+at those good cuts have masses $\gg_T r_n^d$ each by
+\eqref{goodmass}. Their product lies in the central part
+of the tube at $n-m-c_0$ for fixed $c_0$ large enough.
+Each point pair so counted is used $O_{T,m}(1)$ times
+by the disjoint interiors and length bounds at the final
+stop. These pairs cost $O_{T,m}(Z_{n-m-c_0})$ in $X_n$.
+
+Otherwise one of the tails from $n-m$ to $n$ satisfies
+\eqref{badcost}, with $q_v\asymp_T b^{m/2}$ by the
+continuant bounds. The number of choices on that side
+per ancestor is $O_T(b^{(d-c/2)m})$. The other final
+cylinder has $O_T(1)$ possibilities once the first is
+fixed, by the tube width. The ancestor pair is counted
+by $X_{n-m}$. We have shown
+\[
+ X_n\ll_{T,m} Z_{n-m-c_0}
+       + O_T(b^{(1-d-c/2)m}) X_{n-m},
+\]
+where the constant in the second term is independent of
+$m$. Increase the absolute threshold so $1-d<c/8$, then
+choose $m$ large depending on the band so that the second
+coefficient is $\le b^{-cm/4}$. Iteration proves the
+lemma for a smaller absolute exponent, absorbing the
+finitely many initial terms via $Z_0$.
+\end{proof}
+
+\subsection{Signed estimates with an actual boundary law}
+
+We record explicitly the quantitative dependence on the
+arithmetic of the centre. Work in a fixed closed subinterval
+of a high open band, with constants allowed to depend on
+that band. For $r_n=b^{-n}$ put
+\[
+  \mathcal M_n=\max_{0\le k\le n}b^{-\epsilon(n-k)}Z_k.
+\]
+We may decrease the absolute $\epsilon$ used earlier, and
+assume $\epsilon<\epsilon_1/2$. A test $\Psi$ in this
+subsection has integral zero, support in $[-4,4]$, and
+bounded variation and sup norm at most a fixed constant
+depending on $b$. It is smooth, with derivatives through
+a fixed sufficiently large order $D_0$ bounded by
+$C_h b^{hj}$ at order $h$, $1\le h\le D_0$. This includes
+the previous increment test and smoothed interval tests.
+
+\begin{lemma}\label{signed}
+There exist absolute $c_3,c_4,c_5>0$ such that at all
+large $n$ and for sufficiently large integers $j\le c_3 n$,
+\begin{equation}\label{signedineq}
+ \left|\int r_n^{-1}\Psi((z-\theta)/r_n)\,\dd F(z)\right|
+                      \ll_T b^{-c_4 j}\mathcal M_n
+\end{equation}
+if
+\begin{equation}\label{nor}
+ |\theta-p/q|>b^{-c_5 n}\quad
+        \text{for all }1\le q\le b^{j/c_3},\quad p\in\Z .
+\end{equation}
+There is a second version. If $\theta$ has a reduced
+approximant $p/q$ with $|\theta-p/q|=b^{-L}$, $L$ large,
+then \eqref{signedineq} holds whenever
+\begin{equation}\label{exit}
+             C_6(j+\log_b q+1)\le \min(L,n-L)
+\end{equation}
+for an absolute $C_6$, with the same band conventions.
+\end{lemma}
+\begin{proof}
+We detail the changes to Proposition~\ref{incr}.
+First normalize a stopped restriction by $q_w^{2d}$ as
+in \eqref{mask}, without dividing by its possibly small
+mass. There is a common list of $O(b^{j/20})$ submeasures
+of $M$ so that every normalized restriction is a linear
+combination of them with coefficients in $[0,1]$ up to
+total variation error $O_T(b^{-j/150})$.
+
+Indeed in \eqref{mask} omit tests on the tail after a
+tail prefix $u$ with $q_u>b^{j/100}$. A violation there
+despite admissibility requires the true following value
+to be within $q_u^{-2}$ of the threshold translated by
+the digit and a left endpoint from $I_{\rev u}$.
+For fixed $u,a$ this costs $O_T(q_u^{-4d})$ in $M$ by
+the interval bound and distortion. At most $O(Q^2)$
+different finite prefixes have $Q\le q_u<2Q$, by the
+two finite representations of a rational. Thus the loss
+is $O_T(b^{-(4d-2)j/100})$. Tests inside $w$ give just
+an interval in the tail. Each remaining test inside the
+tail cuts a single cylinder by a half-interval by monotonicity,
+so the resulting indicator has $O_T(b^{2j/100})$ endpoints.
+Divide $[0,1]$ into cells of length at most $b^{-j/20}$
+using $\lceil b^{j/20}\rceil$ equal cells. Discard cells
+containing a boundary, and approximate the smooth weight
+on the others by a constant. The error is
+$O_T(b^{(2/100-d/20)j}+b^{-j/20})$. Use the restrictions
+of $M$ to these cells as the common list. For the normalized
+pair kernel the total variation errors cost at most an
+additional $O_T(b^{(1-d)j})$ factor by the interval bound
+in the other coordinate, since the maps in
+\eqref{anchors} are uniformly bi-Lipschitz on the compact
+sets. The absolute threshold can ensure $1-d<1/1000$.
+
+Lemma~\ref{proj} holds for these submeasures. Its tail
+estimate now uses $O((R/b^j)^{-2})$ for the squared Fourier
+transform instead of the fourth power by bounded variation.
+Thus the summed projection integral costs at most
+$O_T(b^{-j/3+j/10})$ before smoothing. In the construction
+of \eqref{smoothcost} add a cutoff term $b^{-j/200}$
+\emph{once per basis pair}, to absorb the approximation
+error above. The total integral is $\ll_T b^{-j/200}$.
+The sup norm is still at most $b^{2j}$ eventually, and
+the Sobolev cost has the same form with a possibly larger
+absolute $C_3$. The derivatives allowed in the statement
+suffice by taking $D_0$ larger than the fixed Sobolev order.
+The Taylor error is harmless for $j\le c_3 n$ with $c_3$
+small. In fact the maps here are affine.
+
+Use cell weights $r_k^{2d-1}$ times the number of $B$ pairs
+in $X_k$ assigned to a cell, allowing every cell meeting
+the first cylinder at a witnessing point. The cell sum
+is $\ll_T X_k$. Each active cell has weight between
+$r_k^{2d-1}$ and $C_T r_k^{2d-1}$ by disjoint interiors.
+This gives the second bound of \eqref{weight} directly.
+Parent cells are active whenever a child is active and
+the same compactness holds for the frames. A normalized
+pair of actual measures contributes with coefficient
+$q_w^{-2d}q_v^{-2d}/r_i\asymp_T r_i^{2d-1}$ at $i=n-j$.
+The proof of Lemma~\ref{hist} now applies with $X_k$
+instead of $Z_{k-c_0}$, using any initial level $k_*$.
+By Lemma~\ref{stopcomp}, $X_k\ll_T b^{\epsilon(n-k)}
+\mathcal M_n$. Choose $\alpha,a$ as in \eqref{choose}
+for the enlarged Sobolev cost. We may take
+$2a\delta+(a+1)\epsilon<1/2000$ and $1-d<\delta$
+by fixing the absolute constants in this order.
+The preceding proof of \eqref{finetocoarse} gives
+\eqref{signedineq} with a small absolute $c_4>0$ if
+$h=n-(a+1)j$ and
+\begin{equation}\label{restart}
+   k_*\le h,\quad
+   \sup_{\text{active cells at }k_*} H_{k_*}
+                          \le C_T b^{\sigma(h-k_*)/2},
+                   \qquad M=C_5 b^{\alpha j}.
+\end{equation}
+
+Here are the two initializations of \eqref{restart}.
+In the first take $k_*$ fixed. The normalized comparison
+in the original basis is, up to bounded conjugations,
+$u_{-\theta}\gamma/\sqrt{\det\gamma}$ for each lift,
+absorbing the integral translation into $\gamma$.
+If it is very close to identity the upper right entry
+of $\gamma$ vanishes and its diagonal entries agree,
+unless the distance is $\gg_T M^{-1/2}$. In the remaining
+case it is a unipotent translation by a rational with
+denominator $\le\sqrt M$ minus $\theta$. Thus \eqref{nor}
+suffices by first taking $c_5$ sufficiently small and
+then $c_3$ sufficiently small relative to all the constants.
+
+In the second initialization put $D=j+\log_b q+1$ and
+$k_*=\lfloor L-C_7 D\rfloor$ with $C_7$ a sufficiently
+large absolute constant. In the comparison matrices the
+change from $p/q$ to $\theta$ is left multiplication by
+a unipotent of displacement $b^{k_*-L}$. At $p/q$ the
+comparison in a bounded basis of the first frame is conjugate
+by a bounded matrix to an integral matrix divided by
+$q\sqrt{\det\gamma}$. In detail, write the first frame
+as $B\zeta$ with $B,B^{-1}$ bounded and $\zeta$ integral
+unimodular. The comparison at $p/q$ is
+$B\zeta u_{-p/q}\gamma\zeta^{-1}B^{-1}/\sqrt{\det\gamma}$.
+Every nonidentity candidate near identity is separated
+from it by $\gg_T(q^2 M)^{-1}$ by comparing squares
+of diagonal entries and bounding off-diagonal entries.
+The exact identity moves distance comparable to
+$b^{k_*-L}$. Thus the height at the new start is at most
+$C_T b^{\kappa(C_7 D+1)}$ for large $D$. Taking $C_6$
+large enough gives \eqref{restart}. This proves the
+second assertion.
+\end{proof}
+
+\subsection{Propagation and interval tangents}
+
+For any prescribed absolute $u>0$, increasing the lower
+threshold on $T$ in terms of $u$, one has
+\begin{equation}\label{crude2}
+                 Z_n\gg_T b^{-u n}\qquad(n\ge1)
+\end{equation}
+uniformly on the band. Indeed choose the lift
+$x+y=\theta'$ with $1/2\le\theta'\le3/2$. Apply the
+interval construction of Lemma~\ref{crude} to an initial
+interval of length $1/10$ with both coordinates in $(0,1)$.
+Here the first preceding denominator cutoffs are below one.
+All digits are therefore bounded by the same absolute
+constant depending on $u$ from the very beginning.
+The two stopped prefixes are robust at $T$, and
+\eqref{goodmass} gives the required lower bound after a
+fixed index shift, taking $\tau>1-u/2$. The remaining
+finitely many indices also have a uniform lower bound by
+using the same finer pairs. Fix $u<\epsilon/4$.
+Here and below thresholds can be increased after choosing
+$\epsilon$, since $\delta$ and $\epsilon$ in the preceding
+estimates did not depend on the band.
+
+For irrational $\theta$ choose $j=j(n)$ in \eqref{nor}
+tending to infinity. Apply Lemma~\ref{signed} to the
+increment test. At a sufficiently late record of
+$b^{\epsilon n}Z_n$ we have $\mathcal M_n=Z_n>0$.
+This equality propagates because
+$Z_{n+1}\ge (1-O_T(b^{-c_4j}))Z_n\ge b^{-\epsilon}Z_n$
+at every subsequent step. Hence
+\begin{equation}\label{slowstep}
+       |\log Z_{n+1}-\log Z_n|\ll_T b^{-c_4j}.
+\end{equation}
+Once the record property is in force we may use the
+\emph{largest} available $j$ at any individual step,
+including the exit estimate \eqref{exit}.
+
+Write $m_\phi=\int\phi$. For any interval
+$J\subset[-2,2]$ of length between $1/b^2$ and $2$,
+\begin{equation}\label{jointangent}
+ \frac{F(\theta+r_n J)}{r_n}=
+                Z_n\left(\frac{|J|}{m_\phi}
+                                +O_T(b^{-c_4 j})\right)
+\end{equation}
+after decreasing $c_4$ if needed. Indeed sandwich the
+indicator by smooth majorants and minorants using a
+mollifier of width $b^{-j}$ and endpoints moved out and
+in by this width. Subtract from each its integral times
+$\phi/m_\phi$ and apply \eqref{signedineq}. The test norms
+are within the stated classes. Thus for
+$r_{n+1}\le h\le r_n$, by \eqref{input} and \eqref{crude2},
+\begin{equation}\label{slopes}
+ S_T(h),\ S_T^-(h)=
+           \frac{T^{-2d} Z_n}{W(T)m_\phi}
+                (1+O_T(b^{-c_4 j})).
+\end{equation}
+Here the notation means that each quantity on the left
+has the indicated estimate. In particular \eqref{slowstep}
+gives \eqref{sv}, and $\log Z_n=o(n)$.
+
+To prove the remaining claims, choose $0<c_8<c_5/3$.
+For large $n$, if $q_k\le b^{c_8 n}<q_{k+1}$, every
+denominator $q<q_k$ gives
+$|\theta-p/q|\gg q_k^{-2}$ by best approximation for
+the linear form. Thus $j=\lfloor c_9\log_b q_k\rfloor$
+is allowed for sufficiently small absolute $c_9$.
+There are $O(1+\log q_{k+1})$ such steps. This proves
+convergence of $\log Z_n$ under \eqref{brj}, taking
+$\rho=c_4 c_9$ or smaller. Equation \eqref{slopes}
+gives the positive finite derivative. For finite
+irrationality exponent the allowed $j$ grows at least
+linearly in $n$, giving the stated power improvement
+by summing the exponential tail. The Liouville numbers
+have dimension zero by the covers with radii $q^{-A}$
+at denominators $q$ for arbitrarily large $A$.
+This proves Theorem~\ref{slowvar}.
+
+\paragraph{Uniformity at rational centres.}
+For a high rational $T=N+p/q$ in a fixed compact
+subinterval of the open band, with $q$ sufficiently large,
+the same estimates \eqref{slowstep} and \eqref{slopes}
+hold for all $n\ge C_{10}\log_b q$ with
+$j=\lfloor c_{11}\log_b q\rfloor$, for absolute
+$C_{10}$ large and $c_{11}>0$ small. Indeed
+\eqref{nor} holds beyond an initial $C_{12}\log_b q$
+steps by the elementary separation $1/(q q')$
+from a different rational $p'/q'$ with $q'<q$.
+There is a record no later than $C_{10}\log_b q$
+after that initial range by \eqref{crude2} and the
+trivial upper bound $Z_n\ll_T b^n$ on the initial range.
+Take $C_{10}$ sufficiently large compared with $C_{12}$.
+The record propagates as before. In particular any
+power-law exponent for the slope differs from zero by
+$O_T(q^{-\rho_1})$ for some absolute $\rho_1>0$, by
+summing \eqref{slowstep} and taking the logarithmic
+limit in \eqref{slopes}.
+
+\section{Sharp tails for the derivative}\label{tails}
+
+Here we use the scalar increment, absolute continuity
+and integer cusp estimates of \cite{regularity,cusps}.
+Neither the rational power law nor the companion joint
+pressure result in Section~\ref{plateau} is used.
+
+\begin{theorem}\label{tailtheorem}
+For each sufficiently large integer $N$, put
+$d_0=D(N)$, $e_0=1-d_0$, $p_*=1/e_0$ and let $C(N)>0$
+be the integer cusp constant of \cite{cusps}. There is
+$\eta_N>0$ such that, in Lebesgue measure,
+\[
+ |\{T\in[N,N+1]:D'(T)>u\}|
+      =(d_0 C(N))^{p_*}u^{-p_*}
+                   +O_N(u^{-p_*-\eta_N})\quad(u\to\infty).
+\]
+In particular $D'$ belongs to weak $L^{p_*}$ and to
+$L^p$ exactly for $0<p<p_*$ on this band, and
+\[
+  \lim_{p\uparrow p_*}(p_*-p)\int_N^{N+1}|D'(v)|^p\,\dd v
+                       =p_* (d_0 C(N))^{p_*}.
+\]
+\end{theorem}
+
+We give details of the uniform integrability issue.
+The pointwise cusp formula for $D$ cannot simply be
+differentiated. It is the restart in \eqref{exit} that
+permits control of much smaller intervals in an annulus.
+
+\subsection{Propagation after leaving a rational centre}
+
+Constants in the signed estimate and in Lemma~\ref{stopcomp}
+can be chosen uniformly through a fixed high band, including
+points approaching its ends. The digit bound $N+1$ suffices,
+both lifts have derivative one after reflection, and the
+two arms lie in a fixed compact subinterval of $(0,1)$.
+A third lift therefore cannot enter the tube at sufficiently
+small scales. Periodization at larger scales was allowed
+in the proof. Only applications of \eqref{input} must
+respect the ends of the band. In particular with $T$ in
+the open band and $d=D(T)$ we have
+\begin{equation}\label{trivtube}
+              Z_n\ll_N b^{n(1-d)},\qquad
+              \mathcal M_n\ll_N b^{n(1-d)}
+\end{equation}
+by the single-arm interval estimate, uniformly in $T$.
+
+Fix a finite exponent $P\ge1$. For almost every $\theta$
+the limit $Z_\infty=\lim_n Z_n$ exists and
+$D'(T)=A_T Z_\infty$, where $A_T=T^{-2d}/(W(T)m_\phi)$
+is bounded above and below by positive band constants,
+by Theorem~\ref{slowvar} and its proof. For bounds on
+the limit we need not wait for a record. Whenever
+Lemma~\ref{signed} applies it gives
+\begin{equation}\label{maxup}
+ \mathcal M_{n+1}\le(1+C_N b^{-c_4j})\mathcal M_n,\qquad
+ |Z_{n+1}-Z_n|\le C_N b^{-c_4j}\mathcal M_n .
+\end{equation}
+Consequently if from $n_*$ on we have choices of $j$
+with $E=\sum_{n\ge n_*}C_N b^{-c_4j(n)}<\infty$, then
+\begin{equation}\label{maxsum}
+        |Z_\infty-Z_{n_*}|\le\mathcal M_{n_*}(e^E-1).
+\end{equation}
+
+Write $q_k$ for the convergent denominators of $\theta$.
+Use $n$ in $[A\log_b q_k,A\log_b q_{k+1})$ with $A$
+large. Then \eqref{nor} permits $j=\lfloor c_{11}
+\log_b q_k\rfloor$ for $q_k$ sufficiently large. Thus
+the cost for all blocks with $q_k\ge Q$ is at most
+\begin{equation}\label{cost}
+ U_Q=C_N\sum_{q_k\ge Q}
+                 q_k^{-\rho}(1+\log q_{k+1})
+\end{equation}
+for some absolute $\rho>0$. For any interval $I$ of
+length at least $1/Q^2$ inside the band, writing
+$\|\,\cdot\,\|_{P,I}$ for the $L^P$ norm with normalized
+Lebesgue measure on $I$, one has for $Q$ sufficiently
+large in terms of $P,N$
+\begin{equation}\label{jensen}
+             \|e^{U_Q}-1\|_{P,I}\ll_{N,P} Q^{-\rho/2}.
+\end{equation}
+In fact each dyadic range $R\le q_k<2R$ has a bounded
+number of indices and $\log q_{k+1}\le
+\log(1/|\theta-p_k/q_k|)$. Its contribution is at most
+$C_N R^{-\rho}(\log(2R)+V_R)$, where
+\[
+ V_R=\max_{R\le l<2R,\ (a,l)=1}
+           \log^+\frac1{R^2|\theta-a/l|}.
+\]
+These fractions are separated by at least $1/(4R^2)$,
+so $\Pr_I(V_R>z)\ll e^{-z}$ uniformly for $R\ge Q$.
+The sum of the coefficients $C_N R^{-\rho}$ over
+$R=2^j Q$ is $O_N(Q^{-\rho})$. Jensen's inequality
+with normalized coefficients bounds
+$\|e^{U_Q}\|_{2P,I}$ uniformly for large $Q$, using the
+exponential tail. The triangle inequality bounds
+$\|U_Q\|_{2P,I}\ll_{N,P} Q^{-\rho}\log Q$.
+Apply $e^u-1\le u e^u$ for $u\ge0$ to prove \eqref{jensen}.
+
+Fix a rational $r=N+p/q$ in the closed band, and take
+one of the intervals $I$ defined by $\delta<|T-r|<2\delta$
+on one side in the band. Suppose $\delta$ is small in
+terms of $N,P,r$ and write $L=\log_b(1/|T-r|)$.
+Then $p/q$ is a convergent, by Legendre's criterion
+(including $0/1$ and $1/1$), and its successor denominator
+is comparable to $1/(q\delta)$. If
+$n_*=\lceil L+C_r\rceil$, with $C_r$ sufficiently large
+depending on $r$ and the band, one can take
+\begin{equation}\label{exitcost}
+            E\le C_{N,r}+U_{Q},\qquad Q=c_r/\delta
+\end{equation}
+in \eqref{maxsum}. Indeed until $A$ times the base-$b$
+logarithm of the successor denominator use \eqref{exit}
+with $j=\lfloor c_{15}\min(n-L,L)\rfloor$, starting at
+a sufficiently large $j$. Sum the geometric bound and
+the $O_A(L)$ terms with $j$ proportional to $L$.
+Thereafter use \eqref{cost}. Choose $c_r>0$ sufficiently
+small for the comparison with the successor denominator.
+If instead $n_*=\lceil(1+\lambda)L\rceil$ for fixed
+$0<\lambda<1$, the same argument gives the stronger
+bound
+\begin{equation}\label{exitquant}
+           E\le O_{N,r,\lambda}(\delta^{c_\lambda})
+                         +U_{Q},\qquad c_\lambda>0.
+\end{equation}
+The annulus length exceeds $Q^{-2}$ for sufficiently
+small $\delta$.
+
+In particular, on any closed part of the band with
+$T\ge N+\delta_0$ for fixed $\delta_0>0$,
+\begin{equation}\label{away}
+           D'\in L^P \quad\text{if}\quad
+                P(1-D(N+\delta_0))<1 .
+\end{equation}
+Here is the covering argument. Choose $Q_0$ large enough
+for \eqref{jensen} on the whole band. In small one-sided
+neighbourhoods of the finitely many rationals of denominator
+below $Q_0$, use \eqref{exitcost}, \eqref{trivtube} and
+\eqref{maxsum}. On each dyadic annulus the normalized
+$L^P$ norm on the part in question, using the full annulus
+length for normalization, is $O_{N,r,P}(\delta^{D(N+\delta_0)-1})$.
+Sum the resulting geometric series of integrals.
+On the remaining compact part all convergents of denominator
+below $Q_0$ have successor denominator bounded by a fixed
+constant by separation from those finitely many rationals.
+Thus after a common finite starting index \eqref{cost}
+applies with $Q=Q_0$, and \eqref{maxsum} and
+\eqref{jensen} on the band suffice. This proves \eqref{away}.
+
+\subsection{The annular derivative near the integer}
+
+Let $T=N+t$, $\delta<t<2\delta$, and fix $P<\infty$,
+$P\ge1$. We claim that for some $c>0$,
+\begin{equation}\label{annulartangent}
+ \|D'(N+t)-d_0 C(N)t^{-e_0}\|_{P,(\delta,2\delta)}
+                                \ll_{N,P}\delta^{-e_0+c}.
+\end{equation}
+Use the integer cusp formula from \cite{cusps},
+\[
+      D(N+t)=D(N)+C(N)t^{d_0}
+                          +O_N(t^{d_0+\eta_0})
+\]
+with $\eta_0>0$. Choose $0<\lambda<\min(1/2,\eta_0/2)$
+and set $n_*=\lceil(1+\lambda)\log_b(1/t)\rceil$,
+so $h=r_{n_*}\asymp_N\delta^{1+\lambda}$.
+By \eqref{trivtube} at $\lceil L+C_r\rceil$ and then
+\eqref{maxup} with the exit choices up to $n_*$,
+$\mathcal M_{n_*}\ll_N\delta^{-e_0}$ uniformly on
+the annulus. By \eqref{exitquant} and \eqref{jensen},
+the $L^P$ norm of $e^E-1$ on this annulus is
+$O_{N,P}(\delta^{c})$ for some $c>0$. Thus \eqref{maxsum}
+reduces \eqref{annulartangent} to estimating $A_T Z_{n_*}$.
+
+Apply \eqref{input} to all intervals with one endpoint
+$T$ and the other within $2h$. Replacing $(N+x)^{-2d}$
+by $T^{-2d}$ in these integrals costs $O_N(h^{1+d})$
+by the interval bound. Integration against the smooth
+bump by parts gives
+\[
+ A_T Z_{n_*}
+ =\frac1{h m_\phi}\int\phi((v-T)/h)\,\dd D(v)
+     +O_N(h^{2d-1}\log^2(2/h)+h^d).
+\]
+The entire window is inside the band. Substitute the
+integer cusp formula in this last Stieltjes integral,
+again by parts. The error in the formula costs
+$O_N(\delta^{d_0+\eta_0}/h)$ and the variation of
+the derivative of the main power across the window
+costs $O_N(h\delta^{-e_0-1})$. Both give a positive
+power improvement on $\delta^{-e_0}$ by the choice
+of $\lambda$. This proves \eqref{annulartangent}.
+
+\begin{proof}[Proof of Theorem~\ref{tailtheorem}]
+Write $a=d_0 C(N)$, $p_*=1/e_0$, and choose $P>p_*$.
+By \eqref{annulartangent}, on a sufficiently small fixed
+right neighbourhood of $N$ the difference
+$D'(N+t)-a t^{-e_0}$ lies in some $L^{p_*+\nu}$,
+$\nu>0$. Indeed take $p_*+\nu\le P$ with
+$(p_*+\nu)(e_0-c)<1$ and sum dyadic annuli.
+On the rest of the band the same conclusion follows
+from \eqref{away} and strict increase, reducing $\nu$
+if necessary. We have therefore proved the stronger
+decomposition
+\[
+             D'(N+t)=a t^{-e_0}+R_N(t),\qquad
+             R_N\in L^{p_*+\nu}(0,1).
+\]
+The measure where $|R_N|>u^{1-\xi}$ is
+$O_N(u^{-(1-\xi)(p_*+\nu)})$. Take $\xi>0$ sufficiently
+small that this exponent exceeds $p_*$. On the complement
+sandwich the tail using the explicit power at thresholds
+$u\pm u^{1-\xi}$. This proves the claimed power error.
+The moment assertions follow by integration of the tail.
+\end{proof}
+
+\subsection{Consequences for small sets}
+
+On a sufficiently high ray $D$ and its inverse on the
+image preserve the Hausdorff and packing dimensions of
+every subset. Indeed at each irrational the logarithmic
+increment exponent is one in both directions. For any
+$\epsilon'>0$ decompose the irrational set into countably
+many bounded pieces with a common radius below which
+\[
+  |u-v|^{1+\epsilon'}\le |D(u)-D(v)|
+                                  \le |u-v|^{1-\epsilon'} .
+\]
+Apply the dimension bounds for H\"older maps in both
+directions and let $\epsilon'\downarrow0$. The rational
+points and their images are countable. The inverse is
+also absolutely continuous on each compact image interval:
+by absolute continuity of $D$ from \cite{regularity},
+the image of a measurable set has length the integral
+of $D'$ on it for Borel sets, and $D'>0$ almost everywhere.
+Thus preimages of null sets are null, which gives the
+assertion for the continuous increasing inverse.
+
+On each compact set of high levels with a common
+Diophantine bound $|\theta-p/q|\ge c q^{-A}$, $c>0$,
+$A<\infty$, the Taylor estimate of Theorem~\ref{slowvar}
+has a uniform positive power and constant. In fact one
+can choose $j$ proportional to $n$ uniformly beyond a
+fixed starting index. The crude lower bound and the
+trivial upper bound before that index put the first
+subsequent record below a common finite index. Equations
+\eqref{slowstep} and \eqref{slopes} give the uniform
+estimate, and comparing the Taylor estimates at two
+points shows $D'$ is H\"older on each such compact set.
+
+\section{A comparison uniform over arbitrarily long rational scales}\label{plateau}
+
+We give a second route to the signed series. The input
+beyond \cite{regularity} is now the balanced pressure
+argument and logarithmic order theorem of the companion
+\cite{transition}. We do not assume a power-saving error
+in the rational cusp asymptotic. The point of the argument
+is to average on a growing interval of log scales and use
+only frequencies near zero. We record separately exactly
+which companion statements are needed.
+
+Let $T=N+p/q$ be reduced in a compact subinterval of a
+high open band. Write
+\[
+ s=\dimH\{x:k(x)\le T,\ k(p/q-x)\le T\},\quad
+ \Delta=s-2d+1,\quad d=D(T).
+\]
+Constants in this section may depend on the band.
+The logarithmic order result \cite[Theorem 17]{transition}
+asserts $\lim_{h\downarrow0}\log S_T(h)/\log h=-\Delta$.
+Consequently by rational uniformity in Section~\ref{tangent}
+there exists an absolute $\rho_0>0$ with
+\begin{equation}\label{polysmall}
+                      |\Delta|\ll_N q^{-\rho_0}.
+\end{equation}
+Decrease $\rho_0$ so that the errors in \eqref{slowstep}
+and \eqref{slopes} at rational centres beyond
+$C_{10}\log_b q$ are also $O_N(q^{-\rho_0})$.
+
+\begin{proposition}\label{flat}
+For each fixed $0<\gamma<\rho_0/3$ there is $c>0$ and,
+for every sufficiently large $q$, a number $C(T)>0$
+such that for \emph{all} $0<h\le\exp(-q^\gamma)$,
+\[
+           S_T(h),\ S_T^-(h)=C(T)h^{-\Delta}
+                                    (1+O_N(q^{-c})).
+\]
+The relative error tends to zero as $q$ grows, uniformly
+in the indicated interval lengths.
+\end{proposition}
+
+\subsection{The pressure estimate used in the proof}
+
+We recall the normalization in \cite[Section 2, especially Lemma 4 and
+Proposition 5]{transition}. States $i$ are primitive
+projective rows modulo $q^2$, updated by $i\mapsto iJ_a$.
+Use the joint language $A_i(w)$ testing the primitive
+vectors in $\Z^2$ and $q^{-1}\{v\in\Z^2:iv=0\bmod q^2\}$.
+At a split $u a v$ use the updated state after $u$. For
+each vector $(r,l)$ with $1/4\le l\le a+2$ and
+$-l/2\le r\le3$ the maximum over the two arm intervals
+of equal digit length $\min(|u|,|v|)$ of
+\[
+          P(t,a,z)=\frac{(l+tr)|l-(a+z)r|}{a+t+z}
+\]
+must be at least $1/T$. Here the left arm is reversed.
+The finite cutoff in the companion is understood, but
+the first lattice vector $(0,1)$ already forces digits
+at most $N$. Start at $i_0=[-q:p]$. This second lattice
+is the inverse image of $\Z^2$ by the rational reflection
+at $p/q$, with an integral translation immaterial.
+
+For a fixed state put
+\[
+ \mathcal L_i(z)=\sum_w A_i(w) q_w^{-2s-z}.
+\]
+It converges for $\Re z>0$. On a disk about zero the
+balanced pressure proof gives a continuation with at most
+a simple pole at zero and with residue and analytic part
+bounded by $O_N(q^C)$. The same holds with bound
+$O_N(q^C e^{C_N L})$ on marking any specified initial
+and terminal strings of lengths at most $L$ (retaining
+words long enough to contain them disjointly) and a
+terminal state. We spell out the deduction to specify
+the operator input.
+
+Use the signed block coefficients $C$ of the inverse
+word series $1-A^{-1}$ in that proof. Their length
+operators, with weight $p_w(t)\exp(2(1-s-z/2)R_{|w|})$,
+have exponentially decaying absolute matrix norm bounds
+on the statewise $C^1$ space with square summation in
+state. Their sum has resolvent with one simple pole
+at zero, by the Schur complement and the nonzero
+derivative at the pressure root in \cite{transition}.
+Here $p_w$ is the product of the transition probabilities
+$(1+t)/((a+t)(a+1+t))$ with $t\mapsto1/(a+t)$, and
+$R$ sums $\log(a+t)$. At $t=0$ the product weight
+is $q_w^{-2s-z}/(1+t_w)$, so take terminal function
+$1+t$ to obtain the desired scalar sum. Point evaluation
+at one state and terminal state selection cost polynomial
+factors in $q$ because there are $O(q^2)$ states.
+For the marked assertion expand into signed blocks.
+Designate the blocks containing the last required initial
+letter and first required terminal letter. If distinct,
+sum the blocks before the first and after the second
+back to the admissible operators of those lengths, each
+length at most $L$. The two designated blocks are absolutely
+summable even with their relative offsets specified, by the
+exponential matrix majorant, which also bounds any
+restriction on their letters. One can fix all the marked
+letters at a cost at most exponential in $L$, since a
+nonzero block coefficient uses only digits through $N$
+by its expansion into partitions of admissible words.
+The intervening arbitrary string supplies the same resolvent.
+If the two designations coincide there is only one absolutely
+summable long block and no pole. The cases with an empty
+mark simply omit the corresponding end. This argument
+first holds in the convergent length generating series,
+then by continuation to length parameter one for
+$\Re z>0$ near zero. It gives the stated bounds on
+a smaller disk. The only spectral input is the near-zero
+operator estimate, not a large-frequency renewal theorem.
+
+Let $\mathcal N$ denote the corresponding positive measure
+of masses $q_w^{-2s}$ at $\log q_w$. Uniformly for the
+unmarked sums
+\begin{equation}\label{bandbound}
+                      \mathcal N([u,u+1])\ll_N q^C.
+\end{equation}
+Indeed take a nonnegative Schwartz majorant of
+$\mathbf1_{[-1,1]}$ with Fourier support in a small
+neighbourhood of zero, obtained by squaring a dilated
+band-limited bump. Insert $e^{-a x}$ with $a>0$ in the
+measure, invert Fourier transform, subtract the pole
+(residue times $e^{-a x}\mathbf1_{x\ge0}\dd x$) and
+let $a\downarrow0$. The analytic part is uniformly bounded,
+and the pole convolution is bounded as well. Finitely
+many initial digits exempted from the tests change only
+the constant.
+
+We shall use the following more quantitative consequence.
+If $\chi\ge0$ is smooth, supported on $[-1,1]$ with
+integral one, $\chi_W(t)=W^{-1}\chi(t/W)$, and $K$ is
+bounded and supported on a fixed compact interval, then
+for $t\ge 3W$ sufficiently large and $W\ge2$,
+\begin{equation}\label{lowrenew}
+ (\chi_W*K*\mathcal N)(t)
+ =\operatorname{Res}_{z=0}\mathcal L_i(z)\int K
+ +O_{N,A}\big(\|K\|_\infty q^C e^{C_N L}
+                      (W^{-A}+(W/t)^A)\big)
+\end{equation}
+for every fixed integer $A\ge1$, with the appropriate
+marked transform and measure. In fact remove frequencies
+outside the small disk by a smooth cutoff equal to one
+near zero. The discarded kernel is
+$O_{N,A}(\|K\|_\infty W^{-A}(1+|x|)^{-2})$ by rapid
+decay of $\widehat\chi(W\xi)$ and two integrations by
+parts, using the bounded moments of $K$. Use
+\eqref{bandbound}, also for the pole measure.
+For the retained analytic part integrate by parts $A$
+times, bounding its derivatives by Cauchy's estimate.
+The full convolution with the pole is constant at such
+$t$. This proves \eqref{lowrenew} with the exponential
+cost independent of $A$.
+
+\subsection{Two terminal bases}
+
+Use an even $\phi$ as above. Write $h=e^{-2t}$,
+$Z(t)=\int h^{-1}\phi((z-\theta)/h)\,\dd F(z)$ and
+$Y(t)=e^{-2\Delta t}Z(t)$. To decompose each arm
+choose a smooth nondecreasing function $L_0$ equal
+to zero on $(-\infty,0]$ and one on $[1,\infty)$.
+For a nonempty prefix $w$ give the cut after it weight
+\[
+ c_w(t)=L_0(t-\log q'_w)-L_0(t-\log q_w).
+\]
+On each infinite path the weights sum to one for $t>1$
+by telescoping. On the support of $\mu$ nonzero weights
+require $q_w\asymp_N e^t$ and $t_w=q'_w/q_w\in
+[c_N,1-c_N]$ for a fixed $c_N>0$ when $t$ is large.
+Here use the last two bounded digits. Thus we may include
+smooth cutoffs in $t_w$ and $t-\log q_w$ equal to one
+in these ranges and vanishing outside slightly larger
+compact subsets of $(0,1)$ and $\R$, respectively.
+Likewise include smooth cutoffs in the two coordinates
+equal to one on the support of $\mu$ and supported in
+the interior of $(0,1)$.
+
+For lift $\theta'=\theta$ or $1+\theta$, write
+\[
+ B=\begin{pmatrix}-q&q\theta'\\0&q\end{pmatrix},\qquad
+ D_0'=J_v^{-1}B J_w ,
+\]
+where $w,v$ denote the two prefixes. In this subsection
+call this last matrix $D_*$ and write $z,z'$ for the
+two remaining tails. If the tube contributes then
+$D_*$ has integral entries $O_N(q)$ and determinant
+$\pm q^2$. Indeed each entry, up to sign, is a determinant
+of a column of $J_v$ with a column of $B J_w$.
+The corresponding fractions differ by $O_N(e^{-2t})$,
+and the denominators are $O_N(e^t)$ before the factor $q$.
+There are only polynomially many candidates for $D_*$.
+
+Conversely, given $w,D_*$ the identity
+$J_v=B J_w D_*^{-1}$ determines $v$ when it exists.
+Integrality is a condition on $i_0 J_w$ alone as a
+projective row modulo $q^2$. Multiply by
+$\operatorname{adj}D_*$: the second row of $B$ is a
+multiple of the first modulo $q^2$ since $q\theta'$
+is a unit there. The first row is the indicated initial
+row independently of the lift up to a unit (indeed
+$[-q:p+q]=[ -q:p]$ projectively modulo $q^2$).
+Put
+\[
+ (S',S)=q(t_w,1)D_*^{-1},\qquad t_v=S'/S .
+\]
+Thus $S=q_v/q_w$ must be positive in a fixed compact
+subinterval of $(0,\infty)$, where a further smooth
+cutoff may be applied. With the cutoffs above, integrality
+suffices for existence of $v$ on the contributing
+interior range for large $t$. To see this, the second
+column of the proposed matrix gives a reduced fraction
+$v_v=\theta'-v_w+O_N(e^{-2t})$ by subtraction and
+the entry bounds. It is in $(0,1)$, and
+$0<q'_v<q_v$. A reduced fraction in $(0,1)$ has two
+positive-digit expansions. The preceding columns have
+opposite determinant signs and for a fixed sign the
+preceding denominator is uniquely determined in
+$(0,q_v)$ by the determinant equation. Hence exactly
+one expansion gives the matrix. Cutoffs at the coordinates
+may equally well be evaluated first at $v_w,\theta'-v_w$
+with error $O_N(e^{-2t})$ by smoothness.
+
+We may restrict the first word $w=P u$ to an initial
+piece $P$ of fixed length depending only on the band,
+with all digits through $N$, followed by a jointly
+passing word $u$ from state $i_0 J_P$. We justify this
+restriction carefully. For a convergent $a/l$ of $x$,
+the actual test \eqref{arm} is equivalent to
+\begin{equation}\label{displ}
+              \frac1{l^2|x-a/l|}+x-a/l\le T .
+\end{equation}
+Indeed after the prefix with convergent $a/l$ the change
+of the reversed left value from input zero to
+$1/(T-x)$ is $\pm l^{-2}/(T-x+a/l)$ with sign
+$\operatorname{sgn}(x-a/l)$. Multiplication by the
+positive denominator gives \eqref{displ}. This criterion
+may be imposed for all reduced fractions in the unit
+interval since any violation has height above two.
+Fractions just outside the unit interval cannot violate
+it either, since their height is at most one. For the
+second system in the coordinate $x'=\theta'-y$ the
+displacement term has opposite sign.
+
+Choose $P$ sufficiently long and remove also a fixed
+number of digits from the \emph{end} of $w$ in the
+joint test, keeping these digits as a marked terminal
+string. More precisely write $w=P u E$ and require
+$A_{i_0J_P}(u)=1$, with $P,E$ of bounded fixed lengths
+and digits through $N$. The choice of $E$ ensures that
+$x'$ shares $P u$ with $x$: bounded digits put $x$
+at distance $\gg_N q_{Pu}^{-2}$ from both endpoints
+and $|x-x'|\le2e^{-2t}$. The length of $E$ can be
+chosen by Fibonacci growth. At a site with preceding
+part $P u_0$, the left value $V_{\rev{u_0}}(t_P)$
+has distance $\gg_N q_{u_0}^{-2}$ from both endpoints
+of $I_{\rev{u_0}}$, since $t_P$ is separated from
+zero and one by the digit bound independently of its
+length. A listed vector has denominator $Q\ge q_{Pu_0}/8$
+in the corresponding system, and the displacement
+correction is $O_N(q_{Pu_0}^{-2})$ by the list bounds
+and fractional linear subtraction. For the height
+$1/P(t,a,z)$ the modulus of the derivative in $t$ is
+$1/(l+tr)^2$ for the listed vector $(r,l)$ whenever
+the height is finite. Thus by moving the left value in
+the decreasing direction we absorb the correction once
+$P$ is long. The right interval contains the actual
+value for its own system. Enlarging to the shorter
+balanced length is harmless. This proves joint passage
+for every contributing pair.
+
+With $\tau=t-\log q_w$ the remaining smooth factors
+after extracting $q_w^{-2s}$ are the cutoffs and cut
+weights above times
+\begin{equation}\label{terminalfactor}
+ \frac{e^{2(1-\Delta)\tau}S^{-2d}}
+ {(1+t_w z)^{2d}(1+t_v z')^{2d}}\,
+ \phi\left(
+ \frac{e^{2\tau}\det((z',1)^t,D_*(z,1)^t)}
+      {q S(1+t_w z)(1+t_v z')}\right).
+\end{equation}
+In fact the determinant is the signed difference of
+the two chart points times the denominator product,
+up to the factor $q$ and an orientation sign removed
+by evenness. Formula \eqref{mask} gives exactly the
+two weights in the denominator and requires the actual
+tests on both infinite paths, with tails integrated
+against $M\otimes M$. All functions in
+\eqref{terminalfactor} and the cutoffs have bounded
+first derivatives in $t_w,v_w$ on their indicated
+ranges, uniformly in $q$, since $D_*/q$ and
+$qD_*^{-1}$ are bounded. The cut weights depend only
+on $\tau,t_w,S,t_v$.
+
+\subsection{Localizing the two ends of the tests}
+
+Here are details of the approximation by finite marks.
+Take a large $H$ and $t\ge C_N\log H$. In each system
+split the reduced fractions to be tested into denominators
+$Q\le H$, $H<Q<q_*/H$ and $Q\ge q_*/H$, where
+$q_*=q_w$ or $q_v$ respectively. Fractions outside
+$[0,1]$ need not be tested. For either arm, a failure
+requires $Q^2|x_*-a/Q|<1/(T-1)$, where $x_*$ denotes
+the arm value. Fractions outside $[0,1]$ satisfying this
+last inequality do not exist. We give bounds with
+constants polynomial in $q$, uniformly for all large
+$t$ in the indicated range, increasing $C_N$ if needed.
+
+We use the following elementary consequence of
+\eqref{bandbound}. Among the words $w=P u E$ as above
+in a fixed-width band for $\log q_w$, the $q_w^{-2s}$
+weight with $v_w$ or $t_w$ in a prescribed interval of
+length $\delta$ is
+\begin{equation}\label{endband}
+                 O_N(q^C\delta^s)
+       \quad\text{if } e^{-2t}\ll_N\delta\le1 .
+\end{equation}
+Stop from the corresponding end at denominator
+$\delta^{-1/2}$, so only $O_N(1)$ stopping strings
+can occur by disjoint interiors and bounded digits.
+Each has weight $O_N(\delta^s)$. The rest lies in a
+fixed-width denominator band by the continuant product,
+and \eqref{bandbound} applies by inheritance, summing
+over states when necessary. If a stopping denominator
+is not reached, the entire word has comparable denominator
+and the disjointness argument uses at most a bounded
+number of overlapping lengths at each point, by Fibonacci
+growth. Reversal preserves the continuant. This argument
+also works after fixing one end and estimating an interval
+condition on the opposite end of the remaining piece.
+
+For $Q\le H$, impose \eqref{displ} on $v_w$ and
+$\theta'-v_w$ instead of the true two values.
+The tests in a fixed unit interval have $O(H^2)$
+boundary points in total, since after fixing the rational
+there are at most four equality points and the pole.
+Thus changing these arguments by $O_N(H^{-6})$ costs
+$O_N(q^C H^{2-6s})$ in the normalized sum by
+\eqref{endband}. This includes replacing $v_w$ by a
+value obtained from its first $C_N'\log H$ digits.
+
+For $H<Q<q_*/H$ we omit the test. The omitted failures
+cost $O_N(q^C H^{-c_N})$ for some $c_N>0$. Indeed assign
+a violating rational to the last prefix $u_0$ of $w$
+with $q_{u_0}\le Q<q_{u_0 a}$, using the next digit $a$.
+For the second arm apply this assignment in $x'=\theta'-y$,
+which shares the required digits on the support of the
+tube, as shown above. The exact pullback $(r,l)$ of
+the primitive vector belongs to the displayed list.
+In detail $1\le l+t_{u_0}r<a+t_{u_0}$ and
+$|r-lX|\le2/(T-1)$ for $X=V_a(z_0)$ the actual
+remaining value at the site. Solving these inequalities
+gives the list bounds. The assigned site is in the
+jointly tested part. Its distance $m$ in digits to the
+nearer end of that part is $\gg_N\log H$ since all
+digits of $w$ are bounded, $Q>H$, and
+$q_w/Q\gg_N H$. By balanced passage and the Lipschitz
+bound for $P$ on the list, failure implies
+\[
+            |P(t,a,z_0)-1/T|\ll_N 2^{-m}
+\]
+at the actual position, using the displacement
+$O(Q^{-2})$. The latter is $O_N(2^{-m})$ because the
+left side has at least $m$ digits.
+Either one of the variables $t,z_0$, when the other
+is fixed, is confined to at most two intervals of
+length $O_N(2^{-m})$: for $z_0$ the derivative magnitude
+on either branch is $(l+tr)^2/(a+t+z_0)^2$,
+and for $t$ one can use the derivative of the height
+near $T$.
+
+To sum these bounds, if the left side has length $m$
+fix it and the digit first. Its total weight is
+$O_N(q^C)$ by the fixed-length bound from the pressure
+argument in \cite{transition}. On the longer side the
+initial interval of $m$ digits contains the required
+value, hence its endpoint lies within $O_N(2^{-m})$
+of the indicated intervals. Stop on this side at
+denominator $2^{m/4}$, which is reached in $m$ digits,
+and apply the proof of \eqref{endband}, with the
+remaining denominator band determined by the fixed
+pieces. This costs $O_N(q^C 2^{-ms/2})$. When the
+right side is shorter fix that string instead, use its
+endpoint as $z_0$ with error $O(2^{-m})$, fix the state
+at the site by summing over the polynomially many
+possibilities, and stop on the reversed left side in
+the same way. The reversed left tail here is the
+actual $t_{u_0}$, so no reverse invariance of the
+language is needed: all remaining pieces are summed
+in their original order with their own starting states.
+There are boundedly many listed vectors per state at
+each digit by determinant one and primitivity. More
+explicitly distinct directions $r/l$ are separated by
+at least $(N+2)^{-2}$ and a direction gives one vector
+with $l>0$. The fixed marks $P,E$ have bounded cost.
+Summing the geometric estimates over $m\gg_N\log H$
+proves the asserted middle bound.
+
+For $q_*/H\le Q\le Hq_*$ work in the terminal basis
+of the arm, writing the rational column as $J_*(r,l)^t$
+with coprime integers $r,l$. For a terminal tail $z$
+and left argument $t_*=t_w$ or $t_v$, write
+\[
+ U=l+t_*r,\qquad
+ Q=q_* U,\qquad Q^2|x_*-a/Q|=
+                 \frac{U|r-lz|}{1+t_* z}.
+\]
+Here $H^{-1}\le U\le H$. Potential violations have
+$|r|+|l|\ll_N H$ by solving for the vector. Use this
+whole finite list, testing the product against $1/T$
+without the displacement. For potential violations
+the ignored displacement is $O_N(H^2 e^{-2t})$ and
+the exterior fractions are harmless. The product
+has derivative in $z$ of magnitude $U^2/(1+t_*z)^2$
+on either branch. Thus an error $\delta$ in the
+left argument, with the denominator range unchanged,
+and the omitted displacement together cost at most
+\[
+              O_N\big(H^{C}(\delta+e^{-2t})^d\big)
+\]
+in the tail integral by the interval bound on $M$,
+including all listed vectors. For $r=0$ the denominator
+range is constant. Otherwise membership in that range
+can change only across one of $O_N(H^2)$ boundary
+values of $t_*$. The map $t_w\mapsto t_v$ has
+derivative of modulus $1/S^2$ on the allowed range
+by the determinant, so each boundary can be pulled
+back with bounded distortion. We use \eqref{endband}
+for these exceptions. These estimates apply also near
+the smooth cutoffs by taking slightly larger compact
+ranges for the estimates.
+
+Finally, when $Q>Hq_*$ a violating fraction must be
+a convergent strictly after the cut. In the terminal
+tail its preceding prefix has denominator $\gg H$.
+The bound used for the discarded part of \eqref{mask}
+therefore gives error $O_N(H^{2-4d})$ for this entire
+range, uniformly in the initial words. The estimates
+on the terminal tails are integrated with bounded smooth
+weights, then summed by \eqref{bandbound}.
+
+It follows that in all remaining tests and factors we
+may replace $v_w,t_w$ by their values from the first and
+last $L=\lceil C_N'\log H\rceil$ digits. Choose $C_N'$
+large enough that the errors in these coordinates are
+at most $H^{-B}$ with $B$ larger than all polynomial
+exponents just needed, then $C_N$ large enough to keep
+the marked ends disjoint. The resulting total error in
+$Y(t)$ is $O_N(q^C H^{-c_N})$. Explicitly,
+\begin{equation}\label{finiteassembly}
+ Y(t)=\sum_{\mathfrak a}
+      \int K_{\mathfrak a}(t-x)\,\dd\mathcal N_{\mathfrak a}(x)
+                   + O_N(q^C H^{-c_N}) .
+\end{equation}
+Each $\mathcal N_{\mathfrak a}$ records the log denominators
+of words $P u E$ with the indicated tests on $u$,
+initial and terminal marks, and a specified terminal
+state. The kernels are bounded on a fixed compact
+interval, obtained by integrating the finite tests and
+\eqref{terminalfactor} in $M\otimes M$. The number of
+terms, including lifts and matrices $D_*$, is at most
+$q^C H^{C_N}$.
+
+For clarity, \eqref{lowrenew} applies here to the
+denominator of $P u E$, not just $u$. In the operator
+formula attach the two fixed unrestricted digit products
+for $P,E$ on the outside of the admissible series.
+The initial vector, final function and intermediate state
+conditions are bounded in the same norm up to polynomial
+costs. The total transition weight still telescopes
+with $1+t$ at the terminal end. This also justifies
+\eqref{bandbound} in the presence of the fixed ends.
+
+\subsection{From averages to a uniform relative estimate}
+
+\begin{proof}[Proof of Proposition~\ref{flat}]
+Use $W=q^{\gamma/2}$ and $H=q^B$ for a fixed sufficiently
+large $B$, and take $t\ge q^\gamma/2$. For any fixed
+$D_1>0$, increasing $B$ and then $A$ as needed,
+\eqref{finiteassembly} and \eqref{lowrenew} give
+\begin{equation}\label{averaged}
+                     (\chi_W*Y)(t)=C_q+O_N(q^{-D_1})
+\end{equation}
+for a number $C_q$ independent of $t$. Indeed the first
+error is $O_N(q^C H^{-c_N})$ and the second is
+$O_{N,A}(q^C H^{C_N} q^{-\gamma A/2})$. No information
+on distant Fourier frequencies of a transfer resolvent
+is used.
+
+The unsmoothed $Z(t)$ at any $t$ with $e^{-2t}$ between
+$r_{n+1}$ and $r_n$ is $Z_n(1+O_N(q^{-\rho_0}))$ in
+this range, reducing $\rho_0$ initially if necessary.
+Apply \eqref{signedineq} to the difference of the two
+unit-integral-normalized dilates of $\phi$ on this scale.
+By \eqref{slowstep} the change in $\log Z$ over an interval
+of length $2W$ is $O_N((1+W)q^{-\rho_0})$, and
+\eqref{polysmall} gives the same bound on the change of
+$\log Y$. Consequently \eqref{averaged} equals
+$Y(t)(1+O_N(q^{-\rho_0/2}))$. At the first scale
+$t=q^\gamma/2$, the lower bound \eqref{crude2} at
+$n=\lceil C_{10}\log_b q\rceil$, propagated by
+\eqref{slowstep} over $O(q^\gamma)$ steps, gives
+$Y(t)\gg_N q^{-C'}$ for a fixed $C'$. Thus by choosing
+$D_1>C'+2$ we have $C_q\gg_N q^{-C'}$, and
+$Y(t)=C_q(1+O_N(q^{-c}))$ throughout the unbounded
+range. Formula \eqref{slopes} now proves the proposition.
+\end{proof}
+
+This comparison does not imply a limit at a fixed
+rational as the interval tends to zero after division
+by the predicted power. It controls the relative error
+as the denominator grows, which suffices for the next
+argument. In particular no derivative classification
+at a rational with $\Delta=0$ is inferred here.
+
+\section{A signed series for high irrational levels}\label{signedseries}
+
+We use Proposition~\ref{flat}, and therefore the scalar
+and companion inputs specified in Sections~\ref{tangent}
+and \ref{plateau}. For a reduced rational $r=N+p/q$ put
+\[
+  \Delta(r)=1-2D(r)+
+      \dimH\{x:k(x)\le r,\ k(p/q-x)\le r\}.
+\]
+\begin{theorem}[Signed series]\label{seriesthm}
+Let $T=N+\theta$ be sufficiently high and irrational and
+$r_k=N+p_k/q_k$ its rational convergents. Up to omission
+of an initial finite part, form the signed series
+\begin{equation}\label{series}
+                        \sum_k\Delta(r_k)\log q_{k+1}.
+\end{equation}
+Then $D'(T)$ exists in the extended sense if and only if
+the partial sums have a limit in $[-\infty,+\infty]$.
+A finite limit gives a strictly positive finite derivative.
+Limits $-\infty$ and $+\infty$ give respectively zero and
+positive infinite derivative. More precisely the cluster
+set of $\log S_T(h)$ is, up to a finite additive constant,
+the closed extended interval from the liminf to the limsup
+of these partial sums, and the same is true on the left.
+\end{theorem}
+
+\begin{proof}
+All sufficiently late convergents are in a fixed compact
+subinterval of the open band. Use \eqref{polysmall} and fix $0<\gamma<\rho_0/4$.
+Use $\ell_k=\log_b q_k$, $L_k=-\log_b|T-r_k|$,
+$n_k=\lceil q_k^\gamma\rceil$, and $Y_n=\log S_T(b^{-n})$.
+The convergent inequalities give
+\begin{equation}\label{Lk}
+             L_k=\ell_k+\ell_{k+1}+O(1).
+\end{equation}
+On the entire block $n_k\le n\le n_{k+1}$ we have
+\begin{equation}\label{smallstep}
+                     |Y_{n+1}-Y_n|\ll_T q_k^{-c}
+\end{equation}
+for $c=\rho_0$ after reducing $\rho_0$ at the outset. Indeed use $j=\lfloor
+c_{11}\ell_k\rfloor$ with $c_{11}$ reduced, since
+denominators below $q_k$ have errors $\gg q_k^{-2}$.
+For $Y_{n+1}$ use \eqref{slopes} at the next scale
+with the same $j$. All such estimates are made after
+the irrational record has propagated.
+
+We claim that throughout each sufficiently late block
+\begin{equation}\label{ramp}
+ Y_n-Y_{n_k}=
+   (\log b)\Delta(r_k)
+      \min\{n-n_k,(L_k-n_k)_+\}
+        +O_T(q_k^{-c'})
+\end{equation}
+with a fixed $c'>0$. The proof separates the resonant interval $n_k\le n\le L_k$
+(if nonempty) from the region after it. Always $n_{k+1}>L_k$
+for large $k$.
+
+For $n_k\le n\le L_k$ put $h=b^{-n}$ and
+$\tau=(T-r_k)/h$. Then $|\tau|\le1$, and applying
+Proposition~\ref{flat} at both endpoints (where
+$2b^{-n_k}\le e^{-q_k^\gamma}$ for our large $b$) gives
+\[
+ S_T(h)= C(r_k)h^{-\Delta(r_k)}
+   \left(g_\Delta(1+\tau)-g_\Delta(\tau)
+           +O_N(q_k^{-c_0'})\right),
+ \quad g_\Delta(x)=\operatorname{sgn}(x)|x|^{1-\Delta},
+\]
+with $\Delta=\Delta(r_k)$. The difference of the two
+$g_\Delta$ values is $1+O(|\Delta|)$ uniformly on this
+range by differentiating in $\Delta$, including the
+continuous value zero at the origin. Here $c_0'>0$ is given by the proposition.
+This proves \eqref{ramp} through $\lfloor L_k\rfloor$.
+
+After that interval we require a little care since the
+new block boundaries are $q_k^\gamma$ rather than a
+multiple of $\ell_k$. Put $m_k=\lceil A\ell_k\rceil$
+for a large fixed $A$. On
+\[
+      \max(n_k,\lfloor L_k\rfloor)\le n\le m_{k+1}
+\]
+the first $O(1+\ell_k)$ steps after $L_k$ are harmless by
+\eqref{smallstep}. For $n-L_k\ge C_{14}(1+\ell_k)$ use
+\eqref{exit} with $j=\lfloor c_{15}\min(n-L_k,L_k)\rfloor$
+if $L_k\ge 2 C_6(1+\ell_k)$, taking $C_{14}$ large
+and $c_{15}$ sufficiently small. The errors in
+\eqref{slowstep} and \eqref{slopes} then sum to a negative
+power of $q_k$: the first part is geometric and the
+remaining $O_A(L_k)$ steps cost $O_T(b^{-c_* L_k})$
+each. If $L_k<2C_6(1+\ell_k)$ this entire range has
+$O_A(1+\ell_k)$ steps, handled by \eqref{smallstep}.
+Finally for $m_{k+1}\le n\le n_{k+1}$ use
+$j=\lfloor c_{11}\ell_{k+1}\rfloor$ in \eqref{nor},
+since denominators below $q_{k+1}$ have errors
+$\gg q_{k+1}^{-2}$ and $A$ is large. The resulting
+sum is $O_T(q_{k+1}^{\gamma-\rho_0})$. In bounding
+the portion of this last range inside the current block
+we of course start no earlier than $n_k$.
+This proves \eqref{ramp}. The use of a new starting
+level in \eqref{exit} prevents a loss proportional to
+$L_k$ at the old error rate $q_k^{-\rho_0}$.
+
+At the end of each block \eqref{Lk}, \eqref{polysmall}
+and \eqref{ramp} give
+\[
+              Y_{n_{k+1}}-Y_{n_k}
+                =\Delta(r_k)\log q_{k+1}+O_T(q_k^{-c''})
+\]
+with $c''>0$, since replacing the clipped length by
+$\ell_{k+1}$ costs $O_T((1+n_k+\ell_k)q_k^{-\rho_0})$. The errors are summable by Fibonacci growth.
+This includes empty blocks since the clipped length then
+vanishes.
+Hence the difference between $Y_{n_k}$ and the
+corresponding partial sums converges to a finite constant.
+Between endpoints \eqref{ramp} stays within $o(1)$ of
+their range. Equation \eqref{sv} controls all intermediate
+real scales on both sides. Finally $S_T(h)$ is positive
+and continuous for $h>0$ small, by strict increase and
+continuity (also from \eqref{input}), so its logarithm
+has the asserted full interval of cluster values.
+\end{proof}
+
+\section{An independent check on the rational power law}\label{strip}
+
+The preceding series argument requires no estimates at
+large imaginary parts. For comparison we now give a
+stronger argument, using the transfer method of
+\cite{rationalpower} with the two terminal bases of
+Section~\ref{plateau}. It recovers a power error with
+exponent allowed to depend on the band. It uses the
+balanced pressure estimates and logarithmic order theorem
+of \cite{transition}. This section has no role in the
+proof of Theorems~\ref{main}, \ref{tower}, \ref{slowvar},
+\ref{tailtheorem} or \ref{seriesthm}.
+
+\begin{theorem}\label{rationalcheck}
+In each sufficiently high band, for $T=N+p/q$ reduced
+with $0<p<q$ and $0<h<1/(2q)$, there exist constants
+$C_*(T)>0$ and $\eta_N>0$, $B_N<\infty$ such that
+\[
+           S_T(h),\ S_T^-(h)=C_*(T)h^{-\Delta(T)}
+                 +O_N(q^{B_N}h^{-\Delta(T)+\eta_N}).
+\]
+In particular, at each such rational the derivative in
+the extended sense is positive infinite, positive finite
+or zero as $\Delta(T)$ is positive, zero or negative.
+\end{theorem}
+
+\subsection{The strip for the marked series}
+
+We give details because a pole statement in a disk alone
+does not justify a power law at fixed denominator.
+Use $z$ as the dimension variable in this subsection:
+the associated Laplace variable in $\mathcal L_i$ is
+$2(z-s)$. On functions of the left argument $x$ and
+state $i$ use the branch
+\[
+       q_w^{-2z}(1+v_w x)^{-2z}
+                     f(V_{\rev w}(x),iJ_w)
+\]
+with a scalar coefficient depending on the word and
+starting state. This is equivalent to the previous
+transition convention by conjugation by $1+x$. Let
+$P_n(z)$ use admissible words of length $n$, $P_0=I$,
+and $K_n(z)$ use the signed block coefficients of
+Section~\ref{plateau}. Thus $P=1+KP=1+PK$ as series
+in a length variable. For $R=\max(2,|\Im z|)$ use
+\[
+     \|f\|_{[R]}^2=\mathbb E_i
+       \big(\|f_i\|_\infty+R^{-1}\|f_i'\|_\infty\big)^2 .
+\]
+The norm of a branch after removing the state permutation
+is bounded by $Cq_w^{-2\Re z}$ times its absolute
+coefficient in each component. The row and column
+estimates for the signed blocks in \cite{transition}
+therefore give
+$\|K_n\|_{[R]}\le C e^{-c n}$ on a fixed strip about
+one, uniformly in $q$, including $n=1$ after changing
+$C$. Here $n>1$ has the additional small factor tending
+to zero with $N$, and the analogous smallness holds for
+the removal of letters at $n=1$.
+
+We claim that
+\begin{equation}\label{stripres}
+          \left(I-\sum_{n\ge1}\varepsilon^n K_n(z)\right)^{-1},
+                   \qquad\varepsilon=1,-1 ,
+\end{equation}
+has only the simple pole $z=s$ for the plus sign in
+a fixed strip about $s$, and is polynomially bounded
+in $R$ away from that pole. All uniform constants in
+this operator claim are absolute after raising the
+threshold.
+
+At small frequencies this is the pressure proof for
+the plus sign. For the minus sign use the gap at the
+unrestricted operator and perturb at length variable
+$-1$. We include a uniform argument for compact frequency
+ranges avoiding zero. Conjugate the unrestricted operator
+at $1+i\tau$ back to the Markov probabilities $p_w(x)$,
+with phases
+$\exp(-2i\tau\log(q_w(1+v_w x)))$ and the same state
+permutations. On the norm $S(f)=\sup_x\|f(x)\|_{\ell^2}$
+its powers are contractions. With
+$L(f)=\sup_x\|f'(x)\|_{\ell^2}$ their derivatives obey
+$L(P^n f)\le C S(f)+C\rho^n L(f)$ on this compact range,
+$0<\rho<1$, writing $P$ here for the unrestricted twisted
+operator.
+
+For any fixed $K$ there is a uniform strict contraction
+of $S(P^n f)$ below one at some length on
+$S(f)\le1,L(f)\le K$. Otherwise take lengths tending
+to infinity, unit-bounded vectors and arguments $x$
+approaching equality in norm, allowing varying moduli.
+Pass to limits of $x$ and $\tau$, with limiting frequency
+nonzero. After the first letter, the vector functions
+$P^{n-1}f$ have norms tending to one at both
+$y_1=V_1(x)$ and $y_2=V_2(x)$ by the fixed positive
+probabilities. For any fixed length $l$ and every fixed
+word $w$ of that length, the two branch vectors from
+$P^l(P^{n-1-l}f)$ at $y_1,y_2$ differ from the respective
+averages by $o(1)$ in norm, by the Hilbert variance
+identity and the positive lower bound on each fixed
+word probability. The final arguments for the two
+branch vectors differ by $O(\rho^l)$, and the functions
+there have uniformly bounded $L$. Their common state
+permutation is unitary. Consequently the inner product
+of the two averages differs by $O(\rho^l)+o(1)$ from
+\[
+ \exp\left(-2i\tau\log\frac{1+v_w y_1}{1+v_w y_2}\right)
+\]
+up to complex conjugation depending on the inner product
+convention. This holds for every $w$ at that length.
+Letting $n$ and then $l$ tend to infinity contradicts
+the nonconstancy in $v_w$ of the limiting phase, since
+the mesh tends to zero and the two limiting arguments
+are distinct. Take $K>4C$ and a long enough length
+to obtain contraction in $\max(S,L/K)$. The passage
+to the stronger statewise norm is as in the mixing
+estimate of \cite[Lemma 4]{transition}. Component suprema are bounded
+in square mean by $S+L$, and taking the derivative of
+the final argument costs $O(\rho^n)$ times the stronger
+norm. Apply these bounds to the second half of a power.
+This gives a uniformly bounded inverse at both length
+signs for the unrestricted operator, and perturbation
+by the signed blocks proves the compact-frequency claim.
+
+\subsection{Large imaginary parts}
+
+We prove, with absolute $\kappa'>0$ and $C_8$ large,
+\begin{equation}\label{longosc}
+              \|P_n(1+i\tau)\|_{[R]}\ll R^{-\kappa'}
+                      \qquad(n\ge C_8\log R).
+\end{equation}
+Split a word as $u w$ into two parts each of length
+at least $\lfloor C_8\log R/3\rfloor$. Impose the two
+internal tests and all tests on the concatenation of
+the last $k$ letters of $u$ with the first $k$ letters
+of $w$, where $k=\lfloor\beta\log R\rfloor$ with small
+fixed $\beta>0$. The error is bounded by the occurrence
+of a minimal forbidden factor of length greater than
+$k$ crossing the cut. For a fixed starting state its
+absolute weight is $O(e^{-c k})$ by the minimal factor
+bound of \cite{transition}, summing over at most the
+factor length possible positions and using unrestricted
+sums at exponent one for the gaps. The column bound
+is $O(1)$ since each word permutes states, so the
+square-mean operator error is $O(e^{-c k/2})$.
+
+Discard $u$ whose last $k$ letters have continuant
+larger than $R^\xi$, at cost
+$O(R^{-\xi/2}\zeta(3/2)^k)$ in the norm by the unrestricted
+sum, where $\xi>0$ is small and $\beta$ is much smaller.
+Group the other $u$ by those last letters, into
+$O(R^{2\xi})$ classes. In one class, for the suffix $w$
+the remaining mask is a diagonal indicator $c_j(w)$
+of the intermediate state $j$: the preceding $k$ letters
+determine the inverse state update, so there is no need
+to split classes by states.
+
+For $\|f\|_{[R]}\le1$ let
+\[
+ G_j(y)=\sum_{|w|=n-|u|} c_j(w)
+     q_w^{-2z}(1+v_w y)^{-2z} f_{jJ_w}(V_{\rev w}y).
+\]
+Then $\|G\|_{[R]}\ll1$, and
+\begin{equation}\label{Gint}
+                \mathbb E_j\int_0^1 |G_j(y)|^2\,\dd y
+                                      \ll R^{-1/2}.
+\end{equation}
+For two words with $|v_w-v_{w'}|>R^{-1/2}$ the phase
+difference has monotone derivative of modulus
+\[
+          \frac{2|\tau||v_w-v_{w'}|}
+                  {(1+v_w y)(1+v_{w'}y)}
+               \gg R^{1/2}.
+\]
+After extracting the scalar powers of the denominators,
+the amplitude and its derivative have mean absolute
+value bounded by a constant uniformly in $y$: apply
+Cauchy--Schwarz over the states, using the permutations,
+and use $|V_{\rev w}'|\ll R^{-10}$ for large $C_8$.
+The same reasoning bounds the mean of the component
+suprema of the amplitudes. Integration by parts gives
+the desired cost per pair after restoring the scalar
+weights. Closer pairs have total unrestricted weight
+$O(R^{-1/2})$ by disjoint cylinder interiors and the
+length bound $O(R^{-10})$. This proves \eqref{Gint}.
+
+The initial part $u$ in the class evaluates $G_{iJ_u}$
+on $I_{\rev u}$. Bound the component suprema there by
+averages plus $O(R^{-10})$ times the component derivative
+suprema. The squared state norm of the resulting sum
+of absolute values is $O(R^{-1/2})$: apply weighted
+Cauchy--Schwarz with weights $q_u^{-2}$, change state
+by the permutation for each $u$, and sum over the
+disjoint intervals $I_{\rev u}$ using
+$q_u^{-2}\le2|I_{\rev u}|$ and \eqref{Gint}. After
+division by $R$, derivatives on the initial weights
+give the same estimate, and those on $G$ have the
+additional contraction of the argument. Summing over
+the classes with $\xi<1/32$ proves \eqref{longosc}.
+
+For completeness extend this estimate to a strip for
+$n$ between $C_8\log R$ and $2C_8\log R+2$.
+The elementary unrestricted norm bound on either edge
+$\Re z=1\pm c_0$ is $O(e^{C c_0 n})$ by interpolation
+at real exponents and the bound at one. Use the fixed
+norm scaled by $R$ at the target frequency and multiply
+by $\exp((z-1-i\tau)^2)$ to accommodate the factor
+$1+|\Im z|/R$ and to suppress frequencies outside
+$[|\tau|/2,2|\tau|]$ in absolute value. Three lines
+between the line at one and each edge, using
+\eqref{longosc} on the comparable frequencies (increasing
+the lower length constant slightly), gives
+$\|P_n(z)\|_{[R]}\ll R^{-\kappa'/2}$ on a narrower strip.
+Equivalently one may first enlarge $C_8$ so the proof
+of \eqref{longosc} applies already at half that length.
+
+Multiply the denominator of \eqref{stripres} by
+$\sum_{n\le m}\varepsilon^n P_n$ where
+$m=\lceil 2C_8\log R\rceil$. In either multiplication
+order the error after cancellation is bounded by
+\[
+               \sum_{n=0}^m \|P_n\|
+                                 \sum_{k>m-n}\|K_k\| .
+\]
+For $n\ge m/2$ use the strip saving just obtained.
+For $n<m/2$ use the exponential block tail and the
+unrestricted bound, narrowing the strip so that
+$C c_0$ for the new width is sufficiently small.
+The error is less than $1/2$ for large $R$, so both
+inverses exist and are polynomially bounded. Choose this
+large-frequency cutoff before fixing the high threshold
+required on the remaining compact frequencies.
+This proves \eqref{stripres}. The same block marking
+argument as for \eqref{lowrenew} gives the marked
+Laplace transforms on the strip with polynomial growth
+in $q,1+|\Im z|$ and at most exponential growth in the
+number of marked letters. At the two fixed unrestricted
+ends the string lengths contribute only band constants.
+
+\subsection{Equal one-sided coefficients}
+
+\begin{proof}[Proof of Theorem~\ref{rationalcheck}]
+Use \eqref{finiteassembly} for the one-sided indicators
+$\mathbf1_{(0,1]}$ and $\mathbf1_{[-1,0)}$ in place
+of $\phi$. We verify the two changes needed. In
+\eqref{terminalfactor} restore the sign of the determinant
+comparison: the sign is determined by the sign convention
+for the difference and by $\det J_v$, hence by
+$(-1)^{|w|}$ and the sign of $\det D_*$. Switching
+parity interchanges the two kernels. All other tests
+in the finite approximation are identical on the two
+parities for a fixed choice of marks and matrix.
+The dependence on the sign of the actual displacement
+in the terminal tests was removed with an error already
+estimated, and the initial tests use only the two
+approximated initial arguments.
+
+The argument of the indicator is a monotone function
+of $z'$ with derivative in modulus
+\[
+             \frac{e^{2\tau}}{S^2(1+t_v z')^2},
+\]
+as follows by taking the determinant and using
+$(S',S)D_*=q(t_w,1)$. It is bounded below on the
+chosen compact ranges. A change of size $\delta$ in
+the smooth parameters of the kernel therefore costs
+$O_N(\delta^d)$ in the integral by the interval bound
+for $M$. This also controls the approximation of $v_w,t_w$
+by the marks, taking their number larger if needed.
+After integration the kernels are uniformly H\"older
+of exponent $d$ in $\tau$: the finite initial tests
+and terminal masks are independent of $\tau$ and the
+cut weights are smooth. Extend by zero off the compact
+support. All estimates in \eqref{finiteassembly} remain
+valid with a possibly smaller $c_N>0$, including a
+parity restriction on the word length.
+
+We give the inversion argument. For a measure
+$\mathcal N_{\mathfrak a}$ with the indicated parity,
+the transform in \eqref{lowrenew} now has a fixed strip
+around the imaginary axis after subtracting its pole.
+Its residue is exactly half the unrestricted one since
+the alternating transform has no pole. Smooth a kernel
+$K$ above by convolution with a smooth compactly supported
+probability density at width $\delta<1$. The error in
+the convolution with the counting measure is
+$O_N(q^C\delta^d)$ by \eqref{bandbound}. For the smoothed
+kernel use bilateral Laplace inversion on a line of small
+positive real part and move it to real part $-a<0$
+inside the strip. To justify the move, integration by
+parts $B$ times bounds the smoothed kernel transform by
+$O_{N,B}(\delta^{-B}(1+|\Im z|)^{-B})$ throughout the
+strip, here using $z$ for the Laplace variable.
+Take $B$ larger than the polynomial growth exponent
+plus two. The error on the new line is bounded by
+$O_N(q^C e^{C_N L}\delta^{-B}e^{-at})$, and the pole
+contributes the residue times the integral of $K$.
+
+Sum over the finite marks in \eqref{finiteassembly}.
+Take $\delta=e^{-\lambda t}$ for small fixed
+$\lambda>0$, then $H=e^{\lambda' t}$ for sufficiently
+small $\lambda'>0$. This gives
+\[
+ e^{2(1-\Delta)t}F(\theta\pm(0,e^{-2t}])
+             =B_{q,H}+O_N(q^{C_N}e^{-c_N' t}).
+\]
+Here the notation on the minus side means reflection
+of the interval. The residue sum $B_{q,H}$ is identical
+on both sides by the parity interchange. To see it has
+a limit with a power error, compare the assemblies at
+$H$ and any $H'\in[H,2H]$ at the same time
+$t=\log H/\lambda'$. All the estimates still hold with
+the same powers up to fixed factors. Thus
+$|B_{q,H}-B_{q,H'}|\ll_N q^{C_N}H^{-c_N''}$.
+Dyadic summation gives a common limit with this same
+error bound. The limit is $O_N(q^{C_N})$ by starting
+at a fixed large $H$.
+
+Insert the resulting estimate in \eqref{input}.
+Freezing the smooth weight costs a further factor
+$O_N(h)$ relative to the mass term. Since
+$2d-(1-\Delta)=s$ is bounded below, the input error
+also gives a power saving. The common coefficient is
+nonnegative, and if it vanished the two increments
+would be $O_T(h^{1-\Delta+\eta_N})$, contradicting
+the logarithmic order theorem in \cite[Theorem 17]{transition}.
+Increase the band constants to handle bounded $t$.
+This proves the assertion.
+\end{proof}
+
+\section{A product formula and the inverse slope}\label{weights}
+
+This section uses Theorem~\ref{rationalcheck}. Write
+$I_N=[N,N+1]$ and $w=D'$ almost everywhere. Include
+the two integers among rational centres with
+$\Delta(r)=1-D(r)$ and $C_*(r)=C(r)$ from \cite{cusps}.
+Since $s\le D(r)$ and both dimensions in the joint
+problem tend uniformly to one by the balanced pressure
+estimate, we may suppose $|\Delta(r)|<\epsilon/4$ on
+high bands. Fix $\gamma$ as in the series proof. Write
+$l_q=b^{-\lceil q^\gamma\rceil}$ using the mesh base $b$,
+and use $r$ for reduced rational centres in $I_N$ with
+denominator $q$.
+
+\begin{proposition}\label{product}
+There are positive band constants bounding above and below
+the ratio of $w(T)$ to
+\begin{equation}\label{prod}
+         \exp\left(\sum_{r\in I_N\cap\Q}
+           \Delta(r)\log^+\frac{l_q}{|T-r|}\right)
+\end{equation}
+almost everywhere. The series in this expression is
+absolutely convergent almost everywhere.
+\end{proposition}
+\begin{proof}
+For large $q$ the radius $l_q$ is below $1/(2q^2)$
+and a contributing rational must be a convergent.
+Absolute convergence follows also by integration, since
+each logarithm has integral at most $2l_q$ and there
+are $O(q)$ centres at denominator $q$.
+
+We justify uniformity of the multiplicative constants.
+The proof of \eqref{ramp} applies on a band using the
+inward slope (use $S_T$ in the lower half of $I_N$ and
+$S_T^-$ in the upper half). At a rational crossing the
+difference of powers may consequently be
+$g_\Delta(\tau)-g_\Delta(\tau-1)$ instead, with the
+same estimate. The uniform estimates for high denominators
+hold up to the ends: in \eqref{slopes} only intervals
+inside the band are used, and at a rational of denominator
+$q>1$ all radii at and beyond $C_{10}\log_b q$ are
+small compared with $1/q$. The fixed band estimates
+for the kernels and \eqref{polysmall} thus apply throughout.
+Alternatively, the logarithmic exponent bound
+\eqref{polysmall} follows from rational uniformity and
+Theorem~\ref{rationalcheck} throughout this range.
+For clarity we can use Theorem~\ref{rationalcheck} itself
+in the crossing argument: its coefficient has a uniform
+polynomial lower bound in $q$, since at a radius
+$h=\exp(-q^\gamma)$ the lower bound on $Z_n$ propagated
+from $C_{10}\log_b q$ gives $S_r(h)\gg_N q^{-C}$
+as in Proposition~\ref{flat}. The error in
+Theorem~\ref{rationalcheck} at that radius is smaller
+than any inverse power of $q$, and
+$h^{-\Delta(r)}$ is bounded above and below by
+\eqref{polysmall}. In particular the crossing estimate
+is uniform.
+
+Choose a fixed large integer $j_0$ so the relative
+increment estimate from \eqref{signedineq} implies
+record propagation whenever $j\ge j_0$ is allowed.
+Fix $Q_0$ larger than $b^{j_0/c_3}$ and the other
+lower denominator thresholds in the block estimates.
+On the compact set outside small neighbourhoods of the
+finitely many $r$ with $q<Q_0$, the choice $j=j_0$
+is allowed from a uniform finite scale onwards. By
+\eqref{crude2} the record property therefore holds
+beyond a uniform scale. The first convergent of denominator
+at least $Q_0$ has bounded denominator on this compact
+set, by separation from every possible predecessor.
+The initial finitely many scales cost a bounded amount
+in the logarithm by continuity and strict increase at
+fixed radii. More explicitly, in blocks starting before
+the uniform scale, use the same estimates only from
+that scale onward, replacing the initial clipped length
+by the remaining length. The change is bounded by the
+number of omitted scales times a fixed constant; empty
+or wholly omitted blocks cost the same. In the crossing
+portion \eqref{ramp} is obtained by comparing both radii
+to the same rational coefficient, so this truncation
+requires no record before its starting radius.
+
+Consider next $T$ close to one of the finitely many $r$
+of denominator below $Q_0$. Write $\delta=|T-r|=b^{-L}$.
+This rational is a convergent with successor denominator
+$q'\asymp_r1/\delta$. We show that at
+$n'=\lceil(q')^\gamma\rceil$ the record property holds
+and the inward slope is comparable to $\delta^{-\Delta(r)}$.
+For $k\le L$ we have
+\begin{equation}\label{early}
+                       Z_k\ll_{N,r} b^{k\Delta(r)}.
+\end{equation}
+For an interior $r$ use \eqref{input} and the rational
+upper power estimate at $r$ to bound a tube of radius
+$2r_k$ about $T$. The fixed finite number of radii
+reaching an end of the band may use the trivial bound.
+The error divided by $r_k$ is smaller than the claimed
+bound since $2D(T)-1>|\Delta(r)|$. At an integer use
+\eqref{trivtube} and $|D(T)-D(r)|\ll_r\delta^{D(r)}$.
+This proves \eqref{early}.
+
+Take $0<\lambda$ smaller than half the power saving
+at $r$ and smaller than $1/2$. For
+$L\le k\le(1+\lambda)L$ the same argument gives
+$Z_k\ll_{N,r}\delta^{-\Delta(r)}$. In detail for radii
+comparable to $\delta$ use the power upper bound (or
+\eqref{trivtube} at an integer), and for smaller radii
+subtract the power expansion at the two ends of the
+window. The error divided by $r_k$ is
+$O_r(\delta^{-\Delta(r)+\eta_N-\lambda})$, with the
+integer saving used if appropriate. Moreover uniformly
+on $(1+\lambda/2)L\le k\le(1+\lambda)L$,
+\begin{equation}\label{annr}
+ A_T Z_k=(1-\Delta(r)) C_*(r)\delta^{-\Delta(r)}
+                                  (1+O_r(\delta^{a_r}))
+\end{equation}
+for some $a_r>0$, by integration by parts exactly as in
+\eqref{annulartangent}. The error in \eqref{input}
+after normalization is again smaller by a power.
+Since $|\Delta(r)|<\epsilon/4$, all terms before this
+last range are negligible in $\mathcal M_k$ at
+$k=\lfloor(1+\lambda)L\rfloor$. Terms in that range
+at earlier indices have an extra factor at most
+$b^{-\epsilon}$ compared to \eqref{annr}. Thus
+$\mathcal M_k=Z_k$ at the indicated $k$. Propagate the
+record by \eqref{exit} to $\lceil A\log_b q'\rceil$
+and then by \eqref{nor} to $n'$. The total log change
+is bounded, in fact $o(1)$ as $\delta\to0$, by the same
+two geometric estimates and $O((q')^{\gamma-\rho_0})$
+as in \eqref{ramp}. This proves the claimed initialization.
+The neighbourhoods can be chosen small enough for all
+these assertions; their complement was treated above.
+
+For the remaining blocks \eqref{ramp} at the endpoints
+gives contribution
+$\Delta(r_k)\log^+(l_{q_k}/|T-r_k|)$ up to a summable
+error uniform on the band. Empty blocks cause no
+difficulty since $L_k<n_{k+1}$ for large $k$.
+The sum of error bounds is uniform by the doubling
+of denominators every two steps. The omitted small
+denominators have bounded contributions except for
+the possible term just accounted for at a nearby $r$.
+Taking the limit at almost every $T$ proves
+\eqref{prod}.
+\end{proof}
+
+\subsection{Two exact ranges}
+
+Put
+\[
+  \beta_+=1-D(N),\qquad
+  \beta_-=\sup_{r\in I_N\cap\Q}(-\Delta(r))_+ .
+\]
+Thus $\beta_+$ is the largest positive $\Delta$ in the
+band by $s\le D(r)$ and strict increase. A positive
+$\beta_-$ is attained at finitely many interior rationals
+by \eqref{polysmall}. Write $\langle f\rangle_I$ for the
+Lebesgue average over an interval.
+
+\begin{theorem}\label{weightsrange}
+For $1<P<\infty$ the exact criteria on $I_N$ are
+\begin{align*}
+ \sup_{I\subset I_N}\langle w\rangle_I
+             \langle w^{-1/(P-1)}\rangle_I^{P-1}<\infty
+          &\quad\Longleftrightarrow\quad P>1+\beta_-,\\
+ \sup_{I\subset I_N}\frac{\langle w^P\rangle_I^{1/P}}
+                               {\langle w\rangle_I}<\infty
+          &\quad\Longleftrightarrow\quad P<1/\beta_+.
+\end{align*}
+These are the Muckenhoupt $A_P$ and reverse H\"older
+conditions, respectively. If $\beta_->0$ and $U$ is
+the inverse of $D$ on $D(I_N)$, put
+$a_r=(1+\beta_-)C_*(r)$ at each centre with
+$\Delta(r)=-\beta_-$. Then for some $c_N>0$
+\[
+ |\{y\in D(I_N):U'(y)>u\}|
+   =\frac{2}{1+\beta_-}
+     \left(\sum_{\Delta(r)=-\beta_-} a_r^{-1/\beta_-}\right)
+       u^{-1-1/\beta_-}+O_N(u^{-1-1/\beta_- -c_N}).
+\]
+In particular $U'\in L^P(D(I_N))$ exactly for
+$1<P<1+1/\beta_-$ with $1/0=+\infty$.
+\end{theorem}
+
+\begin{proof}
+For $Q$ large write $V$ for the sum in \eqref{prod}
+over $q\ge Q$. On an interval $I$ of length $h$ with
+midpoint $x$ put
+\[
+ V_I=\sum_{q\ge Q}\ 
+      \sum_{\substack{r\in I_N\cap\Q\\\operatorname{den}(r)=q}}
+          \Delta(r)\log^+\frac{l_q}{\max(h,|x-r|)} .
+\]
+For every fixed $B<\infty$, choosing $Q$ sufficiently
+large, one has
+\begin{equation}\label{weightbmo}
+                  \langle\exp(B|V-V_I|)\rangle_I\ll_{N,B}1
+                      \qquad(I\subset I_N).
+\end{equation}
+Indeed, for $R\le q<2R$ only boundedly many terms
+are active at a given argument or in $V_I$, by spacing
+$1/(4R^2)$ and $l_q\ll R^{-2}$. The change in each
+logarithm is bounded by a constant plus
+$\log^+(\min(h,R^{-2})/|T-r|)$: if $|x-r|>2h$
+use comparability of distances, and otherwise compare
+to the cutoff at $h$. The maximum of these last
+logarithms has tail $O(e^{-z})$ in normalized measure
+on $I$ by counting at most $O(1+hR^2)$ centres within
+distance $h$ of $I$. Thus each dyadic contribution
+is bounded by $C_N R^{-\rho_0}$ times one plus such
+a random variable. Jensen with normalized coefficients
+as in \eqref{jensen} proves \eqref{weightbmo}.
+
+The finite remaining product is comparable on $I_N$
+to a constant times $\prod_{q<Q}|T-r|^{-\Delta(r)}$,
+where all centres at those denominators are included.
+For $z=1,P,-1/(P-1)$ whenever
+$z\Delta(r)<1$ for every $r$, we have
+\begin{equation}\label{momcom}
+       \langle w^z\rangle_I\asymp_{N,z}
+       \left(e^{V_I}
+          \prod_{q<Q} \max(h,|x-r|)^{-\Delta(r)}\right)^z.
+\end{equation}
+Indeed the absolute positive products have the claimed
+upper bound by H\"older with an exponent slightly above
+one on the finite part, and \eqref{weightbmo} for the
+conjugate exponent. The slack in $z\Delta(r)<1$
+can be fixed before choosing $Q$ since $\Delta(r)\to0$.
+For the finite product use direct power integration:
+short intervals approach at most one centre relative
+to the minimum spacing, and longer intervals have length
+bounded below. For the lower bound apply Jensen to the
+logarithm; the average of each finite log distance differs
+from its truncated log by $O(1)$ and \eqref{weightbmo}
+bounds the mean tail difference. This proves \eqref{momcom}
+and hence sufficiency in both criteria. Failure of the
+reverse H\"older range follows already from
+Theorem~\ref{tailtheorem}.
+
+For any fixed rational $r$ consider a one-sided annulus
+$\delta<|T-r|<2\delta$. All sufficiently large denominators
+with an active factor in \eqref{prod} satisfy $q\gg_r1/\delta$
+since distinct rationals are at distance at least
+$1/(q\operatorname{den}(r))$ and $l_q$ is eventually less
+than half this bound. The finitely many other centres
+away from $r$ give bounded factors with bounded inverses.
+The argument of \eqref{jensen} therefore gives, for every
+fixed $B<\infty$ and all sufficiently small $\delta$,
+uniform normalized $L^B$ bounds on both $w/\delta^{-\Delta(r)}$
+and its reciprocal. In particular the normalized average
+of any fixed real power of this ratio is bounded below
+by a positive constant, by Cauchy--Schwarz. At a centre
+with $\Delta(r)=-\beta_-<0$ dyadic summation now shows
+$\int w^{-1/(P-1)}=\infty$ when $P\le1+\beta_-$.
+By change of variables
+$\int_{D(I_N)}(U')^P=\int_{I_N}w^{1-P}$ since both maps
+are absolutely continuous and $w>0$ almost everywhere.
+This gives the stated integrability range by the same
+product estimate for $z=1-P$.
+
+To compute the inverse tail assume $\beta_->0$. On
+either annulus at a maximizing centre,
+\begin{equation}\label{negann}
+            \left\|\frac{w(T)}{a_r|T-r|^{\beta_-}}-1
+              \right\|_{B,I}\ll_{N,B,r}\delta^{c}
+\end{equation}
+for every fixed finite $B\ge1$ and some $c>0$.
+Indeed start at the scale in \eqref{annr}, where the
+record property holds, then apply \eqref{maxsum},
+\eqref{exitquant} and \eqref{jensen}. The same estimate
+holds for the reciprocal ratio, by H\"older and the
+normalized inverse moments just proved. Write
+$g=a_r|T-r|^{\beta_-}$ near this centre and
+$p_0=1+1/\beta_-$. It follows that
+$1/w-1/g$ belongs locally to $L^{p_0+\nu}(w\,\dd T)$
+for some $\nu>0$. Indeed on the annulus use H\"older
+on $|g/w-1|^{p_0+\nu}(w/g)$ with \eqref{negann} for
+the reciprocal at fixed $B>2(p_0+1)$. The integral
+is bounded by $O(\delta^{1+\beta_-(1-p_0-\nu)+c'})$
+for a positive $c'$ independent of sufficiently small
+$\nu$. Sum over annuli. Away from the finitely many
+maximizers, the product proof gives $1/w\in
+L^{p_0+\nu}(w\,\dd T)$ after reducing $\nu$, by the
+strict gap to the remaining negative exponents.
+For $0<z\ll1$ the $w\,\dd T$ mass of $|T-r|<z$
+equals $2C_*(r)z^{1+\beta_-}$ up to a power saving by
+Theorem~\ref{rationalcheck}. Hence the tail of $1/g$
+in this measure has the stated leading contribution
+from $r$ by taking $z=(a_r u)^{-1/\beta_-}$. Apply
+the threshold sandwich from Theorem~\ref{tailtheorem}
+to the remainder in $L^{p_0+\nu}$ and change variables
+to $y=D(T)$ to finish.
+\end{proof}
+
+\begin{corollary}\label{invsharp}
+For every sufficiently high band $\beta_->0$.
+With $K_*$ as in \cite[Theorems 24 and 26]{transition},
+\[
+      \beta_-\sim K_* N^{-2},\qquad
+      \sup\{P>1:U'\in L^P(D(I_N))\}\sim N^2/K_* .
+\]
+In comparison, the corresponding endpoint for $D'$ is
+asymptotic to $\pi^2 N/6$.
+\end{corollary}
+\begin{proof}
+The signed excess is precisely the one in that theorem,
+and both integer excesses are positive. Thus the supremum
+defining $\beta_-$ has the given asymptotic. Apply
+Theorem~\ref{weightsrange} and the scalar expansion
+$1-D(N)\sim 6/(\pi^2N)$ from \cite{regularity}.
+\end{proof}
+
+\section{A conditional extension to any finite number of maps}\label{multiple}
+
+For $l\ge3$ we state explicitly the extra dynamical input
+needed. The announcement \cite{lmy} sketches an effective
+theorem in products of $\SL_2$ factors. We use the following
+as a hypothesis here, in particular requiring a \emph{proper}
+obstruction. No part of the preceding results depends on
+this hypothesis.
+
+\paragraph{Hypothesis $\mathcal E_l$.}
+On $X^l$, the analogue of \eqref{eqd}--\eqref{diagcase}
+holds for the diagonal flow, with constants allowed to
+depend on $l$, with the obstructing orbit a periodic orbit
+of a proper closed subgroup containing diagonal $\SL_2(\R)$.
+The Sobolev norm has fixed order on compacts. Polynomial
+changes of the parameter $R$ are allowed. An average on
+$[-1,1]$ in this formulation gives the unit segment version
+by a bounded shift and diagonal change of variable.
+
+\begin{theorem}[Assuming $\mathcal E_l$]\label{finitefamily}
+Let $f_1,\ldots,f_l$ be nonconstant real analytic maps on
+an interval, no two related by a rational projective
+postcomposition. At all levels $T_j$ sufficiently large
+in terms of $l$ alone, in every nonempty open subinterval,
+the simultaneous exact set $k(f_j(x))=T_j$ has both
+dimensions
+\[
+                        1-\sum_{j=1}^l(1-D(T_j)).
+\]
+The gauge conclusion and arbitrary replacements by
+sublevels hold. The result also holds for the full inverse
+limit prescriptions in Theorem~\ref{tower} with the
+corresponding one-arm dimensions.
+\end{theorem}
+\begin{proof}
+We detail the changes needed in the proof. A proper
+obstruction implies \eqref{compar} for some pair of
+factors. In fact the Lie algebra of the subgroup, as a
+module for diagonal $\mathfrak{sl}_2$, has the form
+$\mathfrak{sl}_2\otimes V$ with $V\subset\R^l$, since
+the adjoint representation is absolutely irreducible
+and the module is semisimple. The bracket makes $V$
+a coordinatewise subalgebra and the diagonal supplies
+the unit. Such an algebra is the space of functions
+constant on each part of a partition: take a generic
+element separating the distinct evaluation maps and
+interpolate. The identity component therefore ties
+together at least two factors diagonally. Its normalizer
+adds only central signs. Its orbit volume is bounded by
+a constant times the given volume, as the normalizer
+quotient is finite. For this component the stabilizer
+is a product over parts of intersections of conjugates
+of $\SL_2(\Z)$. Each covolume is at least the single
+lattice covolume. A tied pair therefore has lattice
+intersection of index $O_l(R)$ or smaller, since
+discarding factors enlarges the intersection. Apply
+the two-factor argument to that pair.
+
+Use the first map as local parameter and change signs
+as needed. Write $\omega_j=-\mathcal S f_j/2$ in these
+coordinates, including zero for the identity. Work on
+intervals where each difference $\omega_j-\omega_k$ is
+identically zero or bounded away from zero. The excluded
+points are countable by analyticity. For each pair use
+the height of Lemma~\ref{drift}, with
+$|\omega_j-\omega_k|$ in the truncation. For unequal
+functions the first variation has cubic coefficient
+$-r_i^2(\omega_j-\omega_k)/3$, by subtracting the two
+variations. The remaining error has size
+$o(r_i^2|\omega_j-\omega_k|)+O_f(r_i^2\|D\|)$, so the
+same proof applies after decreasing the candidate
+neighbourhood. For identical generators the two frames
+differ on the right by a constant matrix which cannot
+be projectively rational by the assumption on the maps.
+Their common transport $g(v)$ on a cell has bottom row
+$(c(v),d(v))$ with $d=1+O_f(r_i^2)$ and
+$(c/d)'=1/d^2$, by the differential equation for $g$.
+The lower left entry of $gDg^{-1}$ is exactly
+\[
+ d^2\left(D_{21}+(D_{11}-D_{22})c/d-D_{12}(c/d)^2\right).
+\]
+Thus a quadratic sublevel estimate after a uniformly
+bi-Lipschitz change of variable proves the drift even
+without truncation. Use the sum of the finitely many
+pair heights in Lemma~\ref{hist}. The initial bound can
+be imposed simultaneously by taking $j(n)$ sufficiently
+slow.
+
+Replace the scalar bump by a smooth nonnegative bump in
+$\R^{l-1}$, positive near zero, on the differences from
+the first arm in normalized coordinates. The normalizing
+factor is $r_n^{1-l}$ and the new increment has integral
+zero. For the projection estimate average over independent
+translations and dilations in arms $2,\ldots,l$. In the
+Plancherel integral let $R$ be dyadic and
+$\max|\xi_j|\asymp R\ge1$. With $\alpha_j$ the image
+measures, its integrand before including the kernel is
+\[
+ |\widehat\alpha_1(-\textstyle\sum_{j=2}^l\xi_j)|^2
+    \prod_{j=2}^l
+         \int_{\lambda_0}^{\lambda_1}
+                     |\widehat\alpha_j(\lambda\xi_j)|^2\,\dd\lambda.
+\]
+At a largest coordinate the dilation integral is at most
+$b^{o(j(n))}R^{-1+\delta}$. Integrate the first factor
+in that coordinate at cost $b^{o(j(n))}R^\delta$ by the
+interval estimate on a frequency interval inside
+$[-lR,lR]$. The remaining factors cost at most
+$b^{o(j(n))}R^{(l-2)\delta}$ on integration. Thus the
+shell bound is $b^{o(j(n))}R^{-1+l\delta}$, and the same
+zero at the origin and rapid decay give the projection
+saving for $l\delta$ small. The lists of conditional
+laws remain subexponential in $j(n)$ for fixed $l$.
+
+In the parent weights use $r_k^{1-l}$ times the product
+mass. The bound in \eqref{weight} for descendants from
+level $k$ to level $h$ now has the decay factor
+$b^{-(1-l\delta)(h-k)+o(j(n))}$.
+The smooth and sup norm costs grow by fixed powers
+depending on $l$, so choose $\alpha,a$ larger first,
+then $\epsilon,\delta$ smaller. The initial interval
+construction loses at most $3l$ children per parent
+by using one cutoff for each map with its own local
+derivative bound. Its pair-count argument now uses
+$l$-tuples with normalized masses at least
+$b^{-n(1+o(1))}$ since every dimension is at most one.
+Removal of a first cylinder at $k$ charges at most
+a constant number of cylinders in every other arm,
+with factor $b^{(l-1)(n+1-k)}$ instead of $b^{n+1-k}$
+in \eqref{rem}. The logarithm of this additional factor
+is still $O_l(\sqrt k)$ there. The schedule, record and
+discount arguments therefore apply with the asserted
+dimension, including the forced visits of the inverse
+limit construction.
+\end{proof}
+
+\paragraph{Finite checks.}
+The accompanying scripts \texttt{armcuts.py} and
+\texttt{terminal\_matrix.py} test the cut enumeration
+through denominator $128$ at two phases, and the two
+terminal bases in $12{,}000$ trials. They verify finite
+identities and counts only. No exponent or limiting
+measure is inferred from these experiments.
+
+\paragraph{Data and code.}
+The \LaTeX{} source, checks and results are in the
+\href{https://github.com/Kohze/exact-lagrange-intersections}{public GitHub repository}.
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the proposed deductions, prepared
+the proofs and computational checks, and examined the
+companion notes. No independent proof or novelty certification
+has yet been obtained.
+
+\begin{thebibliography}{99}\small
+\bibitem{em} H. Erazo and C. G. Moreira,
+\href{https://arxiv.org/abs/2606.22229}{The ratio spectrum of
+Lagrange constants under linear fractional transformations},
+arXiv:2606.22229.
+\bibitem{cusps} R. Gounder and S. Schmidt,
+\href{https://doi.org/10.5281/zenodo.25817066}{Analytic
+rigidity and exact cusps at large Lagrange values},
+Zenodo, 2026.
+\bibitem{congruence} R. Gounder and S. Schmidt,
+\href{https://doi.org/10.5281/zenodo.25807113}{Joint Lagrange
+ratios and approximation in congruence classes}, Zenodo, 2026.
+\bibitem{regularity} R. Gounder and S. Schmidt,
+\href{https://doi.org/10.5281/zenodo.25807111}{Absolute
+continuity and integer cusps of the Lagrange dimension
+function}, Zenodo, 2026.
+\bibitem{transition} R. Gounder and S. Schmidt,
+\emph{A transition in simultaneous Lagrange dimensions},
+companion manuscript, 1 January 2027,
+\href{https://github.com/Kohze/lagrange-dimension-transition/releases/tag/v1.0.0}{\texttt{Lagrange-Transition.pdf}}.
+The proofs in that manuscript require independent review.
+\bibitem{rationalpower} \emph{A power law at every high rational Lagrange
+threshold}, unpublished project note,
+31 December 2026, \texttt{Polynomial-Phases.tex}.
+\bibitem{hall} M. Hall, Jr.,
+\href{https://doi.org/10.2307/1969389}{On the sum and product
+of continued fractions}, Ann. of Math. 48 (1947), 966--993.
+\bibitem{lmw} E. Lindenstrauss, A. Mohammadi and Z. Wang,
+\href{https://annals.math.princeton.edu/2026/204-2/p04}{Effective
+equidistribution for some one parameter unipotent flows},
+Ann. of Math. 204 (2026), 603--740,
+\href{https://doi.org/10.4007/annals.2026.204.2.4}{doi:10.4007/annals.2026.204.2.4}.
+See also \href{https://arxiv.org/abs/2211.11099}{arXiv:2211.11099},
+Theorem 1.1.
+\bibitem{lmy} E. Lindenstrauss, A. Mohammadi and L. Yang,
+\href{https://arxiv.org/abs/2601.09983}{Polynomially
+effective equidistribution for unipotent orbits in products
+of $\mathrm{SL}_2$ factors}, arXiv:2601.09983, announcement.
+\bibitem{ms} C. G. Moreira and C. C. Silva Villamil,
+\href{https://arxiv.org/abs/2309.14646v2}{Concentration of dimension
+in extremal points of left-half lines in the Lagrange spectrum},
+arXiv:2309.14646.
+\bibitem{shmerkin} P. Shmerkin,
+\href{https://arxiv.org/abs/1609.07802}{On Furstenberg's
+intersection conjecture, self-similar measures, and the
+$L^q$ norms of convolutions}, arXiv:1609.07802.
+\bibitem{wu} M. Wu,
+\href{https://arxiv.org/abs/1609.08053}{A proof of Furstenberg's
+conjecture on the intersections of $\times p$ and $\times q$-invariant
+sets}, arXiv:1609.08053.
+\end{thebibliography}
+\end{document}

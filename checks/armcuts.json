@@ -1,0 +1,122 @@
+{
+  "note": "Exact rational finite tree checks only. The last safe cut is the latest prefix passing all arm tests for every right tail. Pairs are ordered and include the two possible lifts. No asymptotic inference.",
+  "14111100/1136689 Q=8": {
+    "leaves": 376,
+    "unsafe_last": 36,
+    "rejected": 21,
+    "interior_tests": 1,
+    "pairs": 14851,
+    "both_safe_after_Q_over_1": 12215,
+    "both_safe_after_Q_over_2": 14483,
+    "both_safe_after_Q_over_4": 14761,
+    "both_safe_after_Q_over_8": 14851,
+    "both_safe_after_Q_over_16": 14851
+  },
+  "14111100/1136689 Q=16": {
+    "leaves": 1371,
+    "unsafe_last": 132,
+    "rejected": 82,
+    "interior_tests": 3,
+    "pairs": 41831,
+    "both_safe_after_Q_over_1": 34341,
+    "both_safe_after_Q_over_2": 39701,
+    "both_safe_after_Q_over_4": 41459,
+    "both_safe_after_Q_over_8": 41805,
+    "both_safe_after_Q_over_16": 41831
+  },
+  "14111100/1136689 Q=32": {
+    "leaves": 5314,
+    "unsafe_last": 508,
+    "rejected": 308,
+    "interior_tests": 5,
+    "pairs": 169132,
+    "both_safe_after_Q_over_1": 138315,
+    "both_safe_after_Q_over_2": 161356,
+    "both_safe_after_Q_over_4": 166870,
+    "both_safe_after_Q_over_8": 168630,
+    "both_safe_after_Q_over_16": 169132
+  },
+  "14111100/1136689 Q=64": {
+    "leaves": 19522,
+    "unsafe_last": 1870,
+    "rejected": 1225,
+    "interior_tests": 36,
+    "pairs": 559837,
+    "both_safe_after_Q_over_1": 457975,
+    "both_safe_after_Q_over_2": 530553,
+    "both_safe_after_Q_over_4": 551953,
+    "both_safe_after_Q_over_8": 557167,
+    "both_safe_after_Q_over_16": 559405
+  },
+  "14111100/1136689 Q=128": {
+    "leaves": 71643,
+    "unsafe_last": 6876,
+    "rejected": 4500,
+    "interior_tests": 126,
+    "pairs": 1850222,
+    "both_safe_after_Q_over_1": 1511522,
+    "both_safe_after_Q_over_2": 1748324,
+    "both_safe_after_Q_over_4": 1819014,
+    "both_safe_after_Q_over_8": 1840308,
+    "both_safe_after_Q_over_16": 1846978
+  },
+  "37/3 Q=8": {
+    "leaves": 373,
+    "unsafe_last": 36,
+    "rejected": 24,
+    "pairs": 11737,
+    "both_safe_after_Q_over_1": 9530,
+    "both_safe_after_Q_over_2": 11199,
+    "both_safe_after_Q_over_4": 11535,
+    "both_safe_after_Q_over_8": 11737,
+    "both_safe_after_Q_over_16": 11737
+  },
+  "37/3 Q=16": {
+    "leaves": 1360,
+    "unsafe_last": 132,
+    "rejected": 93,
+    "interior_tests": 3,
+    "pairs": 43952,
+    "both_safe_after_Q_over_1": 35870,
+    "both_safe_after_Q_over_2": 41754,
+    "both_safe_after_Q_over_4": 43550,
+    "both_safe_after_Q_over_8": 43748,
+    "both_safe_after_Q_over_16": 43952
+  },
+  "37/3 Q=32": {
+    "leaves": 5244,
+    "unsafe_last": 508,
+    "rejected": 378,
+    "interior_tests": 11,
+    "pairs": 154220,
+    "both_safe_after_Q_over_1": 125852,
+    "both_safe_after_Q_over_2": 146558,
+    "both_safe_after_Q_over_4": 151662,
+    "both_safe_after_Q_over_8": 153584,
+    "both_safe_after_Q_over_16": 154040
+  },
+  "37/3 Q=64": {
+    "leaves": 19276,
+    "unsafe_last": 1865,
+    "rejected": 1438,
+    "interior_tests": 35,
+    "pairs": 546186,
+    "both_safe_after_Q_over_1": 445784,
+    "both_safe_after_Q_over_2": 517546,
+    "both_safe_after_Q_over_4": 538048,
+    "both_safe_after_Q_over_8": 543098,
+    "both_safe_after_Q_over_16": 545460
+  },
+  "37/3 Q=128": {
+    "leaves": 70734,
+    "unsafe_last": 6851,
+    "rejected": 5178,
+    "interior_tests": 121,
+    "pairs": 1832696,
+    "both_safe_after_Q_over_1": 1493900,
+    "both_safe_after_Q_over_2": 1732370,
+    "both_safe_after_Q_over_4": 1800808,
+    "both_safe_after_Q_over_8": 1821612,
+    "both_safe_after_Q_over_16": 1828966
+  }
+}

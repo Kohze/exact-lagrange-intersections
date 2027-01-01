@@ -1,0 +1,8 @@
+{
+  "description": "Exact terminal matrices, both lift conditions, scalar displacement identity and negative chart. Rational sample tails. No limit or spectral estimate is certified.",
+  "seed": 277308,
+  "complete_trials": 12000,
+  "upper_lift": 2795,
+  "arm_sites_in_complete_trials": 78079,
+  "large_overshoots": 750
+}
