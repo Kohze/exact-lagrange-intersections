@@ -1,0 +1,14 @@
+{
+  "phase": {
+    "derivatives": 49140,
+    "pairs": 9720,
+    "reversed_fractions": 4437,
+    "double_representations": 1023
+  },
+  "amplitudes": 4860,
+  "states": {
+    "coupled_updates": 27648,
+    "ambiguous_mod_two_classes": 6
+  },
+  "slice_cells": 381
+}

@@ -5,7 +5,7 @@
 \setmainfont{Times New Roman}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Exact intersections of Lagrange levels outside rational projective maps}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Exact intersections of Lagrange levels outside rational projective maps},pdfkeywords={Lagrange spectrum, Hausdorff dimension, continued fractions, effective equidistribution, Fourier decay}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt plus 1pt minus 1pt}
 \setlength{\emergencystretch}{2em}
@@ -51,7 +51,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
 {\small\textsuperscript{2}Cornell University}\\[3pt]
 {\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{1 January 2027\vspace{-7pt}}
+\date{2 January 2027\vspace{-7pt}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -62,7 +62,14 @@ $k(x)=T$, $k(f(x))=U$ in every open interval, whenever $f$ is
 nonconstant and real analytic and is not a fractional linear
 transformation over $\Q$. Both Hausdorff and packing dimension
 give this answer. In particular every irrational translation is
-allowed, without a Diophantine condition. We use effective
+allowed, without a Diophantine condition. Keeping this pair
+fixed, we can prescribe exact high levels on countably many
+additional real analytic maps with independent uniform
+translations, almost surely, if the total dimension loss
+is less than $3/10$. Each sufficiently high scalar level
+contains a compact subset of Fourier dimension at least
+$3/10$. Keeping the first two levels fixed, one
+may choose all the additional levels after the translations. We use effective
 equidistribution on two modular surfaces to compare successive
 tube masses. A separate estimate for returns close to closed
 diagonal orbits remains valid after discarding arbitrary branches
@@ -83,6 +90,7 @@ the derivative gives sharp power weight ranges and a
 corresponding tail theorem for the inverse slope. The
 critical moment orders on band $N$ grow linearly for $D'$
 and quadratically for the derivative of the inverse.
+\par\medskip\noindent\textit{Keywords.} Lagrange spectrum, Hausdorff dimension, continued fractions, effective equidistribution, Fourier decay.
 \end{abstract}
 
 \section{Introduction}
@@ -153,8 +161,19 @@ criterion for every irrational, without using the full
 rational asymptotic proposed in \cite{rationalpower}.
 Section~\ref{strip} checks this last asymptotic separately,
 allowing the power in the remainder to depend on the band.
-The final extension to more than two maps is conditional
-on a dynamical hypothesis stated in Section~\ref{multiple}.
+Section~\ref{translations} proves Theorem~\ref{countable}
+for independently translated additional observations. Its
+Fourier and slicing argument needs no higher product theorem.
+Corollary~\ref{manyorbits} treats countably many rational
+projective orbits, and Theorem~\ref{lastchoice} allows a
+simultaneous choice of the final prescription and gauge.
+Theorem~\ref{uniformchoice} handles all added profiles at once.
+The proofs of these last two results are separated to make
+explicit the extra uniformity needed for an incoming family
+of measures.
+For \emph{every} fixed choice of more than two pairwise unrelated
+maps the extension in Section~\ref{multiple} remains conditional
+on the dynamical hypothesis there.
 
 \paragraph{Context.}
 Hall's theorem \cite{hall} puts an open terminal ray in the
@@ -3448,6 +3467,8 @@ Theorem~\ref{weightsrange} and the scalar expansion
 $1-D(N)\sim 6/(\pi^2N)$ from \cite{regularity}.
 \end{proof}
 
+\input{Translated-Maps}
+
 \section{A conditional extension to any finite number of maps}\label{multiple}
 
 For $l\ge3$ we state explicitly the extra dynamical input
@@ -3591,6 +3612,12 @@ through denominator $128$ at two phases, and the two
 terminal bases in $12{,}000$ trials. They verify finite
 identities and counts only. No exponent or limiting
 measure is inferred from these experiments.
+The script \texttt{translated\_maps.py} checks $49{,}140$ derivative
+evaluations, $9{,}720$ coefficient comparisons, $4{,}860$ conditional
+weights, $27{,}648$ quotient updates and $381$ finite circle slice
+identities. They are rational calculations on finite inputs.
+In particular they do not establish Fourier decay, the exceptional
+set estimates or the infinite iteration.
 
 \paragraph{Data and code.}
 The \LaTeX{} source, checks and results are in the
@@ -3629,6 +3656,16 @@ threshold}, unpublished project note,
 \bibitem{hall} M. Hall, Jr.,
 \href{https://doi.org/10.2307/1969389}{On the sum and product
 of continued fractions}, Ann. of Math. 48 (1947), 966--993.
+\bibitem{kaufman} R. Kaufman,
+\href{https://doi.org/10.1112/S0025579300010147}{Continued
+fractions and Fourier transforms}, Mathematika 27 (1980), 262--267.
+\bibitem{qr} M. Queff\'elec and O. Ramar\'e,
+\href{https://doi.org/10.5169/seals-66692}{Analyse de Fourier
+des fractions continues \`a quotients restreints},
+L'Enseignement Math\'ematique 49 (2003).
+\bibitem{js} T. Jordan and T. Sahlsten,
+\href{https://arxiv.org/abs/1312.3619}{Fourier transforms
+of Gibbs measures for the Gauss map}, arXiv:1312.3619.
 \bibitem{lmw} E. Lindenstrauss, A. Mohammadi and Z. Wang,
 \href{https://annals.math.princeton.edu/2026/204-2/p04}{Effective
 equidistribution for some one parameter unipotent flows},

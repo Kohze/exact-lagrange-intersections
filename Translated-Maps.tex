@@ -1,0 +1,1122 @@
+\section{Countably many translated maps}\label{translations}
+
+We give a different extension of Theorem~\ref{main}. Keep the first
+two observations exactly as given, even for an irrational translation
+with arbitrarily accurate rational approximations. Translate each
+additional observation by an independent parameter. One can then
+allow infinitely many observations, without a theorem on a product
+of three or more modular surfaces.
+
+\begin{theorem}\label{countable}
+Fix the data of Theorem~\ref{main} and a finite or countably
+infinite list of nonconstant real analytic maps $h_i$ on $I$.
+The $h_i$ may repeat. Fix sufficiently high levels $V_i$ and put
+\[
+  s_0=D(T)+D(U)-1,\qquad
+  s_n=s_0-\sum_{i=1}^n(1-D(V_i)),\qquad s=\inf_n s_n .
+\]
+Suppose $s>7/10$. For almost every $\theta=(\theta_i)$ in
+product Lebesgue probability on $[0,1]^{\#\{i\}}$, the equations
+\begin{equation}\label{eq:infconditions}
+   k(x)=T,\qquad k(f(x))=U,\qquad
+   k(h_i(x)+\theta_i)=V_i\quad\text{for every }i
+\end{equation}
+have Hausdorff and packing dimension $s$ in every open subinterval.
+The same is true with any of the equalities replaced by sublevels.
+For each fixed gauge $g$ of logarithmic exponent $s$ as in
+Theorem~\ref{main}, the exact set has infinite $\HH^g$ measure
+almost surely. For an infinite list the same set of parameters
+of full measure works for \emph{all} these gauges simultaneously.
+\end{theorem}
+
+The levels and functions here are fixed before discarding the
+parameter null set. Theorem~\ref{lastchoice} below permits the
+last level and gauge to be chosen afterwards for a finite list.
+Theorem~\ref{uniformchoice} extends this to all the additional
+prescriptions at once, also for an infinite list. For example, take $f(x)=x+\alpha$ for any fixed irrational
+$\alpha$ and every $h_i(x)=x$. This gives countably many exact
+levels on translates of a single number. Since $D(V)\to1$, the
+summability condition allows infinitely many distinct prescriptions.
+The new argument uses independence of the translation parameters,
+and gives no conclusion for every specified sequence of shifts.
+
+We first build compactly supported measures with a uniform Fourier
+estimate. Besides the classical continued fraction constructions
+of Kaufman \cite{kaufman}, Queff\'elec and Ramar\'e \cite{qr}
+and the Gauss map estimates of Jordan and Sahlsten \cite{js},
+two features matter here. The support must force a prescribed
+limsup, and the estimates must survive arbitrarily long initial
+segments approximating Lebesgue measure. We give the estimates
+directly. Write $e(t)=\exp(2\pi\mathrm i t)$ and
+$\widehat\nu(\xi)=\int e(-\xi x)\,\dd\nu(x)$.
+
+\subsection{Measures with a prescribed exact level}
+
+\begin{lemma}\label{decay}
+Fix a high level $V$ and put $d=D(V)>99/100$. Given
+$0<b_k\le1$ with $-\log b_k=o(k)$, for every sufficiently large
+integer $M$ and every $N\ge0$ there is a probability $\nu_N^M$
+on a compact subset of $\{y\in(0,1):k(y)=V\}$ with the following
+properties. Constants can depend on $M,V$ and the sequence $b_k$,
+but are uniform in $N$.
+\begin{enumerate}
+\item As $N\to\infty$ the measures converge weakly to normalized
+Lebesgue measure on a compact set $K_M$ of length $1-O(1/M)$.
+\item Stop at the first denominator at least $2^{k/2}$, $k\ge1$.
+Positive mass cylinders $J$ have disjoint interiors and
+\[
+ c(k+1)^{-C}2^{-k}\le |J|\le 2^{-k},
+ \qquad \nu_N^M(J)\le C2^{-kd}b_k .
+\]
+\item Writing $\nu_J$ for the conditional probability on such a
+cylinder, or on the full interval for $k=0$, we have
+\begin{equation}\label{eq:decay}
+    |\widehat{\nu_J}(\xi)|
+       \le C(k+1)^C(1+2^{-k}|\xi|)^{-3/20}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+In particular each sufficiently high exact scalar level has
+Fourier dimension at least $3/10$, witnessed on a compact subset.
+The exponent here is chosen to simplify the estimates.
+
+\begin{proof}
+\emph{The infinite part of the law.}
+In epoch $m$ put $d_m=D(V+1/m)>d$. Use a fixed string forcing
+a central peak in $(V,V+1/m)$ whatever the exterior tails, with
+all other digits at most four, as in the Hall construction in
+Lemma~\ref{towerword}. Follow it by an independent robust word
+of length $l_m$ at $V+1/m$ with probabilities proportional to
+$q_w^{-2d_m}$. Repeat this block a deterministic number of times.
+Take all $l_m$ so large that a complete block $u$ has probability
+at most $q_u^{-2(d+\beta_m)}$, where
+\[
+       \beta_m=\tfrac12\min(d_m-d,1-d)>0 .
+\]
+Indeed the fixed string and the join cost a bounded factor for
+each $m$, absorbed by increasing $l_m$ using Lemma~\ref{words}.
+We can and do absorb a further factor four, to pay also for the
+join with the previous block. All digits in this infinite part
+are bounded by a fixed constant. Every path has exact value $V$,
+by robustness and the occurrence of a prescribed peak in every
+block.
+
+Delay the start of each later epoch, at a block boundary, until
+each block starting at digit $t$ has length at most $C\log(2+t)$.
+We count $t$ from the beginning of the infinite part. For a fixed
+absolute $C_*$ large enough that a word stopped at $2^{k/2}$ has
+length at most $C_*(k+1)$, write $\beta^*_k$ for the minimum of
+the gains used through digit $C_*(k+1)$. Require also
+\[
+       k\beta^*_k/(\log(k+2)+|\log b_k|)\longrightarrow\infty .
+\]
+Both conditions follow by choosing the block sizes first, then
+delaying each new epoch. An initial finite range can be absorbed
+in constants.
+
+\paragraph{The initial part.}
+Prepend $N$ digits with the Lebesgue distribution conditioned by
+$a_i\le(M+i)^2$ for $1\le i\le N$, independently of the infinite
+part. Thus their word probabilities are proportional to $|I_w|$.
+The conditional Lebesgue probability of a violation at the next
+digit after any prefix is at most $4/(M+i)^2$ by distortion.
+The total mass retained is $1-O(1/M)$, also starting after any
+allowed prefix. The infinite intersection of the digit constraints
+defines $K_M$, compact by finite branching. The vanishing maximum
+diameter of length-$N$ cylinders proves the weak limit. For each
+finite $N$ the whole support is compact and its points still
+have exact level $V$.
+
+The maximum digit at position $t$ in the combined law is
+$O_M((1+t)^2)$, proving the length bounds. For the mass estimate
+the initial part costs $O_M(q_w^{-2})$ for any prefix there.
+The completed blocks have the gain $\beta_k^*$. A last partial
+block may be discarded at a loss polynomial in $k+1$, by the
+length bound on blocks. Including the one join of the two parts
+gives
+\[
+     \nu_N^M(J)\ll (k+1)^C 2^{-k(d+\beta_k^*)},
+\]
+as required.
+
+\paragraph{Interval estimates after an arbitrary prefix.}
+Here and in the rest of the proof $P$ denotes a positive quantity
+bounded by a fixed power of $2+k+\log R$, possibly with a constant
+factor and a different power at each occurrence, where $R\ge2$.
+If a prefix of $O(k+\log R+1)$ digits is fixed, the law of the
+remaining continued fraction gives any further cylinder $u$ of
+$O(\log R+1)$ digits probability at most $P q_u^{-2d}$.
+Indeed in the initial part use bounded distortion and the uniform
+lower bound on retained lengths. In the infinite part one may
+discard both end fragments of blocks, each of logarithmic length
+in the position, and use independence and the complete block
+bound in between. This works even when the prefix ends inside a
+forced string. Stopping in the new coordinates at denominator
+$r^{-1/2}$, cylinders have lengths between $r/P$ and $r$, by the
+digit bound. Thus an interval of length $R^{-1}\le r\le1$ has
+conditional mass at most $P r^d$. These estimates hold as well
+when the remaining initial digits are selected with probabilities
+proportional to their own cylinder lengths, with the original
+position-dependent caps.
+
+\paragraph{Reduction to oscillatory sums.}
+After conditioning on $J=I_w$, the map back to the original
+coordinate, up to translation and sign, is
+$q_w^{-2}F(z)$ with $F(z)=z/(1+\lambda z)$,
+$\lambda=q'_w/q_w\in[0,1]$. Take $F(z)=z$ for the empty word.
+Put $R=|\xi|q_w^{-2}$, so for $R\ge2$ it suffices to obtain
+a bound $P R^{-(4d-3)/6}$, since $(4d-3)/6>3/20$.
+The polynomial loss in changing $q_w^2$ to $2^k$ is harmless,
+also when $R<2$.
+
+In the tail stop at the first denominator at least $Q=R^{1/6}$,
+rounding the stopping position up to a block end if inside the
+infinite part. Do not round within the initial digits. The stopped
+words $u$ have length $O(1+\log R+\log(k+2))$, denominators in
+$[Q,PQ]$, and probabilities $p_u\le P Q^{-2d}$. For the extra
+$O(\log(k+2))$ digits the preceding cylinder bound is unchanged:
+they are in the terminal block, with denominator cost polynomial
+in $k+2+\log R$. Split by the stopping position. In each group
+the contribution is an integral, against a common remaining law
+$\zeta$, of
+\[
+    S(z)=\sum_{u}p_u A_u(z)e(R F(V_u(z))),
+\]
+or its conjugate. The amplitudes have uniformly bounded suprema
+and total variations, and $\zeta$ has the preceding interval bound.
+
+Indeed at a block end the suffix is independent and $A_u=1$.
+If still in the initial part, give the remaining initial words
+$v$ weights proportional to $|I_v|$ and follow them by the
+independent infinite part. The actual conditional weights are
+proportional to $|I_{wuv}|$. Thus $A_u$ on $I_v$ is proportional
+to the average of $|V_{wu}'|$ there. These averages are monotone
+in the spatial ordering, and the maximum to minimum ratio is at
+most four. Extend monotonically across gaps, ignoring endpoints
+of measure zero. This also covers a stop exactly at the join.
+
+\paragraph{Counting derivative coincidences.}
+In one group the signs of the phase derivatives are the same.
+Their magnitudes are
+\[
+  \frac{\Lambda_u}{(1+c_u z)^2},\qquad
+  \Lambda_u=\frac{R}{(q_u+\lambda p_u)^2}\in[R^{2/3}/P,R^{2/3}],
+  \qquad c_u=\frac{q'_u+\lambda p'_u}{q_u+\lambda p_u}.
+\]
+Thus $0\le c_u\le1$ and $|c_u-q'_u/q_u|\le Q^{-2}$.
+For fixed $u$ and $Q^{-2}\le t\le 2$,
+\begin{equation}\label{eq:slopecount}
+  \sum_{v:\,|c_v-c_u|\le t}p_v\le P Q^{2-2d}t .
+\end{equation}
+The reduced fractions $q'_v/q_v$ are separated by at least
+$(PQ)^{-2}$ when distinct. Each has at most two words, by the
+continued fraction expansion read backwards. Apply the individual
+probability bound.
+
+For $t=|c_v-c_u|\ge Q^{-2}$ the integral of each cross term
+against Lebesgue measure, omitting $p_up_v$, is
+$O(P(R^{2/3}t)^{-1/2})$. To see this put $L=R^{2/3}/P$ as a
+common lower bound for the $\Lambda$'s. The difference of the
+two derivatives in absolute value dominates a constant times
+$\sqrt L$ times the absolute value of
+\[
+  \sqrt{\Lambda_u}(1+c_v z)-\sqrt{\Lambda_v}(1+c_u z).
+\]
+Its linear and constant coefficients have maximum magnitude
+at least $\sqrt L t/2$, by subtracting $c_u$ times the constant
+from the linear coefficient. Where the absolute derivative of
+the phase difference is below $\sqrt{Lt}$ the length is therefore
+$O((Lt)^{-1/2})$, by linear interpolation. On the complement
+there are a bounded number of monotonicity intervals for the
+derivative, by the rational formula. Integration by parts in
+the phase variable gives the same bound there, since the product
+amplitude has bounded variation. Summing dyadically in $t$
+using \eqref{eq:slopecount}, and using the trivial bound for the
+closer pairs, gives
+\[
+  \int_0^1 |S|^2\,\dd z
+  \ll P\bigl(Q^{-2d}+Q^{2-2d}R^{-1/3}\bigr)
+  \ll P R^{-d/3}.
+\]
+
+Finally $|S|^2$ has total variation $O(1+R^{2/3})$ by the
+derivative bound and $\sum p_u\le1$. On intervals of a uniform
+partition of mesh between $1/R$ and $2/R$, bound its supremum
+by its Lebesgue average plus its variation. The interval estimate
+for $\zeta$ gives
+\[
+ \int |S|^2\,\dd\zeta
+ \ll P\bigl(R^{1-d-d/3}+R^{2/3-d}\bigr)
+ \ll P R^{-(4d-3)/3}.
+\]
+Cauchy--Schwarz and summation over the polynomially many
+positions in $k+2+\log R$ prove \eqref{eq:decay}.
+\end{proof}
+
+\subsection{A slice estimate retaining the earlier constraints}
+
+Use half-open dyadic intervals $\mathcal D_k$ of length $2^{-k}$
+on the line. For a finite signed measure on a fixed bounded
+interval and a sequence of positive weights $w_k$ put
+\[
+   \|\mu\|_w^2=\sum_{k\ge0}w_k
+                    \sum_{I\in\mathcal D_k}|\mu(I)|^2 .
+\]
+Use the subscript $[a]$ for $w_k=2^{ka}$ and $[g]$ for
+$w_k=1/g(2^{-k})$, extending the gauge at large arguments if needed.
+
+A nonzero positive measure with finite $[g]$ norm gives infinite
+$\HH^g$ measure to its support. Indeed $\mu(I_k(x))/g(2^{-k})$
+tends to zero almost everywhere, by integrating the sum of these
+ratios. For any $\epsilon>0$ the ratios are bounded by $\epsilon$
+at all sufficiently fine scales on a set carrying half the mass.
+An interval of length in $[2^{-k},2^{1-k})$ meets at most three
+cells of level $k$. Apply the bounds to cells meeting that set
+and use monotonicity, then let $\epsilon$ decrease to zero.
+
+\begin{lemma}\label{addone}
+Let $\mu$ be a probability on a compact subset $A$ of an open
+interval, $h$ nonconstant real analytic there, and $7/10<a<1$.
+Suppose
+\begin{equation}\label{eq:baseenergy}
+        \sum_{I\in\mathcal D_k}\mu(I)^2\ll 2^{-ka}
+        \qquad(k\ge0).
+\end{equation}
+For $d=D(V)>99/100$ put $a'=a+d-1$. Given a fixed weight
+$w_k=2^{ka'+o(k)}$ with $w_k\ge2^{ka'}$, for almost every
+$\theta\in[0,1]$ there is a probability $\mu'$ supported on a
+compact subset of
+\[
+                 \{x\in A:k(h(x)+\theta)=V\}
+\]
+with $\|\mu'\|_w<\infty$. Moreover a countable list of such
+probabilities can be chosen with $\mu$ in its closure for
+\emph{each} norm $[c]$, $0<c<a'$. The list can be generated by
+measurable operations in the incoming measure and the shift.
+\end{lemma}
+
+\begin{proof}
+First suppose $h$ has derivative bounded away from zero on
+a compact interval containing $A$. Use the laws of Lemma~\ref{decay}
+with
+\[
+        b_k=\frac{2^{ka'}}{w_k}\exp(-\sqrt{k+1}).
+\]
+Let $\nu=\nu_N^M$. All differences $y-h(x)$ are now read modulo
+one, since the Lagrange value is unchanged by an integer shift.
+For $I\in\mathcal D_k$ take the image of
+$(\mu|_I)\times\nu$ under this difference map.
+
+\paragraph{Square densities.}
+These images have densities $f_I$ on the circle such that
+\begin{equation}\label{eq:averagedcells}
+ \sum_{I\in\mathcal D_k}\int_0^1 |f_I(\theta)|^2\,\dd\theta
+    \ll_M (k+1)^C b_k 2^{-ka'} ,
+\end{equation}
+uniformly in $N$ (put $b_0=1$). To prove this let $r=2^{-k}$.
+For $H\ge1$ we have
+\begin{equation}\label{eq:sourcebands}
+ \sum_I\sum_{|n|\le H}
+   \left|\int_I e(n h(x))\,\dd\mu(x)\right|^2
+       \ll H^{1-a}.
+\end{equation}
+Indeed majorize the frequency weights by a constant times the
+Fourier coefficients of the Fej\'er kernel of order $\lceil 2H\rceil+1$.
+The kernel is nonnegative, so after expansion one may discard
+the requirement that both points belong to the same $I$.
+For $0<z\le1$ the pair mass with $\|h(x)-h(x')\|_{\R/\Z}\le z$
+is $O(z^a)$. To see this partition into dyadic cells of size comparable to
+$z$, each meeting only a bounded number of partners by the
+bi-Lipschitz bounds and bounded range, and use
+$2uv\le u^2+v^2$ with \eqref{eq:baseenergy}. The kernel is
+$O(H(1+H\|t\|_{\R/\Z})^{-2})$, so summing annuli proves
+\eqref{eq:sourcebands}.
+
+Split the second variable into stopped cylinders $J$ at level $k$.
+For a fixed $I$ the images for different $J$ overlap with
+multiplicity at most $C_M(k+1)^C$, by their length bounds and
+$\operatorname{diam} h(I\cap A)\ll r$, also on the circle. For a single $J$,
+Parseval, summed over $I$, bounds the sum of squared density
+norms by
+\[
+ C_M(k+1)^C \nu(J)^2
+ \sum_{R=1,2,4,\ldots}R^{-3/10}(R/r)^{1-a}
+ \ll_M (k+1)^C \nu(J)^2 r^{a-1}.
+\]
+Indeed use \eqref{eq:decay} and \eqref{eq:sourcebands} on
+$R/2<r|n|\le R$, including $r|n|\le1$ in the first block.
+Square summability itself gives existence of the densities.
+Now sum over $J$ using $\sum_J \nu(J)^2\le\max_J\nu(J)$
+and the overlap bound. This proves \eqref{eq:averagedcells}.
+
+For almost every $\theta$ the nonnegative values $f_I(\theta)$
+are consistent under subdivision and have finite weighted sum
+of squares, by \eqref{eq:averagedcells}. They define a finite
+measure $\lambda_\theta$ with these cell masses. For example
+use the consistent masses on binary paths under each unit cell
+and project nested closed intervals to their common point.
+No path has positive mass since $w_k\to\infty$. The dyadic
+endpoint ambiguity costs nothing. For almost every $\theta$ its
+support is contained in the compact set
+\[
+          A\cap\{x:h(x)+\theta\bmod 1\in\supp\nu\}.
+\]
+Indeed each density vanishes almost everywhere off the compact
+image obtained using $A\cap\overline I$ and $\supp\nu$.
+Remove the countably many exceptional null sets, then shrink
+the cells. This gives the desired constraint wherever the
+resulting measure has positive mass.
+
+\paragraph{Recovering the incoming measure.}
+For a fixed $M$, let $N\to\infty$. The limit density for cell
+$I$ is
+\[
+  f_I^{M}(\theta)=\frac{1}{|K_M|}
+      \int_I {\bf1}_{K_M}(h(x)+\theta\bmod1)\,\dd\mu(x).
+\]
+There is convergence in $L^2(\dd\theta)$ for every cell.
+Indeed the Fourier coefficients converge by weak convergence,
+and the frequency tails are uniformly small by
+\eqref{eq:decay} at $k=0$ and \eqref{eq:sourcebands}, since
+$1-a<3/10$. Moreover \eqref{eq:averagedcells} is summable
+after multiplication by $w_k$, uniformly in $N$. Thus convergence
+also holds in mean square for the weighted norm of cell masses.
+Along a subsequence it holds almost surely in that norm, for
+each $M$. The limit measure is the restriction with the indicated
+density relative to $\mu$.
+
+As $M\to\infty$ the $K_M$ increase to a set of full Lebesgue
+measure. For almost every $\theta$ the restricted measures
+therefore converge to $\mu$ in total variation, by Fubini.
+They are dominated by $2\mu$, so \eqref{eq:baseenergy} gives
+convergence in every norm $[c]$ with $c<a'$. Total masses
+converge as well. Taking all positive-mass outputs for the
+countably many $M,N$ and normalizing therefore gives the list
+in the assertion. The approximation by restricted Lebesgue measures is what gives
+almost every shift.
+
+\paragraph{Critical points and measurability.}
+On the given compact set the critical points are finite.
+The incoming law is nonatomic by \eqref{eq:baseenergy}. Exhaust
+the complement of these points by increasing finite unions of
+disjoint closed intervals in the domain on which $|h'|$ is
+bounded below. Restrict $\mu$ to these unions and normalize
+when nonzero. The approximations converge in every required
+weaker norm by domination. For a finite union apply the proof to
+the separate pieces and sum with the original relative masses
+before normalization, using the same $M,N$ and the same shift.
+All estimates persist by the finite sum inequality. This adds
+only a countable index to the list.
+
+All choices of intervals can be fixed in advance on a fixed
+initial compact chart. Densities can be taken as limits of
+Fej\'er means at their Lebesgue points, using zero if a limit
+fails. This is measurable in the input law and shift by integration.
+Consistency, positivity of total mass and finiteness of the
+weighted norm are countable tests. The resulting measure is
+measurable by its cell masses. One may discard failures and
+use a fixed dummy value for missing entries in any enumeration,
+marking them as unused. No choice of a converging subsequence
+is needed to form the list.
+\end{proof}
+
+\subsection{Passage to infinitely many conditions}
+
+\begin{proof}[Proof of Theorem~\ref{countable}]
+\emph{Upper bound.}
+For each finite prefix of $n$ extra equations, the original
+two sublevels are covered by countably many compact pieces of
+upper box dimension at most $s_0+\epsilon$ by the proof of
+Theorem~\ref{main}. One may add singletons for exceptional
+points. Each extra scalar sublevel has corresponding covers
+with exponent $D(V_i)+\epsilon$. Restrict to bounded charts and
+bounded integer ranges, on which the maps are Lipschitz.
+For fixed pieces, at scale $r=2^{-k}$ use grid covers by at
+most $r^{-s_0-2\epsilon}$ and $r^{-D(V_i)-2\epsilon}$ intervals
+respectively, for all large $k$. Each tuple of intervals can
+contribute only on a parameter box of volume $O(r^n)$, since
+each translation is confined to an interval of length $O(r)$.
+The expected number of contributing tuples is therefore at most
+$C r^{-s_n-2(n+1)\epsilon}$. By Markov's inequality and
+Borel--Cantelli, almost surely the number is eventually at most
+$r^{-s_n-(2n+3)\epsilon}$. Take countable unions, let $\epsilon$
+decrease to zero and intersect the full measure sets over $n$.
+This gives the packing bound even for all sublevels.
+
+\paragraph{Starting law.}
+Inside any given open subinterval use the compact exact
+construction in Theorem~\ref{tower} with the trivial quotient
+in both arms. In that case $d(F)=D(T)$ and $d(G)=D(U)$ by
+Lemma~\ref{words}. That proof gives a compact set of infinite
+$s_0$-dimensional measure entirely on the two exact levels.
+Take a probability there with $\mu(I)\ll |I|^{s_0}$, hence
+\eqref{eq:baseenergy} for $a=s_0$. For completeness the dyadic
+mass bound follows by assigning capacity $2^{-ks_0}$ to cells
+of level $k$ meeting the compact set, zero to the others.
+On a finite tree the maximal flow equals the minimal covering
+cut by induction, taking the minimum of the node capacity and
+the sum of the child values. These cuts have costs bounded away
+from zero, since vanishing costs would give covers of vanishing
+mesh and cost. Pass to a subsequence and project binary paths
+as before. One may start from finitely many unit cells.
+
+\paragraph{Finite lists.}
+At step $i$ use Lemma~\ref{addone} with $a=s_{i-1}$, $a'=s_i$
+and $w_k=2^{ks_i}$, except at the last step where one takes
+$w_k=2^{ks} + 1/g(2^{-k})$. Each output satisfies
+\eqref{eq:baseenergy} at its new exponent. Fubini applies at
+each step because the incoming lists are countable, measurable
+and independent of the next coordinate. Equivalently, on the full
+parameter space remove the failures of the almost sure assertions
+at each finite index path. These assertions can be expressed
+using consistency, norm convergence along a subsequence to the
+explicit restricted masses (a vanishing lower limit of distances),
+and vanishing of masses off the prescribed compact restrictions.
+For the support assertion one may test integrals of the continuous
+distance to the fixed target support on the circle, and retention
+of the incoming support by testing zero mass on a countable base
+of open intervals of incoming mass zero. The final law has finite
+$[g]$ norm, giving infinite measure as claimed.
+
+\paragraph{Infinite lists.}
+Use only $w_k=2^{ks_i}$ at every stage. By the same countable
+argument, on one set of full product measure every valid finite
+path has the approximation property in Lemma~\ref{addone}.
+It suffices to impose it for rational $c$ between zero and $s_i$.
+Crucially $s_i>s$ at every finite stage. Indeed each finite level
+has $D(V)<1$ by strict increase on the terminal ray.
+
+Fix any gauge of exponent $s$ \emph{after} choosing a parameter
+in this full measure set. Starting from the initial law, choose
+one successor at each step satisfying
+\[
+                 \|\mu_i-\mu_{i-1}\|_{[g]}<2^{-i}.
+\]
+This is possible since the $[g]$ norm is bounded by a constant
+times $[c]$ for any rational $s<c<s_i$. The initial law has
+finite $[g]$ norm by \eqref{eq:baseenergy}. Thus the cell
+masses converge in the weighted square norm to consistent
+nonnegative masses with total one. They give a probability as
+above, without atoms. The laws converge weakly, by uniform
+approximation of continuous functions on the compact chart by
+dyadic step functions. Their compact supports are nested, so
+the limiting support satisfies \emph{every} equation, including
+the earliest ones. Finiteness of its $[g]$ norm proves the
+simultaneous gauge assertion. Finally take a countable base
+of open subintervals for all the conclusions.
+\end{proof}
+
+\subsection{Countably many entire rational projective orbits}
+
+\begin{theorem}\label{countabletower}
+In Theorem~\ref{countable} one may prescribe instead
+\[
+           L_x=F,\quad L_{f(x)}=G,\quad
+           L_{h_i(x)+\theta_i}=F^{(i)}\quad\text{for all }i
+\]
+with arbitrary high upper semicontinuous data as in
+Theorem~\ref{tower}, allowing different towers. Replace
+$D(T),D(U),D(V_i)$ by $d(F),d(G),d(F^{(i)})$, respectively.
+The conclusions, including the gauge quantifiers, remain valid
+when the resulting $s$ exceeds $7/10$.
+\end{theorem}
+
+\begin{proof}
+We detail how to keep track of the finite states in
+Lemma~\ref{decay}, and of the integer parts in Lemma~\ref{addone}.
+Write $B$ for one target profile, $d=d(B)$, and fix an initial
+integer part $j$. For a sufficiently high common lower threshold
+$d>99/100$, by comparison with the constant lower profile.
+Also $d<1$ by the scalar upper bound at $\max B$.
+
+\paragraph{The conditional Fourier estimate.}
+Use the same $N$ initial digits as in Lemma~\ref{decay}.
+Starting in the state they determine with integer part $j$,
+use the blocks of the lower construction of Theorem~\ref{tower}
+for $B$, with no preparatory epoch. In epoch $m$ the enlarged
+array has pressure zero $p_m>d$. Take a fixed total block length
+$l_m$ independent of the entering state and
+$\beta_m=\tfrac12\min(p_m-d,1-d)$. As in the proof of
+\eqref{blockgain}, by increasing the good length arrange that
+each complete block $u$ has conditional probability at most
+$q_u^{-2(d+\beta_m)}/4$ from every entering state, and
+$\log |G_m|\le l_m$. Take strictly increasing lengths. Delay
+epochs as in Lemma~\ref{decay} so that $l_m\le C\log(2+t)$
+at each block start $t$ in the infinite part and the prescribed
+gains dominate $|\log b_k|+\log(k+2)$ after multiplication by $k$.
+All points have profile $B$ by the forced visits. The cylinder
+and interval bounds use only the estimates on complete blocks
+uniformly in their entering states and the logarithmic lengths
+of the two end fragments. They therefore hold unchanged.
+
+At a fixed stopping position in the Fourier proof, let
+$D=\lceil 10\log_2(2+R)\rceil$. Only the next $D$ digits need
+be coupled. Two suffixes agreeing on them change the exponential
+by $O(R2^{-D})$, since the phase derivative is $O(R)$.
+Subdivide the group of stopped prefixes by the state at the
+stop in the largest quotient needed during those $D$ digits.
+If all are initial digits no state is needed. The number of
+resulting classes is polynomial in $2+k+\log R$,
+since the quotient has log size at most the corresponding block
+length and the positions are $O(k+1+\log R)$.
+
+For each class take one representative state including its
+lifts to later quotients. If there are initial digits left,
+give the remaining initial words $v$ the common probabilities
+proportional to $|I_v|$, then use that representative updated
+by $v$ to run the infinite law. Otherwise start immediately
+from the representative. This gives one reference suffix law
+$\zeta$ for the class. Multiplication by the same monotone
+amplitude $A_u$ restores the correct distribution of $v$ for
+each prefix. Given $v$, the projected states used up to the
+cutoff agree, since the finite quotients are nested and update
+by the same digits. Thus the first $D$ digits have precisely
+the required distribution, even across a change of epoch.
+The reference law satisfies the same interval estimate uniformly.
+The weighted sum of the coupling errors over \emph{all} prefixes
+is $O(R2^{-D})$. The pair estimate and variation argument now
+apply to each class, and the extra polynomial loss is absorbed
+as before. This proves \eqref{eq:decay} for the fractional part
+on each integer chart, uniformly in $N$. The weak limit there
+is still normalized Lebesgue measure on $K_M$.
+
+\paragraph{The translation variable.}
+A profile can depend on the integer part. On a fixed compact
+source chart choose integers $j_0,H$, $H>0$, so that
+$h(A)+[0,1]$ is in the interior of $[j_0,j_0+H]$.
+Take the \emph{sum} of the $H$ chart measures just constructed,
+one in each unit interval with its actual integer part. Use the
+circle of length $H$ in Lemma~\ref{addone} and Lebesgue measure
+of total mass $H$ there. Frequencies are $n/H$ and all square
+estimates persist with constants depending on $H$, by the same
+proof applied separately to the finitely many chart measures.
+For $\theta\in[0,1]$ there is no wrap in the support condition.
+The limit density on the target is
+$\mathbf1_{K_M}(\{y\})/|K_M|$, where $\{y\}$ is the fractional
+part. In particular it still tends to one almost everywhere.
+This proves the required approximation on the original shift
+interval.
+
+Use Theorem~\ref{tower} to start with the two exact profiles.
+The upper box covers for a profile follow by first fixing a
+finite quotient whose pressure zero is within $\epsilon$ of
+the infimum, then taking sufficiently long words, as in that
+theorem. The remaining slicing and countable iteration arguments
+are unchanged.
+\end{proof}
+
+\begin{corollary}\label{manyorbits}
+At each of the arguments $x,f(x),h_i(x)+\theta_i$ prescribe
+an entire family as in Corollary~\ref{dualorbit}, including
+the identity. Assume the same uniform lower threshold for the
+levels divided by primitive absolute determinants. Form the
+profile at each argument separately by the infimum in
+Section~\ref{orbits}, and assume $s>7/10$ with their dimensions.
+For almost every parameter sequence the system of exact levels
+is soluble in every open subinterval if and only if the
+single-family maximum tests of Corollary~\ref{dualorbit} hold
+in each family. When soluble it has both dimensions $s$ and
+the gauge conclusions of Theorem~\ref{countable}. The weak
+sublevels have these dimensions and gauge conclusions regardless
+of the tests.
+\end{corollary}
+\begin{proof}
+The individual reductions in Section~\ref{orbits} give necessity
+and identify the upper constraints. Apply
+Theorem~\ref{countabletower} to the resulting profiles, using
+the full profinite completion in every arm.
+\end{proof}
+
+\subsection{Choosing the last prescription after seeing the shifts}
+
+For a finite list the last level and even its whole profile may
+be left open. This also removes the dependence of the exceptional
+set on the gauge in the finite assertions.
+
+\begin{theorem}\label{lastchoice}
+In Theorems~\ref{countable} and \ref{countabletower}, for a
+nonempty finite list, fix every map and all data except the
+prescription at the last translated argument. On a single set of
+parameters of full measure the conclusions hold for every high
+last prescription satisfying the dimension condition and every
+gauge of the corresponding logarithmic exponent. One may vary
+the last tower as well.
+\end{theorem}
+
+For example, for any fixed irrational $\alpha$ and fixed high
+$T,U$, for almost every $\theta$ the formula
+\[
+ \dimH\{x:k(x)=T,\ k(x+\alpha)=U,\ k(x+\theta)=V\}
+                      =D(T)+D(U)+D(V)-2
+\]
+holds for \emph{all} sufficiently high $V$, in every interval.
+
+\begin{proof}
+The upper bound follows from a countable test. In the last arm
+use every finite quotient and every rational array above the
+lower threshold. There are only countably many marked finite
+quotients since $\Gamma$ is finitely generated. Any profile is
+bounded above at each finite stage by such arrays decreasing
+to its array. Use right continuity at a fixed quotient and then
+take the infimum over the quotients. The preceding upper box
+argument for each of the countable tests suffices. We take the
+thresholds with room above the one required for that argument.
+
+For the lower bound first take a single incoming probability
+satisfying \eqref{eq:baseenergy} with $a>7/10$. Restrict and
+renormalize on one compact subinterval of positive mass with
+$|h'|$ bounded below. This is possible by non-atomicity. In the
+last step we no longer have to approximate the incoming measure.
+Use the circle of length $H$ and its finitely many integer charts
+as in the proof of Theorem~\ref{countabletower}. We will obtain
+one exceptional set for this incoming measure by taking limits
+of a countable collection of finite choices.
+
+\paragraph{Block laws.}
+Fix an integer alphabet bound $A$ sufficiently large. Enumerate
+the following countable collection of choices. Each choice gives
+a marked finite quotient, a length $l\ge\log |G|$, and for each
+entering state a probability vector with rational entries on
+length-$l$ words over $1,\ldots,A$. Require at every state
+\[
+               p(u)\le q_u^{-2d_*}/4,\qquad d_*=99/100 .
+\]
+As choice one use a fixed law with trivial quotient satisfying
+this condition. For all sufficiently large $A$ one can use long robust words at a fixed high scalar level with dimension
+strictly above $d_*$, then approximate the positive probabilities
+by rationals within a factor two without changing their support.
+
+Keep the initial $N$ digits of Lemma~\ref{decay}, with cap parameter
+$M$. Count positions in the infinite part from one. For each
+integer $j\ge0$, all blocks starting at positions in
+$[2^j,2^{j+1})$ use a single choice of index at most $j+1$ and
+length at most $l_1+j$, with $l_1$ the first choice's length.
+Require successive quotients to refine the earlier ones, allowing
+equality, and use the actual state from the entire prefix.
+The first choice is always available as a starting law. Staying
+at the current choice is allowed indefinitely. The chart laws
+can be chosen separately. Write $\omega$ for the resulting
+schedule on all charts.
+
+There are at most
+\[
+       B(t)=\exp\big(O_H(\log^2(t+2))\big)
+\]
+different prefixes of choices through position $t$. We use an
+explicit upper bound of this order, for instance the product of
+$(j+1)^H$ over $2^j\le t$. Freeze any such prefix by continuing
+the last choice on each chart. All estimates up to and including
+\eqref{eq:decay} which use just the conditional cylinder bound
+with $d_*$ hold uniformly over these schedules. Indeed complete
+blocks pay the join cost, unfinished blocks cost polynomial
+factors, and the largest quotient needed at the Fourier cutoff
+has polynomial size by the length constraint. The exponent in
+the proof before absorbing logarithms is $(4d_*-3)/6>3/20$.
+No assertion about a particular limsup is used here.
+
+\paragraph{Uniform versions of the densities.}
+For a frozen schedule let $f_k^\omega$ be the vector of the
+densities for cells in $\mathcal D_k$ in the proof of
+Lemma~\ref{addone}, with Euclidean vector norm $|\cdot|_2$.
+Write $m_k^\omega$ for the maximum target mass of a stopped
+cylinder on any chart at level $k$, taking $m_0^\omega=1$.
+The very same proof, leaving that mass unevaluated, gives
+\[
+        \int |f_k^\omega|_2^2
+             \ll (k+1)^C 2^{k(1-a)}m_k^\omega .
+\]
+All implicit constants may depend on the fixed $A,H,M,N$ and
+source, uniformly in the schedule. For two frozen schedules
+agreeing through position $t$ we have also, for some $\eta>0$,
+\begin{equation}\label{eq:scheduleclose}
+        \int |f_k^\omega-f_k^{\omega'}|_2^2
+                            \ll 2^{-4\eta t}
+                  \quad\text{uniformly in } k .
+\end{equation}
+In fact the first $t$ digits can be coupled identically, giving
+a difference of target coefficients at frequency $n/H$ bounded
+by $C_H |n|2^{-t}$. Sum the squares for $|n|\le2^{t/2}$ using
+\eqref{eq:sourcebands}, at cost $O(2^{-t+(1-a)t/2})$.
+For larger frequencies use \eqref{eq:decay} on the whole
+charts. Summing dyadically costs $O(2^{-(a-7/10)t/2})$.
+This proves \eqref{eq:scheduleclose}.
+
+Apply Markov's inequality and Borel--Cantelli to successive
+freezings at $t$ and $t+1$, for every permitted prefix and
+$0\le k\le t$. The exceptional probabilities for an error
+exceeding $2^{-\eta t}$ are summable, since
+$(t+1)B(t+1)2^{-2\eta t}$ is summable. Thus almost everywhere
+there are simultaneous limiting cell vectors for every schedule,
+within $O(2^{-\eta t})$ of its freezing at $t$ for $k\le t$
+and all sufficiently large $t$. They are nonnegative and consistent
+by taking limits. For a schedule of finite weighted norm at the
+chosen parameter they give a measure as before. Its support
+satisfies the corresponding compact restriction. Indeed all frozen
+restrictions hold simultaneously outside one null set, and the
+target supports for a schedule and its freezing are within
+$O(2^{-t})$ in Hausdorff distance by the shared digits. Positive
+limiting cell mass therefore forces a point of the closed cell
+in the desired restriction. Shrinking cells gives the assertion.
+
+Fix an integer $C_0$ with $C_0\eta>2$ and $C_0>C_*+2$,
+and take $t=\lceil C_0(k+1)\rceil$. At this freezing the stopped
+masses are unchanged. Another application of Markov's inequality
+to the first square bound, over the at most $B(t)$ frozen choices,
+gives, almost everywhere and for every schedule, eventually
+\begin{equation}\label{eq:universalcell}
+        |f_k^\omega|_2^2
+          \le \exp(O(\log^2(k+2)))\,2^{k(1-a)}m_k^\omega
+                   +O(2^{-4k})
+\end{equation}
+for the limiting vectors. Indeed use the expectation bound
+multiplied by $(k+1)^2B(t)$ for each freezing, then include
+the approximation error. All exceptional sets so far involve
+only countably many tests.
+
+\paragraph{Positive mass and the final choice.}
+The schedule repeating choice one forever gives positive total
+mass for some $M,N$ at almost every shift. This follows from
+the weak limit and the whole-chart Fourier estimate exactly as in
+the recovery of the incoming measure in Lemma~\ref{addone}, using
+only the finitely many unit source cells. Intersect the full
+measure sets over $M,N$ and all sufficiently large alphabet
+bounds. At such a shift choose $A$ large enough for the desired
+last profile, then $M,N$ and a long enough initial run of choice
+one. By \eqref{eq:scheduleclose} and the simultaneous convergence
+at $k=0$, every continuation of this run still gives positive mass.
+
+Now prescribe any target profile with dimension $d>d_*$ and any
+gauge of exponent $a'=a+d-1$. The epoch laws in the proof of
+Theorem~\ref{countabletower} occur in our collection after rational
+approximation. Indeed absorb a further factor two when choosing
+the good lengths, then approximate positive probabilities to
+within this factor state by state, with exactly the same supports.
+They still have positive gains over $d$, and an alphabet bound
+can be fixed for the entire construction. Use these choices in
+order after the initial run. Each new choice can be delayed to
+a dyadic boundary arbitrarily far out, so the index and length
+constraints pose no restriction. Each epoch is used for at least
+one block. The finite run at the start has only a constant cost
+in estimates of the stopped masses and does not change any limsup.
+
+More explicitly, with $w_k=2^{ka'}+1/g(2^{-k})$ delay the
+epochs until
+\[
+  \frac{k\beta^*_k}
+       {\log^3(k+2)+\log(w_k 2^{-ka'})}\longrightarrow\infty ,
+\]
+using only the positive gains after the initial run.
+Then $m_k^\omega\ll(k+1)^C2^{-k(d+\beta^*_k)}$ by the same
+product bound as before. Formula \eqref{eq:universalcell} is
+summable after multiplication by $w_k$. The resulting measure
+has positive mass and finite $[g]$ norm on the desired exact set.
+
+Finally apply this last step to the countable incoming lists
+from the earlier observations, using $[s_i]$ at earlier steps.
+The full measure assertions used here are countable measurable
+tests on frozen schedules, their successive differences and the
+initial positive mass. One can use the first eligible compact
+source subinterval from a fixed countable list. Fubini therefore
+applies before the last profile and gauge are chosen. This proves
+the theorem.
+\end{proof}
+
+\subsection{Uniformity over the preceding translated observations}
+
+There is a further quantifier issue when the first extra
+prescription is chosen after seeing all the shifts. Its slice
+measure might depend on a later shift, so Fubini applied to that
+one measure is insufficient. We finish by propagating compact
+families of possible incoming measures.
+
+\begin{theorem}\label{uniformchoice}
+Fix the original two prescriptions, the map $f$ and the finite
+or infinite list of maps $h_i$. There is one set of shifts of
+full product measure on which Theorems~\ref{countable}
+and \ref{countabletower} hold simultaneously for \emph{all}
+sufficiently high additional prescriptions with $s>7/10$ and
+all their gauges. In particular every added scalar level can
+be chosen after seeing every shift. The initial two prescriptions
+are fixed.
+\end{theorem}
+
+\begin{proof}
+For the upper bound apply the countable upper tests of
+Theorem~\ref{lastchoice} to all the added arms in each finite
+prefix. For the lower bound we give quantitative details of the
+compact family argument. All norms of measures below are the
+dyadic ones already defined.
+
+\paragraph{The incoming families.}
+On a fixed bounded source chart use pairs $(\mu,a)$ of probability
+measures and exponents, with metric
+\[
+          \|\mu-\widetilde\mu\|_{[0]}+|a-\widetilde a|.
+\]
+Call a compact family admissible here if $a_0\le a\le1$ for
+some fixed $a_0>7/10$, \eqref{eq:baseenergy} holds with one
+constant at the indicated individual exponents, and for some $C$
+it has nets at resolution $t$ of size at most
+\[
+                   \exp(C\log^2(t+2))\qquad(t\ge1).
+\]
+Here resolution $t$ means error at most $2^{-t}$ in the
+measure norm and at most $1/t$ in the exponent. The coarser
+exponent mesh costs only a bounded factor at frequencies
+exponential in $t$. A singleton from the starting construction qualifies. We allow
+countably many families, with separate constants. Restricting
+to a fixed finite union of bounded dyadic cells and normalizing
+on the closed subfamily where the retained mass is at least
+$1/j$ preserves these properties. Indeed the restriction is
+Lipschitz in $[0]$, by subdivision at the cell depth, and the
+normalizing divisor is bounded below. This lets us work off
+the critical points of $h$ on finitely many compact intervals.
+Every individual law can be approximated in $[c]$, $c<a$,
+by these restrictions as in Lemma~\ref{addone}.
+
+Fix one such family. Use the countable collection of block
+choices in Theorem~\ref{lastchoice}, allowing also any fixed
+rational lower exponent $d_*\in[99/100,1)$ for those choices.
+Only alphabet bounds large enough to have a first choice are
+used. At the added observation take $M$ dyadic tending to infinity
+and $N=M$. We make one change to the initial law in this proof:
+select its first $M$ digits according to normalized Lebesgue
+measure on $K_M$ with \emph{all} the caps, then append the
+chosen infinite part. Cylinder estimates are unchanged by
+bounded distortion and the same retained-length bound. In the
+amplitude argument, give the remaining initial words $v$ weights
+proportional to the lengths of the portions of $I_v$ satisfying
+all subsequent caps in the suffix coordinates. The amplitudes
+are averages of the same monotone derivative on these portions,
+still ordered and of uniformly bounded variation. The Fourier
+coupling for finite states uses only the word $v$, so is unchanged.
+The constants in the Fourier and cylinder estimates
+are polynomial in $M$, uniformly over schedules. In fact the only
+variable digit bound in the initial part is $(M+i)^2$ at digit
+$i$, the distortion and retained-length bounds are uniform,
+and all factors $P$ in the proof of Lemma~\ref{decay} can be
+taken polynomial in $M+k+2+\log R$. In particular
+\begin{equation}\label{eq:roughchoice}
+          m_k^\omega\ll (M+k+2)^C 2^{-k d_*}.
+\end{equation}
+We also use the target equal to the restricted Lebesgue limit
+on the $H$ charts for the same $M$, denoted by $K$ in superscripts.
+For its full-chart Fourier bound pass to the weak limit in $N$
+at fixed $M$, and for its cell estimates one may use its bounded
+density directly.
+
+\paragraph{Continuity at finite resolution.}
+Use nets in the incoming family and the frozen choices through
+$t$ for the target. For two inputs at measure norm distance at most
+$10\cdot2^{-t}$ and two schedules agreeing through $t$, one has
+\begin{equation}\label{eq:twonets}
+ \int |f_k^{\mu,\omega}-f_k^{\widetilde\mu,\widetilde\omega}|_2^2
+       \ll M^C2^{-4\eta t},\qquad 0\le k\le t ,
+\end{equation}
+with some $\eta>0$ depending on $a_0$. This includes the case
+of the same restricted Lebesgue target on both sides. For a change
+of schedule alone use \eqref{eq:scheduleclose}. For a change
+of source, approximate $e(nh/H)$ by constants on source cells
+of depth $t$ for $|n|\le2^{t/2}$. The sum of the absolute
+differences of the masses of these cells is
+$O(2^{t/2}2^{-t})$ by Cauchy--Schwarz. The step approximation
+costs $O(2^{-t/2})$ in total, so the vector of source coefficients
+at depth $k$ changes by $O(2^{-t/2})$ in Euclidean norm per
+frequency. This gives $O(2^{-t/2})$ after squaring and summing.
+Use the high-frequency tail with $a_0$ as before. On a union of
+intervals the same bounds hold by finite summation.
+
+We spell out the uniformization to record which null sets are
+used. At levels $t,t+1$ test all pairs of net points within the
+stated distance (also pairs within level $t$), with every matching
+pair of frozen continuations, and all $k\le t$. There are at most
+$\exp(O(\log^2(t+2)))$ tests per $M,t$. By \eqref{eq:twonets}
+the probabilities for errors larger than $M^D 2^{-\eta t}$
+are summable over $t$ and dyadic $M$, taking $2D>C+2$.
+Thus almost surely, up to a finite common multiplier, this last
+bound holds everywhere on the tests. Chaining successive nets
+and using the same-level comparisons gives a unique limiting
+vector at each $k$ for every input and schedule. Its distance
+from the depth-$t$ approximation is $O_\theta(M^D2^{-\eta t})$
+for $k\le t$. Include any prescribed countable dense list of
+inputs by the same comparisons to their net approximants
+for each fixed listed input. Indeed the squared errors to the
+successive approximants are summable for each input in the list,
+by \eqref{eq:twonets}. This identifies the extension there
+with the ordinary densities at all frozen targets. Nonnegativity
+and consistency pass to all the limiting vectors.
+
+For completeness, retention of the incoming support under this
+extension needs more than weak convergence of the inputs.
+For each fixed cell $I$ and $M$, at resolution $t$ consider net
+inputs with $\mu(I)\le 2\cdot2^{-t}$. The expected cell mass
+over a full shift period for each frozen target is
+$O_H(2^{-t})$. Even after all the net and prefix choices, the
+probabilities of exceeding $2^{-t/2}$ are summable. Thus a zero
+incoming cell has zero outgoing mass for every limiting choice.
+Together with the target support argument of
+Theorem~\ref{lastchoice} this proves both support restrictions
+whenever the limiting vectors define an atomless measure.
+
+\paragraph{The outgoing families.}
+As for \eqref{eq:universalcell}, freeze the target and use a
+net input at $t=\lceil C_0(k+1)\rceil$ with $C_0$ sufficiently
+large. The expectation bound for each test uses its own exponent
+$\widetilde a$, and $2^{k|a-\widetilde a|}$ is bounded. Multiply
+the expectation by the number of tests at this scale times
+$M^2(k+1)^2$. Summability and the approximation just proved give
+simultaneously
+\begin{equation}\label{eq:allnets}
+ |f_k^{\mu,\omega}|_2^2\ll_\theta
+ M^{C'}\left(\exp(C'\log^2(k+2))\,2^{k(1-a)}m_k^\omega
+                              +2^{-4k}\right).
+\end{equation}
+The restricted Lebesgue outputs are dominated by $2\mu$,
+first on a countable dense list and then by passage to the
+limit on cells. In particular \eqref{eq:roughchoice} and
+\eqref{eq:allnets} give exponentially small tails in the
+$[0]$ norm at each fixed $M$. The consistent vectors define
+atomless measures, allowing zero mass.
+
+At fixed $M$ these output measures form a compact family in
+$[0]$ with the same order of bound on net sizes. Indeed the
+space of schedules is compact by finite branching and the closed
+transition conditions. Depth $t$ approximations control the first
+$t$ vectors to within $O_\theta(M^D2^{-\eta t})$ each, and
+the remaining square tail is exponentially small. Thus the map
+to $[0]$ is continuous, with exponentially small error from
+depth $t$. Replacing $t$ by a sufficiently large constant
+multiple plus a fixed offset gives the asserted net bound.
+Restrict to total mass at least $1/j$ and normalize. Adjoin a
+new exponent $b\in[b_0,1]$ for rational $b_0>7/10$ and keep
+only pairs satisfying
+$\sum_{I\in\mathcal D_k}\mu'(I)^2\le j'2^{-kb}$ at every $k$,
+for positive integers $j'$. These are closed restrictions.
+The exponent interval costs only $O(t)$
+choices at resolution $t$, and passing to a subset at most
+doubles the covering radii by recentering. Thus all these
+families are admissible.
+
+\paragraph{Approximation for every input.}
+We show that the incoming probability can be approximated in
+$[c]$ for $0<c<a+d_*-1$ by positive outputs with any desired
+profile of dimension $d>d_*$. First compare choice one repeated
+indefinitely at $N=M$ with the restricted Lebesgue target $K$.
+Their first $M$ digits agree under a coupling by the choice
+of initial law. The proof of \eqref{eq:twonets} at $t=M$
+therefore bounds the mean square difference by
+$O(M^C2^{-4\eta M})$ for each net input and $k\le M$.
+Taking the union over this net and these $k$, and using the
+approximation estimates, gives exponentially small differences
+almost surely for every input, for all large dyadic $M$.
+Any continuation agreeing with the first choice through position
+$M$ has the same property. By \eqref{eq:allnets} and
+\eqref{eq:roughchoice} this approximation also holds in the
+$[c]$ norm, with error tending to zero. Indeed use the exponential
+comparison up to $\epsilon M$ with $\epsilon>0$ sufficiently
+small and the polynomial-in-$M$ bound times exponential decay
+in $k$ above that point, since $c<a+d_*-1$.
+
+It remains to show that the restricted Lebesgue outputs approach
+their inputs. For any one input the integral over the shift
+period of the absolute total mass error is $O_H(1/M)$, by the
+length bound for $K_M$ and Fubini. Test the nets at
+$t=\lceil D'\log_2 M\rceil$, with $D'$ large enough to have
+$M^D 2^{-\eta t}\le M^{-1}$. These nets have size $M^{o(1)}$.
+Markov's inequality at threshold $M^{-1/3}$ and summation over
+dyadic $M$ give total masses tending to one uniformly in the
+family, by approximation on the finitely many unit cells.
+Moreover each restricted output is dominated by
+$|K_M|^{-1}\mu$, again by continuity on cells from the dense
+list. Since $|K_M|\to1$, this gives total variation convergence,
+and convergence in $[c]$ for $c<a$ by domination and
+\eqref{eq:baseenergy}.
+
+For each sufficiently large $M$, after the first $M$ positions
+of choice one, use the actual desired profile and gains as
+in Theorem~\ref{lastchoice}. With $M$ now fixed,
+\eqref{eq:allnets} allows the very same choice of delays for
+any prescribed weight $w_k=2^{k(a+d-1)+o(k)}$ bounded below by
+$2^{k(a+d-1)}$. In particular these positive outputs, normalized,
+belong with exponent $a+d-1$ to the outgoing families whenever
+$a+d-1>7/10$. For any given $c<a+d-1$ choose the rational
+$d_*<d$ sufficiently close to $d$ first. Approximating on
+finite unions away from critical points as above gives the
+same conclusion for the original incoming law.
+
+\paragraph{Measurability and iteration.}
+We include details because the families at a later step depend
+on the earlier shifts. Compact families here can be specified by
+countable measurable dense lists, in the space of square summable
+cell masses and a real exponent. Nets can be selected greedily
+from these lists with slightly smaller radii, retaining only
+points separated in at least one of the two coordinates. The
+net bounds follow by comparison with covers at four times the
+resolution plus a constant. For pairs in a chosen net only the
+measure error is used in \eqref{eq:twonets}. The coarser error
+$1/t$ for the exponent suffices in \eqref{eq:allnets} since
+$k/t$ is bounded. Continuous images use the images
+of the lists, including all frozen choices for the schedule
+coordinate. For closed restrictions used above a dense list
+can again be selected measurably. Indeed intersection with a
+fixed closed ball and countably many closed inequalities on
+continuous functions is nonempty precisely when for every $n$
+a list point satisfies the ball condition and the first $n$
+inequalities to within $1/n$, by compactness. Apply this test
+also with finitely many added closed balls. Starting in each
+rational closed ball meeting the restricted set, recursively
+add the first ball of radius $2^{-n}$ from a fixed countable
+dense set of centres that preserves nonemptiness. The limiting
+centres give the required list. Empty restrictions are skipped.
+
+All probability estimates for an incoming family use only
+countable tests, conditional on earlier shifts. In particular
+the constants in the exponential error estimates can be taken
+using a rational $\eta$ sufficiently small in terms of $a_0$,
+and polynomial losses can be accommodated by taking a countable
+union over integer bounds. The stated convergence and support
+tests on dense lists, including frozen choices and the
+restricted targets, are measurable by the cell construction
+in Lemma~\ref{addone}. Thus Fubini and countable intersection
+give a single full measure set for the entire sequence of
+families, also over the countable starting charts. No specific
+additional profile has entered their definition.
+
+Choose the additional data on this set. At a finite last step
+use the weight including the requested gauge. For an infinite
+list, at each step choose $s<c<s_i$ and approximate the preceding
+law sufficiently closely in $[c]$ to give the summable errors
+in $[g]$ used in the proof of Theorem~\ref{countable}. At every
+step the pair with the exact new exponent lies in one of the
+outgoing families and the support is retained. The same compact
+limit proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{selectshifts}
+Fix the original two data and a countable collection of nonconstant
+real analytic functions on the source interval. Draw a sequence
+of independent uniform shifts. Almost surely one may then choose
+any nonempty finite or infinite subsequence, assign to each
+selected index any one of the functions and a high scalar level,
+and obtain the dimension and gauge conclusions above whenever
+the resulting $s$ exceeds $7/10$.
+\end{corollary}
+\begin{proof}
+Carry out the construction of outgoing families for every
+\emph{finite} increasing tuple of indices and every finite tuple
+of functions from the collection. Use the same families for
+a shared prefix. At each extension the new shift is independent
+of the shifts in the prefix. All the upper tests and the
+conditions needed to continue the lower construction therefore
+hold on a common full measure set by countability. On that set
+follow any chosen path, using the compact limit in the infinite
+case. There is no intersection of null-set complements indexed
+by infinite paths.
+\end{proof}
+
+For the single function $h(x)=x$, the observation sites may thus
+be chosen from one typical sequence of shifts after inspecting
+the entire sequence. This does not allow assigning the same
+shift twice. Even two different scalar levels at the same
+argument would be incompatible.
